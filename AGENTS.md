@@ -46,7 +46,7 @@ Before stage completion run:
 
 ```bash
 git status
-pytest || python scripts/smoke_cpg.py || true
+python3 -m pytest || python scripts/smoke_cpg.py || true
 du -ah . | sort -h | tail -50
 ```
 

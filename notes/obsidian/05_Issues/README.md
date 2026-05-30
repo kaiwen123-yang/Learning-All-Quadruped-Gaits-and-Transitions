@@ -15,3 +15,4 @@ Every error or blocker gets one issue note and an entry in `docs/issues_log.md`.
 - [[Issue_20260530_1530_local_pdf_parser_missing]]
 - [[Issue_20260530_1540_pytest_path]]
 - [[Issue_20260530_1545_matplotlib_axes3d_warning]]
+- [[Issue_20260530_1650_fig3_timing_mapping]]

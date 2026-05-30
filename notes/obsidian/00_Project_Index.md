@@ -55,6 +55,7 @@ status: active
 - [[Source_Code_Survey]]
 - [[Bootstrap_Log]]
 - [[Minimal_CPG_Reproduction_Log]]
+- [[Figure3_Timing_Audit]]
 
 ## Issue 索引
 
@@ -62,6 +63,7 @@ status: active
 - [[Issue_20260530_1530_local_pdf_parser_missing]]
 - [[Issue_20260530_1540_pytest_path]]
 - [[Issue_20260530_1545_matplotlib_axes3d_warning]]
+- [[Issue_20260530_1650_fig3_timing_mapping]]
 
 ## 结果索引
 

@@ -27,7 +27,7 @@ Version-controlled code stays in `REPO_ROOT`. Generated outputs, logs, figures, 
 cd /home/kaiwen/code/Learning-All-Quadruped-Gaits-and-Transitions
 scripts/bootstrap_workspace.sh
 scripts/env_check.sh
-pytest
+python3 -m pytest
 python scripts/plot_gait_timings.py
 python scripts/smoke_cpg.py
 scripts/sync_workspace.sh

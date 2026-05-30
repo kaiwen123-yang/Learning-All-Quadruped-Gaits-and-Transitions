@@ -8,7 +8,7 @@ Strict reproduction aims to follow the paper stack:
 - Unitree Go1
 - PPO
 - action interface \(a=[\mu,\omega]\in\mathbb{R}^{8}\)
-- gait coupling matrices for the 9 gait timings in Fig. 4
+- gait coupling matrices for the 9 Fig. 3 contact timings
 - pattern formation with \(h\), \(g_c\), \(g_p\), \(x_{\mathrm{off}}\), \(d_{\mathrm{step}}\)
 - paper-style reward, randomization, push disturbances, and evaluation
 

@@ -43,3 +43,14 @@
 - Resolution: filtered this specific warning in the two scripts.
 - Verification: rerun plotting/smoke scripts.
 - Obsidian note: `05_Issues/Issue_20260530_1545_matplotlib_axes3d_warning.md`
+
+## Issue_20260530_1650_fig3_timing_mapping
+
+- Status: fixed
+- Area: paper-code consistency
+- Symptom: Amble timing in `src/allgaits/gaits.py` used `[FR, FL, HR, HL]=[0.5, 0.0, 0.7, 0.2]`, but the user-supplied Fig. 3 raw 2x2 timing is `[[0.5, 0.0], [0.3, 0.8]]` and maps to `[0.5, 0.0, 0.3, 0.8]` under `[[FR, FL], [HR, HL]]`.
+- Trigger: P1.1 paper-code consistency audit.
+- Initial judgement: first-round code transcribed Amble hind-leg values incorrectly.
+- Resolution: corrected Amble, added explicit Fig. 3 raw timing constants, added mapping docs and tests.
+- Verification: `python3 -m pytest` and `python3 scripts/audit_gait_matrices.py`.
+- Obsidian note: `05_Issues/Issue_20260530_1650_fig3_timing_mapping.md`

@@ -14,3 +14,4 @@ Use this folder for chronological notes about [[AllGaits_2411_04787v1]] reproduc
 - [[Source_Code_Survey]]
 - [[Bootstrap_Log]]
 - [[Minimal_CPG_Reproduction_Log]]
+- [[Figure3_Timing_Audit]]

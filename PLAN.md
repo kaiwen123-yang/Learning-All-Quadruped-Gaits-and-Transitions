@@ -25,9 +25,9 @@
 - Goal: reproduce the math layer without Isaac Gym or RL training.
 - Input: CPG equations, gait timing templates, pattern formation equations.
 - Output: `src/allgaits/paths.py`, `gaits.py`, `cpg.py`, `pattern_formation.py`, plots, JSON matrices, tests.
-- Acceptance: `pytest` passes; `scripts/smoke_cpg.py` writes all outputs to `WORKSPACE_ROOT`.
+- Acceptance: `python3 -m pytest` passes; `scripts/smoke_cpg.py` writes all outputs to `WORKSPACE_ROOT`.
 - Current status: implemented, pending verification.
-- Risks: educational gait timing templates are not a strict substitute for paper Figure 4 until manually verified.
+- Risks: Fig. 3 contact timing values still need direct local PDF visual verification after the PDF is placed under `WORKSPACE_ROOT/papers`.
 - Next step: run smoke scripts and tests.
 
 ## P3 Isaac Gym Strict Reproduction Feasibility

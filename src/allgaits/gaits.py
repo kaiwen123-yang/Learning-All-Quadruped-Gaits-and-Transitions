@@ -14,6 +14,18 @@ from .paths import workspace_subdir
 
 
 LEGS: tuple[str, str, str, str] = ("FR", "FL", "HR", "HL")
+FIGURE3_VISUAL_LAYOUT: tuple[tuple[str, str], tuple[str, str]] = (("FR", "FL"), ("HR", "HL"))
+FIGURE3_RAW_TIMINGS: dict[str, tuple[tuple[float, float], tuple[float, float]]] = {
+    "walk": ((0.50, 0.00), (0.25, 0.75)),
+    "amble": ((0.50, 0.00), (0.30, 0.80)),
+    "trot": ((0.50, 0.00), (0.00, 0.50)),
+    "pace": ((0.50, 0.00), (0.50, 0.00)),
+    "bound": ((0.00, 0.00), (0.50, 0.50)),
+    "pronk": ((0.00, 0.00), (0.00, 0.00)),
+    "canter": ((0.70, 0.00), (0.00, 0.30)),
+    "transverse_gallop": ((0.50, 0.60), (0.00, 0.10)),
+    "rotary_gallop": ((0.60, 0.50), (0.00, 0.10)),
+}
 
 
 @dataclass(frozen=True)
@@ -27,7 +39,7 @@ class GaitTiming:
     name: str
     phase_offsets: Mapping[str, float]
     duty_factor: float
-    source: str = "AllGaits OpenReview PDF Fig. 4, page 3; contact timings require visual manual review"
+    source: str = "AllGaits Fig. 3 contact timing; local PDF missing from WORKSPACE_ROOT/papers in P1.1 audit"
 
     def contact_windows(self) -> dict[str, tuple[float, float]]:
         windows: dict[str, tuple[float, float]] = {}
@@ -40,7 +52,7 @@ class GaitTiming:
 
 GAIT_TIMINGS: dict[str, GaitTiming] = {
     "walk": GaitTiming("Walk", {"FR": 0.50, "FL": 0.00, "HR": 0.25, "HL": 0.75}, 0.65),
-    "amble": GaitTiming("Amble", {"FR": 0.50, "FL": 0.00, "HR": 0.70, "HL": 0.20}, 0.62),
+    "amble": GaitTiming("Amble", {"FR": 0.50, "FL": 0.00, "HR": 0.30, "HL": 0.80}, 0.62),
     "trot": GaitTiming("Trot", {"FR": 0.50, "FL": 0.00, "HR": 0.00, "HL": 0.50}, 0.50),
     "pace": GaitTiming("Pace", {"FR": 0.50, "FL": 0.00, "HR": 0.50, "HL": 0.00}, 0.50),
     "bound": GaitTiming("Bound", {"FR": 0.00, "FL": 0.00, "HR": 0.50, "HL": 0.50}, 0.48),
@@ -64,6 +76,19 @@ def phase_offsets(gait_name: str) -> np.ndarray:
     return np.array([timing.phase_offsets[leg] % 1.0 for leg in LEGS], dtype=float)
 
 
+def figure3_phase_vector(gait_name: str) -> np.ndarray:
+    """Return Fig. 3 visual 2x2 timing mapped to [FR, FL, HR, HL]."""
+
+    raw = FIGURE3_RAW_TIMINGS[gait_name]
+    mapping = {
+        FIGURE3_VISUAL_LAYOUT[0][0]: raw[0][0],
+        FIGURE3_VISUAL_LAYOUT[0][1]: raw[0][1],
+        FIGURE3_VISUAL_LAYOUT[1][0]: raw[1][0],
+        FIGURE3_VISUAL_LAYOUT[1][1]: raw[1][1],
+    }
+    return np.array([mapping[leg] for leg in LEGS], dtype=float)
+
+
 def phase_bias_matrix(gait_name: str) -> np.ndarray:
     phases = phase_offsets(gait_name)
     phi = 2.0 * math.pi * (phases[None, :] - phases[:, None])
@@ -73,10 +98,13 @@ def phase_bias_matrix(gait_name: str) -> np.ndarray:
 def contact_timing_payload() -> dict[str, object]:
     return {
         "leg_order": list(LEGS),
-        "note": "Phase timings transcribed from AllGaits Fig. 4 PDF text; strict reproduction should still visually verify the figure.",
+        "figure3_visual_layout": [list(row) for row in FIGURE3_VISUAL_LAYOUT],
+        "phase_bias_formula": "phi_ij = 2*pi*(phase_j - phase_i), with phases ordered as [FR, FL, HR, HL]",
+        "note": "Phase timings are the P1.1 Fig. 3 contact timing audit values; local PDF should be placed under WORKSPACE_ROOT/papers for direct future verification.",
         "gaits": {
             key: {
                 "name": timing.name,
+                "figure3_raw_2x2": FIGURE3_RAW_TIMINGS[key],
                 "duty_factor": timing.duty_factor,
                 "phase_offsets": {leg: timing.phase_offsets[leg] for leg in LEGS},
                 "contact_windows": timing.contact_windows(),

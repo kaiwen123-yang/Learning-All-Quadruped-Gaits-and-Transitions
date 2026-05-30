@@ -11,8 +11,8 @@ status: draft
 
 - Fig. 1: 9 gait snapshots for [[AllGaits_2411_04787v1]].
 - Fig. 2: hierarchical architecture connecting policy, [[CPG_Rhythm_Generation]], [[Gait_Coupling_Matrices]], [[Pattern_Formation]], IK, and PD.
-- Fig. 3: [[Cost_of_Transport_COT]] sweep and style parameters.
-- Fig. 4: contact timings used by [[Gait_Coupling_Matrices]].
+- Fig. 3: contact timings used by [[Gait_Coupling_Matrices]].
+- Fig. 4: [[Cost_of_Transport_COT]] parameter experiment.
 - Fig. 5: [[Evaluation_Protocol]] metrics for mean angular velocity and joint acceleration.
 
 Figures that depend on PDF visual layout are marked as requiring manual review before strict reproduction.

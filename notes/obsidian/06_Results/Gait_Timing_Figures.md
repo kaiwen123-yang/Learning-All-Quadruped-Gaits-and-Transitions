@@ -11,4 +11,4 @@ status: pending-run
 
 Pending `scripts/plot_gait_timings.py`.
 
-This result visualizes Fig. 4 timing values for [[Gait_Coupling_Matrices]] and supports [[CPG_Rhythm_Generation]].
+This result visualizes Fig. 3 contact timing values for [[Gait_Coupling_Matrices]] and supports [[CPG_Rhythm_Generation]].

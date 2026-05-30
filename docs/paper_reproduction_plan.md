@@ -25,7 +25,7 @@ Paper text references:
 - Abstract and architecture summary: OpenReview PDF page 0, lines 2-22.
 - Method and control-rate summary: PDF page 0-1, lines 67-113.
 - CPG and pattern formation equations: Appendix A, PDF page 2, lines 320-370.
-- Gait timing matrix and leg order: Fig. 4, PDF page 3, lines 380-408.
+- Contact timing matrix and leg order: Fig. 3 contact timing. Local PDF visual verification is pending because the required PDF path was missing during P1.1.
 - Action/observation/reward/training details: PDF page 3, lines 455-523.
 - COT sweep: PDF page 3-4, lines 524-533 and 698-704.
 

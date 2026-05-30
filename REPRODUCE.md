@@ -14,7 +14,7 @@ This records the current WSL, CUDA, Git, conda, Python, disk, memory, and enviro
 ## Stage 1: Educational Minimal Reproduction
 
 ```bash
-pytest
+python3 -m pytest
 python scripts/plot_gait_timings.py
 python scripts/smoke_cpg.py
 scripts/sync_workspace.sh
