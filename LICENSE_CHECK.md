@@ -30,3 +30,5 @@ No third-party source code was copied in P0/P2. The minimal CPG implementation w
 2. If later importing upstream code, record exact commit, license file, and whether the import is submodule, vendored copy, or conceptual reference.
 3. Do not move code with unclear license into this repository.
 4. NVIDIA Isaac Gym and Isaac Sim packages are subject to NVIDIA terms and must be user-provided/approved before handling.
+5. The user-provided Go2 URDF package declares `BSD` in `GO2_URDF/package.xml`; the archive and mesh files remain outside Git under `WORKSPACE_ROOT/external/assets/go2_urdf`.
+6. The official IsaacLab repository was cloned only under `WORKSPACE_ROOT/external/IsaacLab` and is not vendored into this repository.

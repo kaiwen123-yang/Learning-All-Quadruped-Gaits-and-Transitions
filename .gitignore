@@ -21,6 +21,8 @@ runs/
 checkpoints/
 videos/
 external/
+assets/
+IsaacLab/
 logs/
 reports/
 issues/
@@ -31,8 +33,13 @@ wandb/
 *.onnx
 *.mp4
 *.avi
+*.dae
+*.usd
+*.usda
+*.usdc
 *.zip
 *.tar.gz
+*.pdf
 
 # Local paper copies stay outside Git unless intentionally whitelisted.
 papers/*.pdf

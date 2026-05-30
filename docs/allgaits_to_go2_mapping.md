@@ -1,0 +1,55 @@
+# AllGaits To Go2 Mapping
+
+Generated: 2026-05-30
+
+## Purpose
+
+This document records the engineering-port mapping between the AllGaits internal CPG/control convention and the user-provided Go2 URDF.
+
+This is part of the Isaac Lab engineering port. It is not evidence of strict paper reproduction, because the paper stack is Isaac Gym + PhysX + Unitree Go1 + PPO.
+
+## Leg Mapping
+
+AllGaits internal order:
+
+```text
+[FR, FL, HR, HL]
+```
+
+Go2 target mapping:
+
+```text
+FR -> FR
+FL -> FL
+HR -> RR
+HL -> RL
+```
+
+## Joint Mapping
+
+Internal AllGaits/control order:
+
+```text
+FR_hip, FR_thigh, FR_calf,
+FL_hip, FL_thigh, FL_calf,
+HR_hip, HR_thigh, HR_calf,
+HL_hip, HL_thigh, HL_calf
+```
+
+Go2 URDF target joints:
+
+```text
+FR_hip_joint, FR_thigh_joint, FR_calf_joint,
+FL_hip_joint, FL_thigh_joint, FL_calf_joint,
+RR_hip_joint, RR_thigh_joint, RR_calf_joint,
+RL_hip_joint, RL_thigh_joint, RL_calf_joint
+```
+
+## Acceptance Gate
+
+Before P5 task design, the port needs:
+
+- a single explicit joint-name list used for action tensors;
+- a single explicit joint-name list used for observations;
+- tests that assert the `HR/H... -> RR/RL` mapping;
+- a strategy for ignoring or correcting the Go2 YAML `Fl_thigh_joint` typo without mutating the original URDF archive.

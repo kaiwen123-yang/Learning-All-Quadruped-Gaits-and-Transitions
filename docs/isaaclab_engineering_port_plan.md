@@ -1,0 +1,83 @@
+# Isaac Lab Engineering Port Plan
+
+Generated: 2026-05-30
+
+## Route Decision
+
+The strict Isaac Gym route is closed as `blocked_on_torch_sm120`. P3.2 Go1/legged_gym strict integration is cancelled/no-go under the current stack.
+
+The active fallback is an Isaac Lab engineering port, not a strict reproduction.
+
+Strict reproduction attempt:
+
+- paper stack: Isaac Gym + PhysX + Unitree Go1 + PPO;
+- attempted through P3.1.1;
+- blocked because PyTorch CUDA in the strict Isaac Gym environment cannot execute a minimal kernel on RTX 5080 `sm_120`.
+
+Engineering port:
+
+- target stack: Isaac Lab + Isaac Sim 5.x + Python 3.11 + Go2 URDF;
+- objective: rebuild the AllGaits behavioral interface in a maintained simulator stack;
+- status: asset/mapping gate in progress, install/headless gate blocked by WSL memory being below official Isaac Sim minimum.
+
+## Version Selection
+
+Recommended Isaac Lab target: `v2.3.2`, commit `37ddf62`.
+
+Rationale:
+
+- Isaac Lab `v2.3.X` supports Isaac Sim 4.5 / 5.0 / 5.1.
+- The `v2.3.2` release is a stable tag from the 5.x/Python 3.11 line.
+- The requested route is Isaac Sim 5.x and Python 3.11, not the `develop` / Isaac Lab 3.0 beta route.
+- Official install docs for this line use Python 3.11 and PyTorch `2.7.0` / CUDA `cu128`, which is the relevant Blackwell route.
+
+Official references:
+
+- https://github.com/isaac-sim/IsaacLab/releases/tag/v2.3.2
+- https://raw.githubusercontent.com/isaac-sim/IsaacLab/v2.3.2/README.md
+- https://isaac-sim.github.io/IsaacLab/v2.3.0/source/setup/installation/pip_installation.html
+- https://isaac-sim.github.io/IsaacLab/v2.3.0/source/refs/release_notes.html
+- https://docs.isaacsim.omniverse.nvidia.com/5.1.0/installation/requirements.html
+
+## Local Gate
+
+Preflight found:
+
+- Ubuntu WSL: 22.04 line.
+- GPU: NVIDIA GeForce RTX 5080 Laptop GPU.
+- Driver: 592.01.
+- Compute capability: 12.0.
+- VRAM: 16 GB class.
+- Windows workspace free space: about 115 GB.
+- Conda: available.
+- WSL visible RAM: about 15 GiB.
+
+Official Isaac Sim 5.1 minimum RAM is 32 GB. Therefore this round does not create `allgaits-isaaclab-py311`, does not install Isaac Lab/Isaac Sim, and does not attempt empty-scene headless. This is recorded as `isaaclab_install_failed` / memory preflight blocker rather than an installation failure.
+
+## Planned Install Path After Memory Is Unblocked
+
+```bash
+source "$HOME/miniconda3/etc/profile.d/conda.sh"
+conda create -y -n allgaits-isaaclab-py311 python=3.11
+conda activate allgaits-isaaclab-py311
+
+cd "$WORKSPACE_ROOT/external/IsaacLab"
+git checkout v2.3.2
+
+python -m pip install --upgrade pip
+python -m pip install "isaacsim[all,extscache]==5.1.0" --extra-index-url https://pypi.nvidia.com
+python -m pip install -U torch==2.7.0 torchvision==0.22.0 --index-url https://download.pytorch.org/whl/cu128
+./isaaclab.sh --install none
+```
+
+`--install none` is intentional for the first gate because this round forbids `sudo` and `apt`; full learning-framework installs can pull optional dependencies that document system packages.
+
+## Smoke Command After Install
+
+Use the official wrapper and only headless examples:
+
+```bash
+./isaaclab.sh -p scripts/tutorials/00_sim/create_empty.py --headless
+```
+
+If the script path or `--headless` flag changes, stop and record an issue instead of guessing.

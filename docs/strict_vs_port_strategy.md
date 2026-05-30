@@ -32,7 +32,21 @@ Detailed current plan: `docs/isaacgym_feasibility_plan.md`, `docs/isaacgym_depen
 
 ## B. Isaac Lab Engineering Port
 
-Isaac Lab is only a backup route unless explicitly selected. It is not a strict reproduction because simulator, APIs, assets, and training tasks differ from the paper. Isaac Lab is a GPU-accelerated robot-learning framework built on Isaac Sim and supports RL workflows and many robot models: <https://github.com/isaac-sim/IsaacLab>.
+Isaac Lab is now the explicitly approved engineering port route. It is not a strict reproduction because simulator, APIs, assets, and training tasks differ from the paper. Isaac Lab is a GPU-accelerated robot-learning framework built on Isaac Sim and supports RL workflows and many robot models: <https://github.com/isaac-sim/IsaacLab>.
+
+P4 target:
+
+- Isaac Lab `v2.3.2`, commit `37ddf62`
+- Isaac Sim 5.x
+- Python 3.11
+- PyTorch `2.7.0+cu128`
+- user-provided Go2 URDF asset
+
+Current P4 status:
+
+- Go2 asset audit: done
+- Go2 leg mapping: done
+- Isaac Lab install/import/headless: blocked before install because WSL RAM is below the official Isaac Sim 5.1 minimum
 
 Port obligations:
 

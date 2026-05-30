@@ -34,3 +34,14 @@ P3.1 result: `import isaacgym` failed, so the headless sample was not run.
 1. Decide whether to approve a strict-route retry using only a temporary per-command loader path for the existing conda environment.
 2. Decide whether the observed RTX 5080 / `sm_120` warning is enough to stop strict Isaac Gym and move to the Isaac Lab engineering port.
 3. Explicit approval is still required before any Isaac Lab install, Go1 integration, RL training, or environment-count simulation.
+
+## P4 Isaac Lab Port Blocker
+
+The user approved switching from strict Isaac Gym to the Isaac Lab engineering port. The strict route is closed as `blocked_on_torch_sm120`.
+
+Before Isaac Lab install can continue safely, choose one:
+
+1. Raise WSL memory to at least the official Isaac Sim minimum of 32 GB, then rerun P4.1.
+2. Explicitly approve an unsupported-risk install/headless attempt with the current 15 GiB WSL-visible RAM.
+
+Until then, do not create `allgaits-isaaclab-py311`, install Isaac Lab/Isaac Sim, run empty-scene headless, run Go2 URDF import, train RL, or run real robot control.

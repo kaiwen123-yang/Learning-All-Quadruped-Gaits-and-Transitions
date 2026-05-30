@@ -91,27 +91,60 @@
 - Results: command-scoped `LD_LIBRARY_PATH` fixed `import isaacgym`, but minimal Torch CUDA tensor execution failed with `no kernel image is available for execution on the device`.
 - Next step: move to Isaac Lab engineering port longtask unless the user explicitly approves a new environment-level CUDA/PyTorch strategy.
 
+## P3.2 Go1/legged_gym Strict Integration
+
+- Goal: integrate Go1/legged_gym only if the strict Isaac Gym import/headless/CUDA gates pass.
+- Current status: cancelled/no_go.
+- Reason: P3.1.1 final status is `blocked_on_torch_sm120`; strict Isaac Gym cannot execute the minimal CUDA smoke on RTX 5080 under the current approved stack.
+- Next step: do not enter strict Go1/legged_gym integration unless the user explicitly approves a new strict-route environment strategy.
+
 ## P4 Isaac Lab Engineering Port
 
 - Goal: create a fallback implementation in Isaac Lab if strict Isaac Gym fails.
-- Input: Isaac Lab, Unitree Go1/Go2 or compatible quadruped assets, AllGaits CPG interface.
-- Output: engineering port plan and minimal locomotion task.
+- Input: Isaac Lab `v2.3.2`, Isaac Sim 5.x, Python 3.11, user-provided Go2 URDF, AllGaits CPG interface.
+- Output: engineering port plan, Go2 asset audit, leg-order mapping, install/headless/import gates.
 - Acceptance: explicitly documented as a port, not a strict reproduction.
+- Current status: in_progress.
+- Results: strict Isaac Gym route marked `blocked_on_torch_sm120`; Isaac Lab port route documented as engineering port; Go2 zip archived and unpacked; Go2 URDF stdlib asset audit passed; leg mapping passed.
+- Risks: results may not match the paper because simulator, APIs, and assets differ; local WSL memory is below official Isaac Sim 5.1 minimum.
+- Next step: unblock Isaac Lab install gate by raising WSL memory or explicitly accepting an unsupported-risk run.
+
+## P4.1 Isaac Lab Install Import Headless
+
+- Goal: create `allgaits-isaaclab-py311`, install Isaac Lab/Isaac Sim only inside that env, run import, torch CUDA, and empty scene headless gates.
+- Current status: blocked.
+- Reason: official Isaac Sim 5.1 minimum RAM is 32 GB; current WSL-visible RAM is about 15 GiB.
+- Results: official IsaacLab repo cloned to `WORKSPACE_ROOT/external/IsaacLab` and checked out at `v2.3.2` / `37ddf62`; no conda env created; no install attempted.
+- Next step: retry after memory gate is unblocked.
+
+## P4.2 Go2 URDF Asset Audit
+
+- Goal: validate user-provided Go2 URDF archive before import or control integration.
+- Current status: done.
+- Results: SHA256 `690d6863813cd2854c90e0afef3cc8102e3613c91e8f53e4850b85be916852c5`; robot `go2_description`; 29 links; 28 joints; 12 revolute/movable; 16 fixed; 7 DAE meshes present; package license BSD.
+- Risk: config YAML contains `Fl_thigh_joint` but the URDF uses `FL_thigh_joint`.
+- Next step: normalize or bypass config YAML before port control integration.
+
+## P4.3 Go2 URDF Import Smoke
+
+- Goal: use official Isaac Lab/Isaac Sim URDF importer to parse and optionally convert Go2 to USD.
+- Current status: skipped.
+- Reason: Isaac Lab install and empty-scene headless did not run because P4.1 is blocked before install.
+- Next step: run only after P4.1 import, torch CUDA, and empty-scene gates pass.
+
+## P5 AllGaits CPG-to-IsaacLab Task Design
+
+- Goal: design the Isaac Lab task interface that preserves AllGaits CPG action semantics and Go2 mapping.
 - Current status: not_started.
-- Risks: results may not match the paper because simulator, APIs, and assets differ.
-- Next step: enter only after P3 feasibility fails or user chooses the port.
+- Next step: wait for P4.1 and P4.3.
 
-## P5 Small-Scale Simulation Smoke Test
+## P6 Small-Scale RL Smoke Training
 
-- Goal: run the smallest possible simulation validation before training.
-- Input: strict or port environment, pretrained or random policy smoke setup.
-- Output: logs, screenshots/videos if needed, issue records.
-- Acceptance: no formal training, only import/headless/small rollout.
-- Current status: not_started.
-- Risks: WSL graphics/headless/Vulkan/CUDA mismatch.
-- Next step: define exact smoke command after environment choice.
+- Goal: after task design, run a small RL smoke only if explicitly approved.
+- Current status: waiting.
+- Next step: no RL training in P4.
 
-## P6 Main Paper Experiment Reproduction
+## P7 Paper Experiment Reproduction Under Port
 
 - Goal: reproduce main AllGaits training and evaluation.
 - Input: validated simulator, PPO, reward, randomization, gait/style sweeps.
@@ -120,13 +153,3 @@
 - Current status: not_started.
 - Risks: 4096-env training may exceed memory/GPU compatibility limits.
 - Next step: scale from 512 to 1024/2048/4096 only after smoke success.
-
-## P7 Extensions
-
-- Goal: reproduce or extend novel gaits, leg failure robustness, and Go1/Go2 transfer.
-- Input: trained policy and stable simulator/deployment path.
-- Output: extension reports, videos, issue notes.
-- Acceptance: clearly separated from first-stage and strict main reproduction.
-- Current status: not_started.
-- Risks: hardware deployment and safety constraints.
-- Next step: defer until P6 is stable.

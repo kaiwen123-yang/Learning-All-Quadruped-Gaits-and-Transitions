@@ -130,3 +130,27 @@ P3.1.1 closure note: this issue is mitigated for command-scoped execution. `libp
 - Resolution: not resolved in this round. No `pip install`, `conda install`, system CUDA changes, driver changes, or Isaac Lab install were attempted.
 - Verification: `reports/torch_cuda_sm120_smoke.json` records `status: fail`.
 - Obsidian note: `05_Issues/Issue_20260530_2027_isaacgym_torch_sm120.md`
+
+## Issue_20260530_2100_isaaclab_wsl_memory_below_minimum
+
+- Status: open
+- Area: Isaac Lab engineering port install gate
+- Symptom: local WSL exposes about 15 GiB RAM.
+- Trigger: P4 Isaac Lab preflight before creating `allgaits-isaaclab-py311`.
+- Evidence: official Isaac Sim 5.1 requirements list 32 GB minimum RAM; local `free -h` reports about 15 GiB.
+- Initial judgement: stop before conda environment creation and Isaac Lab/Isaac Sim install. Do not attempt empty scene headless under an unsupported memory gate.
+- Resolution: pending user action to raise WSL memory or explicitly approve an unsupported-risk run.
+- Verification: `logs/isaaclab_preflight.log` and `logs/conda_create_allgaits_isaaclab_py311.log`.
+- Obsidian note: `05_Issues/Issue_20260530_2100_isaaclab_wsl_memory_below_minimum.md`
+
+## Issue_20260530_2105_go2_config_joint_case_mismatch
+
+- Status: open
+- Area: Go2 URDF asset / joint mapping
+- Symptom: `GO2_URDF/config/joint_names_go2_description.yaml` contains `Fl_thigh_joint`.
+- Trigger: P4 Go2 URDF asset audit.
+- Evidence: the URDF defines `FL_thigh_joint`, and all 12 URDF movable joints are otherwise complete.
+- Initial judgement: this is a real case-sensitivity risk if the config YAML is consumed downstream.
+- Resolution: do not modify the original URDF archive; handle through normalization or explicit mapping in a later port step.
+- Verification: `reports/go2_urdf_asset_audit.json` and `reports/go2_leg_order_mapping.json`.
+- Obsidian note: `05_Issues/Issue_20260530_2105_go2_config_joint_case_mismatch.md`

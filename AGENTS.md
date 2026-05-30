@@ -2,7 +2,7 @@
 
 ## Project Goal
 
-Reproduce the paper "AllGaits: Learning All Quadruped Gaits and Transitions" in a Windows + WSL2 Ubuntu 22.04 workflow. The first accepted milestone is an educational minimal reproduction of gait timing, CPG rhythm generation, and pattern formation. Strict Isaac Gym reproduction and Isaac Lab migration are later stages.
+Reproduce the paper "AllGaits: Learning All Quadruped Gaits and Transitions" in a Windows + WSL2 Ubuntu 22.04 workflow. The first accepted milestone is an educational minimal reproduction of gait timing, CPG rhythm generation, and pattern formation. Strict Isaac Gym reproduction has been attempted and blocked. Isaac Lab migration is now the approved engineering port route, not a strict reproduction.
 
 ## Dual-Path Architecture
 
@@ -91,7 +91,7 @@ For long tasks with explicit subagents:
 
 Strict reproduction means following the paper as closely as possible: Isaac Gym + PhysX + Unitree Go1 + PPO with the AllGaits action interface, gait coupling matrix, pattern formation, rewards, randomization, and evaluation. Engineering port means re-implementing the same behavioral interface in Isaac Lab when legacy Isaac Gym is infeasible; it is not a strict reproduction.
 
-Current stage is educational minimal reproduction: CPG math, gait matrices, pattern formation, plots, and tests only.
+Current stage is P4 Isaac Lab engineering port asset gate. The port can use Go2 URDF assets, but must keep strict reproduction results separate from port results.
 
 ## P3.1 Status
 
@@ -118,3 +118,21 @@ The final strict Isaac Gym legacy closure gate was run without installs or syste
 - Official headless sample, Go1 integration, RL training, and env-count scaling were not run.
 
 Strict Isaac Gym route status: `blocked_on_torch_sm120`. Prefer the Isaac Lab engineering port next, clearly labeled as a port.
+
+## P4 Isaac Lab Engineering Port Status
+
+The user approved switching to the Isaac Lab engineering port route. Boundaries:
+
+- allowed: clone official IsaacLab under `WORKSPACE_ROOT/external/IsaacLab`, audit Go2 URDF, create reports/docs/issues, and run headless smoke only after install gates pass;
+- forbidden: `sudo`, `apt install`, system CUDA/driver/ROS changes, shell-profile edits, RL training, real robot control, committing external assets or caches, pushing `main`, or describing the port as a strict reproduction.
+
+P4 current state:
+
+- IsaacLab external repo checked out at `v2.3.2` / `37ddf62`.
+- Go2 URDF archive SHA256: `690d6863813cd2854c90e0afef3cc8102e3613c91e8f53e4850b85be916852c5`.
+- Go2 asset audit passed with 29 links, 28 joints, 12 revolute joints, and 16 fixed joints.
+- Go2 config has a real casing mismatch: `Fl_thigh_joint` vs `FL_thigh_joint`.
+- AllGaits-to-Go2 mapping is `FR->FR`, `FL->FL`, `HR->RR`, `HL->RL`.
+- Isaac Lab install is blocked before conda environment creation because WSL memory is below the official Isaac Sim 5.1 minimum.
+
+Do not create `allgaits-isaaclab-py311` or install Isaac Lab until the memory gate is explicitly unblocked.

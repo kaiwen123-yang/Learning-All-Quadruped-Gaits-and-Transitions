@@ -67,4 +67,31 @@ Closure result: `LD_LIBRARY_PATH` fixed Isaac Gym import, but the Torch CUDA smo
 
 ## Stage 3: Engineering Port Gate
 
-Use Isaac Lab only as a fallback or explicit user choice. This is an engineering port, not a strict reproduction.
+Use Isaac Lab only as an explicit engineering port. This is not a strict reproduction.
+
+P4 target:
+
+- Isaac Lab `v2.3.2`, commit `37ddf62`
+- Isaac Sim 5.x
+- Python 3.11
+- PyTorch `2.7.0+cu128`
+- Go2 URDF from `/mnt/c/Users/ykw/Desktop/Go2_URDF.zip`
+
+Current P4 result:
+
+- Go2 archive copied to `$WORKSPACE_ROOT/external/assets/go2_urdf/Go2_URDF.zip`.
+- Archive SHA256: `690d6863813cd2854c90e0afef3cc8102e3613c91e8f53e4850b85be916852c5`.
+- Go2 URDF stdlib audit passed.
+- All 12 movable Go2 joints are present.
+- Mapping is `FR->FR`, `FL->FL`, `HR->RR`, `HL->RL`.
+- Isaac Lab install was not started because WSL-visible RAM is about 15 GiB and official Isaac Sim 5.1 minimum RAM is 32 GB.
+
+Safe local checks that do not require Isaac Lab:
+
+```bash
+python3 scripts/audit_go2_urdf_asset.py
+python3 scripts/check_go2_leg_order_mapping.py
+python3 -m pytest tests/test_go2_urdf_audit_logic.py tests/test_go2_leg_order_mapping.py tests/test_isaaclab_script_paths.py
+```
+
+Do not run Isaac Lab import, empty-scene, URDF import, RL training, environment scaling, or real robot control until the install gate is unblocked.

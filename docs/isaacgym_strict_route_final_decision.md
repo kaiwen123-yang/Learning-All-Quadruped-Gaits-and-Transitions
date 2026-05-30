@@ -36,3 +36,13 @@ Do not run official Isaac Gym headless samples, RL training, or environment-coun
 ## Recommendation
 
 Move to the Isaac Lab engineering port longtask. It must remain labeled as an engineering port rather than a strict Isaac Gym reproduction.
+
+## P4 Follow-Up
+
+The user approved the switch to the Isaac Lab engineering port on 2026-05-30. The strict result remains:
+
+- strict reproduction attempt = attempted and blocked by hardware/software stack;
+- engineering port = ongoing Isaac Lab / Go2 migration;
+- P3.2 Go1/legged_gym strict integration = cancelled/no-go.
+
+P4 does not revise the strict Isaac Gym conclusion.
