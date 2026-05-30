@@ -46,6 +46,10 @@ events.out.tfevents*
 *.zip
 *.tar.gz
 *.pdf
+*token*
+*secret*
+*.key
+*.pem
 
 # Local paper copies stay outside Git unless intentionally whitelisted.
 papers/*.pdf

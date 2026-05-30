@@ -20,6 +20,12 @@ All scripts must support overrides through:
 
 Any path containing Chinese characters must be handled through variables and quoted in shell scripts.
 
+For Isaac Lab execution, prefer the P4.1.1 ASCII symlink path:
+
+`/home/kaiwen/allgaits_workspace`
+
+It points to the canonical Windows workspace and reduces Unicode path handling risk.
+
 ## Output Rules
 
 Do not write run outputs to the current directory by default. Generated figures, logs, results, reports, checkpoints, videos, and temporary files go under `WORKSPACE_ROOT`. Temporary files go under `$WORKSPACE_ROOT/tmp`.
@@ -136,6 +142,8 @@ P4 current state:
 - Previous Isaac Lab install wording has been corrected: the earlier failure was `blocked_by_wsl_memory_preflight` because installation had not started.
 - P4.1 WSL memory is about 23.47 GiB RAM plus 64 GiB swap. This is below the official 32 GB recommendation, but accepted by the user only for install/import/headless smoke.
 - `allgaits-isaaclab-py311` was created and Isaac Sim / Isaac Lab packages installed.
-- Isaac Lab import/headless is currently blocked by the NVIDIA Omniverse EULA prompt during Isaac Sim import.
+- P4.1.1 EULA import gate passed using temporary command-scoped `OMNI_KIT_ACCEPT_EULA=YES`; do not persist this variable to shell profiles.
+- Torch Blackwell smoke passed on `torch 2.7.0+cu128`, CUDA `12.8`, capability `[12, 0]`.
+- Empty-scene headless is currently blocked by missing Python dependencies in the current Isaac Lab environment: `flatdict` and `gymnasium`.
 
-Do not run empty-scene, Go2 USD conversion, RL training, long simulation, or real robot control until the import/EULA gate is explicitly resolved.
+Do not install/reinstall dependencies, run Go2 USD conversion, RL training, long simulation, or real robot control until the empty-scene dependency gate is explicitly resolved.

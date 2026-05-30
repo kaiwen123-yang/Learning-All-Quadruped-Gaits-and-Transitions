@@ -47,10 +47,11 @@ The previous memory blocker is corrected and resolved only for install/import/he
 - Official recommendation remains 32 GB RAM or more.
 - Training remains blocked.
 
-P4.1 created `allgaits-isaaclab-py311` and installed Isaac Sim / Isaac Lab packages. The current blocker is now explicit NVIDIA Omniverse EULA acceptance during Isaac Sim import:
+P4.1 created `allgaits-isaaclab-py311` and installed Isaac Sim / Isaac Lab packages. P4.1.1 recorded the user's explicit NVIDIA Omniverse / Isaac Sim EULA acceptance and used temporary command-scoped `OMNI_KIT_ACCEPT_EULA=YES`; the import gate passed and Torch Blackwell smoke passed.
 
-```text
-Do you accept the EULA? (Yes/No):
-```
+Current blocker: empty-scene headless fails because the current Isaac Lab environment is missing Python dependencies:
 
-User input needed: decide how to handle EULA acceptance using an explicit user action or an official documented noninteractive mechanism. Until the import gate passes, do not run empty-scene headless, Go2 USD conversion, RL training, long simulation, or real robot control.
+- `flatdict`
+- `gymnasium`
+
+User input needed: approve a narrow dependency repair plan for the existing `allgaits-isaaclab-py311` environment, or choose another environment strategy. Until the empty-scene gate passes, do not run Go2 USD conversion, RL training, long simulation, or real robot control.

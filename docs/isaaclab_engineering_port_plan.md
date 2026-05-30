@@ -18,7 +18,7 @@ Engineering port:
 
 - target stack: Isaac Lab + Isaac Sim 5.x + Python 3.11 + Go2 URDF;
 - objective: rebuild the AllGaits behavioral interface in a maintained simulator stack;
-- status: install completed under user-approved 24G policy; import/headless is blocked by the Isaac Sim / Omniverse EULA prompt.
+- status: install completed under user-approved 24G policy; EULA import and Torch CUDA smokes passed; empty-scene headless is blocked by missing Python dependencies in the current Isaac Lab environment.
 
 ## Version Selection
 
@@ -82,7 +82,17 @@ python -m pip install -U torch==2.7.0 torchvision==0.22.0 --index-url https://do
 
 `--install none` is intentional for the first gate because this round forbids `sudo` and `apt`; full learning-framework installs can pull optional dependencies that document system packages.
 
-Result: the environment was created and package/source install completed. The import gate then failed because Isaac Sim prompted for NVIDIA Omniverse EULA acceptance in a noninteractive shell.
+Result: the environment was created and package/source install completed. The first import gate then failed because Isaac Sim prompted for NVIDIA Omniverse EULA acceptance in a noninteractive shell.
+
+P4.1.1 result:
+
+- User explicitly accepted the NVIDIA Omniverse / Isaac Sim EULA.
+- Temporary `OMNI_KIT_ACCEPT_EULA=YES` was used only in current commands.
+- `/home/kaiwen/allgaits_workspace` was created as an ASCII symlink to the canonical Windows workspace.
+- Isaac Lab import passed.
+- Torch Blackwell smoke passed.
+- Empty-scene headless failed after Isaac Sim startup because `flatdict` and `gymnasium` are missing.
+- Go2 URDF normalization/import were skipped by gate.
 
 ## Smoke Command After Import Is Unblocked
 
@@ -92,4 +102,4 @@ Use the official wrapper and only headless examples:
 ./isaaclab.sh -p scripts/tutorials/00_sim/create_empty.py --headless
 ```
 
-If the script path or `--headless` flag changes, stop and record an issue instead of guessing.
+If the script path or `--headless` flag changes, stop and record an issue instead of guessing. Do not install missing dependencies without explicit approval.

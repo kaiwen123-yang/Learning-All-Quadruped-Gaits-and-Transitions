@@ -4,32 +4,27 @@ Generated: 2026-05-30
 
 ## Status
 
-`skipped_due_to_isaaclab_import_gate`
+`passed`
 
-The P4.1 chain stopped after Isaac Lab import failed on the NVIDIA Omniverse EULA prompt. The CUDA tensor operation:
+After the EULA import gate passed, P4.1.1 ran the minimal CUDA tensor operation in `allgaits-isaaclab-py311`:
 
 ```python
 torch.ones((8,), device="cuda") + 1
+torch.cuda.synchronize()
 ```
 
-was not run in this chain.
+## Result
 
-## Metadata Probe
-
-A metadata-only torch probe confirmed the installed environment shape:
-
-- Conda env: `allgaits-isaaclab-py311`
-- Python: `3.11.15`
 - Torch: `2.7.0+cu128`
 - `torch.version.cuda`: `12.8`
 - `torch.cuda.is_available()`: `True`
 - GPU: NVIDIA GeForce RTX 5080 Laptop GPU
-- Device capability: `(12, 0)`
+- Device capability: `[12, 0]`
+- Result tensor: eight `2.0` values
+- Failure type: `None`
 
-This is not counted as a passed Blackwell tensor smoke because the import gate failed first.
+Reports:
 
-## Reports
-
-- `$WORKSPACE_ROOT/reports/isaaclab_torch_cuda_smoke_24g.json`
-- `$WORKSPACE_ROOT/logs/isaaclab_torch_cuda_smoke_24g.log`
+- `$WORKSPACE_ROOT/reports/isaaclab_torch_cuda_smoke_eula_retry.json`
+- `$WORKSPACE_ROOT/logs/isaaclab_torch_cuda_smoke_eula_retry.log`
 

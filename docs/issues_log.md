@@ -157,13 +157,26 @@ P3.1.1 closure note: this issue is mitigated for command-scoped execution. `libp
 
 ## Issue_20260530_2240_isaacsim_eula_import_gate
 
-- Status: open
+- Status: resolved_for_import_with_user_accepted_eula
 - Area: Isaac Lab / Isaac Sim import gate
 - Symptom: importing Isaac Sim / Isaac Lab prompts for NVIDIA Omniverse EULA acceptance in a noninteractive shell.
 - Error text: `Unable to bootstrap inner kit kernel: EOF when reading a line` followed by `Do you accept the EULA? (Yes/No):`
 - Trigger: `conda run -n allgaits-isaaclab-py311 python scripts/test_isaaclab_import.py`.
 - Evidence: Isaac Sim / Isaac Lab package install completed in `allgaits-isaaclab-py311`, but import failed before empty-scene validation.
 - Initial judgement: stop after import gate failure. Do not run empty-scene, Go2 USD conversion, RL training, long simulation, or real robot control.
-- Resolution: pending explicit user acceptance or an official documented noninteractive EULA acceptance mechanism.
-- Verification: `logs/isaaclab_import_test_24g.log` and `reports/isaaclab_import_test_24g.json`.
+- Resolution: user explicitly accepted the NVIDIA Omniverse / Isaac Sim EULA and allowed temporary command-scoped `OMNI_KIT_ACCEPT_EULA=YES`. The retry did not edit shell profiles.
+- Verification: `logs/isaaclab_import_test_eula_accepted.log` and `reports/isaaclab_import_test_eula_accepted.json` record `status=passed`.
 - Obsidian note: `05_Issues/Issue_20260530_2240_isaacsim_eula_import_gate.md`
+
+## Issue_20260530_2333_isaaclab_empty_scene_missing_deps
+
+- Status: open
+- Area: Isaac Lab engineering port empty-scene headless gate
+- Symptom: the official empty-scene script reached Isaac Sim startup but failed on missing Python modules.
+- Error text: `ModuleNotFoundError: No module named 'flatdict'`; extension startup also reported `No module named 'gymnasium'`.
+- Trigger: `timeout 120s ./isaaclab.sh -p scripts/tutorials/00_sim/create_empty.py --headless` in `allgaits-isaaclab-py311`.
+- Evidence: EULA import gate passed first, Torch Blackwell smoke passed, then the headless log recorded missing dependencies.
+- Initial judgement: the current Isaac Lab install is incomplete for headless simulation. Stop here because this round forbids reinstall unless reported first.
+- Resolution: not resolved in this round. No `sudo`, `apt`, system CUDA/driver/ROS change, shell profile edit, conda env recreation, reinstall, RL training, or real robot control was attempted.
+- Verification: `logs/isaaclab_empty_scene_headless_eula_retry.log` and `reports/isaaclab_empty_scene_headless_eula_retry_result.json`.
+- Obsidian note: `05_Issues/Issue_20260530_2333_isaaclab_empty_scene_missing_deps.md`

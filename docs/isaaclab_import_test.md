@@ -4,27 +4,23 @@ Generated: 2026-05-30
 
 ## Status
 
-`failed`
+`passed`
 
-Failure type:
+P4.1.1 retried the import gate after the user explicitly accepted the NVIDIA Omniverse / Isaac Sim EULA and allowed command-scoped `OMNI_KIT_ACCEPT_EULA=YES`.
 
-`isaacsim_eula_not_accepted_import_gate`
+No shell profile was edited. The environment variable was not persisted.
 
-The import gate was attempted in `allgaits-isaaclab-py311` after Isaac Sim / Isaac Lab package installation completed. The process failed when importing Isaac Sim prompted for the NVIDIA Omniverse EULA in a noninteractive shell:
-
-```text
-Unable to bootstrap inner kit kernel: EOF when reading a line
-Do you accept the EULA? (Yes/No):
-```
-
-No empty scene headless run, Go2 USD conversion, RL training, long simulation, or real robot control was started after this failure.
-
-## Environment
+## Result
 
 - Conda env: `allgaits-isaaclab-py311`
 - Python: `3.11.15`
-- Torch installed: `2.7.0+cu128`
+- Isaac Lab checkout: `v2.3.2`, commit `37ddf626871758333d6ed89cf64ad702aef127d0`
+- Isaac Sim import: `passed`
+- Isaac Lab import: `passed`
+- `isaaclab.__version__`: `0.54.2`
+- Torch: `2.7.0+cu128`
 - `torch.version.cuda`: `12.8`
+- `torch.cuda.is_available()`: `True`
 - GPU: NVIDIA GeForce RTX 5080 Laptop GPU
 - Device capability: `[12, 0]`
 - WSL RAM: about 23.47 GiB
@@ -33,12 +29,14 @@ No empty scene headless run, Go2 USD conversion, RL training, long simulation, o
 - `memory_user_accepted_24g_plus_swap=true`
 - `training_allowed=false`
 
+The import script adds the Isaac Lab `source/*` directories to `sys.path` for this probe because the local checkout is present but normal package metadata is incomplete.
+
 ## Reports
 
-- `$WORKSPACE_ROOT/logs/isaaclab_import_test_24g.log`
-- `$WORKSPACE_ROOT/reports/isaaclab_import_test_24g.json`
+- `$WORKSPACE_ROOT/reports/isaaclab_import_test_eula_accepted.json`
+- `$WORKSPACE_ROOT/logs/isaaclab_import_test_eula_accepted.log`
 
 ## Next Gate
 
-Resolve the NVIDIA Omniverse EULA acceptance gate using explicit user acceptance or an official documented noninteractive mechanism. Do not run empty-scene or Go2 import smoke until the import test passes.
+Run Torch Blackwell smoke and empty-scene headless. Do not run RL training or real robot control.
 

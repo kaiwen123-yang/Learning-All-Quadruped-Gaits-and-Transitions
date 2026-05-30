@@ -47,7 +47,10 @@ Current P4 status:
 - Go2 asset audit: done
 - Go2 leg mapping: done
 - Isaac Lab install: completed in `allgaits-isaaclab-py311` under the user-approved 24G policy
-- Isaac Lab import/headless: blocked by NVIDIA Omniverse EULA prompt during import
+- Isaac Lab import: passed after user EULA acceptance with temporary `OMNI_KIT_ACCEPT_EULA=YES`
+- Torch Blackwell smoke: passed on `torch 2.7.0+cu128` / CUDA `12.8`
+- Isaac Lab empty-scene headless: blocked by missing `flatdict` and `gymnasium`
+- Go2 URDF normalization/import: skipped until empty-scene headless passes
 
 Port obligations:
 

@@ -5,6 +5,7 @@ from __future__ import annotations
 
 from datetime import datetime
 import json
+import os
 from pathlib import Path
 import shutil
 import sys
@@ -56,6 +57,32 @@ def _swap_visible_gib() -> float | None:
     except Exception:
         return None
     return round(total_kb / 1024 / 1024, 2)
+
+
+def _path_encoding_guard() -> dict[str, object]:
+    workspace = get_workspace_root()
+    resolved = workspace.resolve() if workspace.exists() else workspace
+    return {
+        "workspace_root": str(workspace),
+        "workspace_root_is_ascii": all(ord(ch) < 128 for ch in str(workspace)),
+        "workspace_root_exists": workspace.exists(),
+        "workspace_root_is_symlink": workspace.is_symlink(),
+        "workspace_root_resolved": str(resolved),
+        "canonical_workspace_root": os.environ.get("CANONICAL_WORKSPACE_ROOT") or str(resolved),
+        "uses_ascii_symlink": workspace.is_symlink() and all(ord(ch) < 128 for ch in str(workspace)),
+    }
+
+
+def _eula_gate() -> dict[str, object]:
+    value = os.environ.get("OMNI_KIT_ACCEPT_EULA")
+    return {
+        "user_explicit_eula_acceptance": True,
+        "eula_env_var": "OMNI_KIT_ACCEPT_EULA",
+        "eula_env_present": value is not None,
+        "eula_env_value": value,
+        "eula_env_value_accepted": value is not None and value.lower() in {"y", "yes", "1"},
+        "persisted_to_shell_profile": False,
+    }
 
 
 def _mesh_refs(root: ET.Element) -> list[str]:
@@ -138,6 +165,8 @@ def normalize_go2_urdf() -> dict[str, object]:
         "missing_expected_movable_joints": missing_joints,
         "leg_mapping": LEG_MAPPING,
         "known_go2_config_issue": "Fl_thigh_joint should be FL_thigh_joint",
+        "eula_gate": _eula_gate(),
+        "path_encoding_guard": _path_encoding_guard(),
         "memory_visible_gib": memory_visible_gib,
         "swap_visible_gib": _swap_visible_gib(),
         "memory_below_official_recommended": (
@@ -153,7 +182,7 @@ def normalize_go2_urdf() -> dict[str, object]:
 def render_markdown(payload: dict[str, object]) -> str:
     return "\n".join(
         [
-            "# Go2 URDF Normalization 24G Report",
+            "# Go2 URDF Normalization EULA Retry Report",
             "",
             f"Generated: {payload['generated']}",
             "",
@@ -167,6 +196,8 @@ def render_markdown(payload: dict[str, object]) -> str:
             f"- Missing meshes: `{payload['missing_meshes']}`",
             f"- Leg mapping: `{payload['leg_mapping']}`",
             f"- Known Go2 config issue: `{payload['known_go2_config_issue']}`",
+            f"- EULA gate: `{payload['eula_gate']}`",
+            f"- Path encoding guard: `{payload['path_encoding_guard']}`",
             f"- memory_visible_gib: `{payload['memory_visible_gib']}`",
             f"- swap_visible_gib: `{payload['swap_visible_gib']}`",
             f"- memory_below_official_recommended: `{payload['memory_below_official_recommended']}`",
@@ -188,6 +219,8 @@ def main() -> int:
             "status": "failed",
             "failure_type": "go2_urdf_normalization_failed",
             "error": repr(exc),
+            "eula_gate": _eula_gate(),
+            "path_encoding_guard": _path_encoding_guard(),
             "memory_visible_gib": memory_visible_gib,
             "swap_visible_gib": _swap_visible_gib(),
             "memory_below_official_recommended": (
@@ -195,15 +228,19 @@ def main() -> int:
             ),
             "memory_user_accepted_24g_plus_swap": True,
             "training_allowed": False,
+            "viewer_allowed": False,
+            "real_robot_control_allowed": False,
         }
     report_dir = workspace_subdir("reports")
     log_dir = workspace_subdir("logs")
-    (report_dir / "go2_urdf_normalization_24g.json").write_text(
-        json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8"
-    )
-    (report_dir / "go2_urdf_normalization_24g_report.md").write_text(render_markdown(payload), encoding="utf-8")
+    json_text = json.dumps(payload, indent=2, ensure_ascii=False)
+    for name in ["go2_urdf_normalization_eula_retry.json", "go2_urdf_normalization_24g.json"]:
+        (report_dir / name).write_text(json_text + "\n", encoding="utf-8")
+    for name in ["go2_urdf_normalization_eula_retry_report.md", "go2_urdf_normalization_24g_report.md"]:
+        (report_dir / name).write_text(render_markdown(payload), encoding="utf-8")
     lines = [f"{key}={value}" for key, value in payload.items()]
-    (log_dir / "go2_urdf_normalization_24g.log").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    for name in ["go2_urdf_normalization_eula_retry.log", "go2_urdf_normalization_24g.log"]:
+        (log_dir / name).write_text("\n".join(lines) + "\n", encoding="utf-8")
     for line in lines:
         print(line)
     return 0 if payload["status"] == "passed" else 1

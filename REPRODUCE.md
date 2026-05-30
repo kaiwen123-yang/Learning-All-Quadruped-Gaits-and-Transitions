@@ -87,7 +87,12 @@ Current P4 result:
 - Previous Isaac Lab memory blocker was corrected to `blocked_by_wsl_memory_preflight`; after the WSL recheck, about 23.47 GiB RAM + 64 GiB swap was accepted only for install/import/headless smoke.
 - `allgaits-isaaclab-py311` was created with Python 3.11.15.
 - Isaac Sim / Isaac Lab packages installed for tag `v2.3.2`.
-- Isaac Lab import failed because Isaac Sim prompted for NVIDIA Omniverse EULA acceptance in a noninteractive shell.
+- P4.1.1 recorded the user's explicit NVIDIA Omniverse / Isaac Sim EULA acceptance and used temporary `OMNI_KIT_ACCEPT_EULA=YES` only for the current commands.
+- ASCII path guard created `/home/kaiwen/allgaits_workspace -> $WORKSPACE_ROOT`; malformed Desktop path scan found no matching bad folder.
+- Isaac Lab import passed after adding Isaac Lab `source/*` directories for discovery.
+- Torch Blackwell smoke passed with `torch 2.7.0+cu128`, CUDA `12.8`, `torch.cuda.is_available()=True`, capability `[12, 0]`.
+- Empty-scene headless failed after Isaac Sim startup because the current Isaac Lab environment is missing `flatdict` and `gymnasium`.
+- Go2 URDF normalization and import/USD smoke were skipped because empty-scene headless did not pass.
 
 Safe local checks that do not require Isaac Lab:
 
@@ -97,4 +102,4 @@ python3 scripts/check_go2_leg_order_mapping.py
 python3 -m pytest tests/test_go2_urdf_audit_logic.py tests/test_go2_leg_order_mapping.py tests/test_isaaclab_script_paths.py
 ```
 
-Do not run empty-scene, URDF import/USD conversion, RL training, environment scaling, or real robot control until the Isaac Sim / Omniverse EULA import gate is resolved and the import smoke passes.
+Do not install or reinstall Isaac Lab dependencies without explicit approval. Do not run URDF import/USD conversion, RL training, environment scaling, or real robot control until the empty-scene dependency gate is repaired and the headless smoke passes.

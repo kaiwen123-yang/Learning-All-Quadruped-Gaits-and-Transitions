@@ -4,19 +4,19 @@ Generated: 2026-05-30
 
 ## Status
 
-`skipped_due_to_empty_scene_not_passed`
+`skipped_empty_scene_headless_failed`
 
-The normalization script exists, but P4.1 did not run normalization because the required earlier gates did not pass:
+Go2 URDF normalization was not run in P4.1.1 because the empty-scene headless gate failed first on missing Isaac Lab Python dependencies.
 
-1. Isaac Lab import failed on the NVIDIA Omniverse EULA prompt.
-2. Empty scene headless was skipped.
-3. Go2 normalization is only allowed after empty scene headless succeeds.
+The original URDF archive and unpacked source were not modified.
 
 ## Planned Normalization
 
-The original URDF archive and unpacked source must not be modified. The script generates a copy at:
+The generated normalized copy remains planned at:
 
-`$WORKSPACE_ROOT/external/assets/go2_urdf/normalized/go2_description_normalized.urdf`
+```bash
+$WORKSPACE_ROOT/external/assets/go2_urdf/normalized/go2_description_normalized.urdf
+```
 
 Normalization goals:
 
@@ -26,16 +26,8 @@ Normalization goals:
 - Preserve AllGaits-to-Go2 mapping: `FR->FR`, `FL->FL`, `HR->RR`, `HL->RL`.
 - Record the known config issue: `Fl_thigh_joint` should be `FL_thigh_joint`.
 
-## Script
+Reports:
 
-```bash
-python3 scripts/test_go2_urdf_normalization.py
-```
-
-The script uses only Python stdlib and does not require Isaac Lab for normal pytest collection.
-
-## Reports
-
-- `$WORKSPACE_ROOT/reports/go2_urdf_normalization_24g_report.md`
-- `$WORKSPACE_ROOT/logs/go2_urdf_normalization_24g.log`
+- `$WORKSPACE_ROOT/reports/go2_urdf_normalization_eula_retry_report.md`
+- `$WORKSPACE_ROOT/logs/go2_urdf_normalization_eula_retry.log`
 

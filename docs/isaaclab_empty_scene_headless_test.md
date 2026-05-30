@@ -4,29 +4,46 @@ Generated: 2026-05-30
 
 ## Status
 
-`skipped_due_to_isaaclab_import_gate`
+`failed`
 
-The official empty scene headless test was not run. Isaac Lab import failed first because Isaac Sim prompted for the NVIDIA Omniverse EULA in a noninteractive shell.
+Failure type:
 
-## Intended Command
+`empty_scene_headless_missing_python_dependency`
 
-After the import/EULA gate is resolved and Isaac Lab `v2.3.2` imports in `allgaits-isaaclab-py311`, use:
+The official v2.3.2 script path is:
 
 ```bash
-cd "$WORKSPACE_ROOT/external/IsaacLab"
-./isaaclab.sh -p scripts/tutorials/00_sim/create_empty.py --headless
+scripts/tutorials/00_sim/create_empty.py
 ```
 
-Constraints:
+The previously suggested `source/standalone/tutorials/00_sim/create_empty.py` path does not exist in this checkout.
 
-- timeout 120 seconds;
-- headless only;
-- no viewer;
-- no RL training;
-- no env-count scaling.
+## Attempted Command
 
-## Result Files
+```bash
+cd /home/kaiwen/allgaits_workspace/external/IsaacLab
+OMNI_KIT_ACCEPT_EULA=YES \
+ALLGAITS_WORKSPACE_ROOT=/home/kaiwen/allgaits_workspace \
+ISAACLAB_ROOT=/home/kaiwen/allgaits_workspace/external/IsaacLab \
+PYTHONPATH=/home/kaiwen/allgaits_workspace/external/IsaacLab/source/isaaclab:... \
+timeout 120s ./isaaclab.sh -p scripts/tutorials/00_sim/create_empty.py --headless
+```
 
-- `$WORKSPACE_ROOT/logs/isaaclab_empty_scene_headless_24g.log`
-- `$WORKSPACE_ROOT/reports/isaaclab_empty_scene_headless_24g_report.md`
-- `$WORKSPACE_ROOT/reports/isaaclab_empty_scene_headless_24g_result.json`
+The first wrapper attempt failed before launch because `isaaclab` was not discoverable. A second attempt added the Isaac Lab `source/*` directories through command-scoped `PYTHONPATH`; Isaac Sim then launched far enough to create a Kit log, but the script failed on missing Python dependencies.
+
+Observed missing modules:
+
+- `flatdict`
+- `gymnasium`
+
+No `sudo`, `apt`, reinstall, shell profile edit, RL training, long simulation, viewer, or real robot control was attempted.
+
+Reports:
+
+- `$WORKSPACE_ROOT/logs/isaaclab_empty_scene_headless_eula_retry.log`
+- `$WORKSPACE_ROOT/reports/isaaclab_empty_scene_headless_eula_retry_report.md`
+- `$WORKSPACE_ROOT/reports/isaaclab_empty_scene_headless_eula_retry_result.json`
+
+## Next Gate
+
+Stop and repair the Isaac Lab Python dependency gate only after explicit user approval for the required install action. Go2 normalization and import/USD smoke remain skipped.

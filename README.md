@@ -13,13 +13,14 @@ No Isaac Gym, Isaac Lab, or RL training was installed or started in the first st
 
 P3.1 later created the approved isolated `allgaits-igym-py38` environment and installed the local Isaac Gym Preview 4 Python package. P3.1.1 proved the import failure can be fixed with command-scoped `LD_LIBRARY_PATH`, but the strict route is now blocked because PyTorch CUDA cannot execute a minimal kernel on RTX 5080 `sm_120`. No headless sample or training was run.
 
-P4 switches to the approved Isaac Lab engineering port route. This is not a strict reproduction. The target is Isaac Lab `v2.3.2` / Isaac Sim 5.x / Python 3.11 with a Go2 URDF asset gate. P4.1 corrected the previous memory result to `blocked_by_wsl_memory_preflight`, then resolved it only for install/import/headless under the user-approved 24G WSL policy. Isaac Lab installed in `allgaits-isaaclab-py311`, but import/headless is now blocked by the NVIDIA Omniverse EULA prompt during Isaac Sim import.
+P4 switches to the approved Isaac Lab engineering port route. This is not a strict reproduction. The target is Isaac Lab `v2.3.2` / Isaac Sim 5.x / Python 3.11 with a Go2 URDF asset gate. P4.1 corrected the previous memory result to `blocked_by_wsl_memory_preflight`, then resolved it only for install/import/headless under the user-approved 24G WSL policy. P4.1.1 used the user's explicit EULA acceptance through temporary `OMNI_KIT_ACCEPT_EULA=YES`; Isaac Lab import and Torch Blackwell CUDA smoke passed, but empty-scene headless is blocked by missing Python dependencies (`flatdict`, `gymnasium`) in the current Isaac Lab environment.
 
 ## Paths
 
 ```bash
 REPO_ROOT=/home/kaiwen/code/Learning-All-Quadruped-Gaits-and-Transitions
 WORKSPACE_ROOT=/mnt/c/Users/ykw/Desktop/泛源定位与组合导航/Learning-All-Quadruped-Gaits-and-Transitions
+ASCII_WORKSPACE_ROOT=/home/kaiwen/allgaits_workspace
 OBSIDIAN_VAULT_DIR=$WORKSPACE_ROOT/notes/obsidian
 ```
 
@@ -39,15 +40,17 @@ scripts/sync_workspace.sh
 
 ## Current Status
 
-- Branch: `repro/isaaclab-install-headless-go2-gate-24g`
-- Stage: P4.1 Isaac Lab install/import/headless gate under 24G WSL policy
+- Branch: `repro/isaaclab-eula-path-guard-go2-retry`
+- Stage: P4.1.1 Isaac Lab EULA/path guard/headless retry under 24G WSL policy
 - Strict Isaac Gym reproduction: blocked on RTX 5080 `sm_120`
 - Strict Isaac Gym feasibility plan: local package hash, extraction, conda env, pip install, and loader-path import succeeded; minimal Torch CUDA kernel failed with `no kernel image is available for execution on the device`
 - P3.2 Go1/legged_gym strict integration: cancelled/no-go
-- Isaac Lab engineering port: in progress; install completed, import/headless blocked by Isaac Sim / Omniverse EULA acceptance gate
+- Isaac Lab engineering port: in progress; install completed, EULA import gate passed, Torch Blackwell smoke passed, empty-scene headless blocked by missing `flatdict` / `gymnasium`
 - WSL memory: about 23.47 GiB RAM + 64 GiB swap; below official 32 GB recommendation, accepted only for install/import/headless smoke
+- ASCII path guard: `/home/kaiwen/allgaits_workspace` points to the canonical Windows workspace; malformed Desktop path scan found no matches
 - Go2 URDF asset audit: done
 - Go2 leg mapping: done, `FR->FR`, `FL->FL`, `HR->RR`, `HL->RL`
+- Go2 URDF normalization/import: skipped until empty-scene headless passes
 - Training: not started
 
 ## Paper Source
