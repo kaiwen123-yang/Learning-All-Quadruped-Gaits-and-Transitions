@@ -105,9 +105,9 @@
 - Output: engineering port plan, Go2 asset audit, leg-order mapping, install/headless/import gates.
 - Acceptance: explicitly documented as a port, not a strict reproduction.
 - Current status: in_progress.
-- Results: strict Isaac Gym route marked `blocked_on_torch_sm120`; Isaac Lab port route documented as engineering port; Go2 zip archived and unpacked; Go2 URDF stdlib asset audit passed; leg mapping passed; P4.1.1 EULA import and Torch CUDA smoke passed; P4.1.2 repaired `flatdict` and `gymnasium`.
-- Risks: results may not match the paper because simulator, APIs, and assets differ; current WSL memory is below the official Isaac Lab / Isaac Sim 32 GB recommendation; empty-scene headless currently exposes the next missing Isaac Lab Python dependency, `prettytable`.
-- Next step: approve or reject another narrow dependency gate for `prettytable==3.3.0` and pip resolver conflict handling.
+- Results: strict Isaac Gym route marked `blocked_on_torch_sm120`; Isaac Lab port route documented as engineering port; Go2 zip archived and unpacked; Go2 URDF stdlib asset audit passed; leg mapping passed; P4.1.1 EULA import and Torch CUDA smoke passed; P4.1.2 repaired `flatdict` and `gymnasium`; P4.1.3 repaired `prettytable`.
+- Risks: results may not match the paper because simulator, APIs, and assets differ; current WSL memory is below the official Isaac Lab / Isaac Sim 32 GB recommendation; empty-scene headless currently exposes the next missing Isaac Lab Python dependency, `hid`.
+- Next step: run another narrow dependency gate only after user approval and after confirming the exact `hid` package requirement from local Isaac Lab metadata or official docs.
 
 ## P4.0 WSL Memory Repair
 
@@ -121,8 +121,8 @@
 
 - Goal: create `allgaits-isaaclab-py311`, install Isaac Lab/Isaac Sim only inside that env, run import, torch CUDA, and empty scene headless gates.
 - Current status: partial_gate.
-- Reason: installation completed; the initial import was blocked by EULA, then P4.1.1 resolved the EULA import gate and Torch CUDA gate; P4.1.2 repaired approved missing deps; empty-scene headless now fails on `prettytable`.
-- Results: `allgaits-isaaclab-py311` created with Python 3.11.15; Isaac Lab `v2.3.2` installed with Isaac Sim 5.1.0 and Torch `2.7.0+cu128`; import passed with temporary `OMNI_KIT_ACCEPT_EULA=YES`; Torch tensor smoke passed; `flatdict` / `gymnasium` were repaired; empty-scene failed on `prettytable`.
+- Reason: installation completed; the initial import was blocked by EULA, then P4.1.1 resolved the EULA import gate and Torch CUDA gate; P4.1.2 repaired approved `flatdict` / `gymnasium`; P4.1.3 repaired approved `prettytable`; empty-scene headless now fails on `hid`.
+- Results: `allgaits-isaaclab-py311` created with Python 3.11.15; Isaac Lab `v2.3.2` installed with Isaac Sim 5.1.0 and Torch `2.7.0+cu128`; import passed with temporary `OMNI_KIT_ACCEPT_EULA=YES`; Torch tensor smoke passed; `flatdict` / `gymnasium` / `prettytable` were repaired; empty-scene failed on `hid`.
 - Next step: approve or reject a narrow dependency repair plan for the existing env.
 
 ## P4.1.1 Isaac Lab EULA Path Guard Retry
@@ -154,6 +154,22 @@
 - Safety: no `sudo`, `apt`, system CUDA/driver/ROS2 changes, shell profile edits, conda env recreation, broad reinstall, training, long simulation, or real robot control.
 - Next step: another narrow dependency gate only after user approval.
 
+## P4.1.3 Isaac Lab PrettyTable Narrow Repair Headless Go2 Retry
+
+- Goal: install only local Isaac Lab `setup.py` confirmed `prettytable==3.3.0`, recheck dependency state, import, Torch CUDA, and empty-scene headless, then proceed to Go2 only if headless passes.
+- Current status: failed_missing_next_dependency.
+- PrettyTable repair: done.
+- Direct package installed: `prettytable==3.3.0`.
+- `wcwidth`: already present as `0.7.0`; not installed this round.
+- Resolver conflicts: `packaging==26.2` and `psutil==7.2.2` conflicts remain documented and unrepaired.
+- Import recheck: done.
+- Torch Blackwell smoke recheck: done.
+- Empty scene headless: failed on `hid`.
+- Go2 URDF normalization: skipped.
+- Go2 URDF import smoke: skipped.
+- Safety: no `sudo`, `apt`, system CUDA/driver/ROS2 changes, shell profile edits, conda env recreation, broad reinstall, packaging/psutil repair, training, long simulation, or real robot control.
+- Next step: another narrow dependency gate only after user approval and dependency evidence review.
+
 ## P4.2 Go2 URDF Asset Audit
 
 - Goal: validate user-provided Go2 URDF archive before import or control integration.
@@ -166,7 +182,7 @@
 
 - Goal: create a generated normalized URDF copy without modifying the original archive or source URDF.
 - Current status: skipped_empty_scene_headless_missing_next_dependency.
-- Reason: gated behind empty-scene headless success; P4.1.2 empty-scene failed on missing `prettytable`.
+- Reason: gated behind empty-scene headless success; P4.1.3 empty-scene failed on missing `hid`.
 - Planned output: `$WORKSPACE_ROOT/external/assets/go2_urdf/normalized/go2_description_normalized.urdf`.
 - Next step: run after Isaac Lab import and empty-scene headless pass.
 
@@ -174,7 +190,7 @@
 
 - Goal: use official Isaac Lab/Isaac Sim URDF importer to parse and optionally convert Go2 to USD.
 - Current status: skipped_empty_scene_headless_missing_next_dependency.
-- Reason: Isaac Lab import and Torch CUDA passed, approved dependency repair completed, but empty-scene headless did not pass.
+- Reason: Isaac Lab import and Torch CUDA passed, approved dependency repairs completed, but empty-scene headless did not pass because `hid` is missing.
 - Next step: run only after empty-scene dependency gate passes.
 
 ## P5 AllGaits CPG-to-IsaacLab Task Design

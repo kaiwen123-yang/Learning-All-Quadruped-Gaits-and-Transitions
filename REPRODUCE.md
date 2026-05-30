@@ -93,7 +93,9 @@ Current P4 result:
 - Torch Blackwell smoke passed with `torch 2.7.0+cu128`, CUDA `12.8`, `torch.cuda.is_available()=True`, capability `[12, 0]`.
 - P4.1.2 repaired `flatdict==4.0.1` and `gymnasium==1.2.1`; `flatdict` needed the approved `setuptools<82` / `--no-build-isolation` fallback.
 - After repair, Isaac Lab import and Torch Blackwell smoke still passed.
-- Empty-scene headless now fails on the next missing setup.py dependency, `prettytable==3.3.0`, which was outside the P4.1.2 allowlist.
+- P4.1.3 installed only `prettytable==3.3.0`; `wcwidth` was already present and was not installed in this round.
+- After repair, Isaac Lab import and Torch Blackwell smoke still passed.
+- Empty-scene headless now fails on the next missing dependency, `hid`, which is outside the P4.1.3 allowlist.
 - Go2 URDF normalization and import/USD smoke remain skipped because empty-scene headless did not pass.
 
 Safe local checks that do not require Isaac Lab:
@@ -104,4 +106,4 @@ python3 scripts/check_go2_leg_order_mapping.py
 python3 -m pytest tests/test_go2_urdf_audit_logic.py tests/test_go2_leg_order_mapping.py tests/test_isaaclab_script_paths.py
 ```
 
-Do not install `prettytable` or repair pip resolver conflicts without explicit approval. Do not run URDF import/USD conversion, RL training, environment scaling, or real robot control until the empty-scene dependency gate is repaired and the headless smoke passes.
+Do not install the package that provides `hid` or repair pip resolver conflicts without explicit approval and dependency evidence review. Do not run URDF import/USD conversion, RL training, environment scaling, or real robot control until the empty-scene dependency gate is repaired and the headless smoke passes.

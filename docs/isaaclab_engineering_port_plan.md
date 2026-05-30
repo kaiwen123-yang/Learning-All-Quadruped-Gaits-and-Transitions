@@ -18,7 +18,7 @@ Engineering port:
 
 - target stack: Isaac Lab + Isaac Sim 5.x + Python 3.11 + Go2 URDF;
 - objective: rebuild the AllGaits behavioral interface in a maintained simulator stack;
-- status: install completed under user-approved 24G policy; EULA import and Torch CUDA smokes passed; P4.1.2 repaired `flatdict` and `gymnasium`, but empty-scene headless is now blocked by missing `prettytable`.
+- status: install completed under user-approved 24G policy; EULA import and Torch CUDA smokes passed; P4.1.2 repaired `flatdict` and `gymnasium`; P4.1.3 repaired `prettytable`; empty-scene headless is now blocked by missing `hid`.
 
 ## Version Selection
 
@@ -104,6 +104,16 @@ P4.1.2 result:
 - `prettytable` was not installed because it was outside the P4.1.2 allowlist.
 - Go2 URDF normalization/import were skipped by gate.
 
+P4.1.3 result:
+
+- `prettytable==3.3.0` was installed in the existing `allgaits-isaaclab-py311` environment.
+- `wcwidth==0.7.0` was already present and was not installed in this round.
+- `packaging==26.2` and `psutil==7.2.2` resolver conflicts remain documented and unrepaired.
+- Isaac Lab import and Torch CUDA smoke still pass.
+- Empty-scene headless now reports missing `hid`.
+- `hid` was not installed because it was outside the P4.1.3 allowlist.
+- Go2 URDF normalization/import were skipped by gate.
+
 ## Smoke Command After Import Is Unblocked
 
 Use the official wrapper and only headless examples:
@@ -112,4 +122,4 @@ Use the official wrapper and only headless examples:
 ./isaaclab.sh -p scripts/tutorials/00_sim/create_empty.py --headless
 ```
 
-If the script path or `--headless` flag changes, stop and record an issue instead of guessing. Do not install missing dependencies without explicit approval.
+If the script path or `--headless` flag changes, stop and record an issue instead of guessing. Do not install missing dependencies without explicit approval and local setup/official-doc evidence.

@@ -1,7 +1,7 @@
----
+﻿---
 title: AllGaits Project Index
 created: 2026-05-30T15:35:00+08:00
-updated: 2026-05-30T22:40:00+08:00
+updated: 2026-05-31T00:45:00+08:00
 tags: [allgaits, index, reproduction]
 source: project_bootstrap
 status: active
@@ -9,11 +9,10 @@ status: active
 
 # AllGaits Project Index
 
-## 项目目标
+## 椤圭洰鐩爣
 
-在 Windows + WSL2 Ubuntu 22.04 环境中复现 [[AllGaits_2411_04787v1]]，形成代码、实验结果、环境审计、问题记录和知识网络。
-
-## 当前阶段
+鍦?Windows + WSL2 Ubuntu 22.04 鐜涓鐜?[[AllGaits_2411_04787v1]]锛屽舰鎴愪唬鐮併€佸疄楠岀粨鏋溿€佺幆澧冨璁°€侀棶棰樿褰曞拰鐭ヨ瘑缃戠粶銆?
+## 褰撳墠闃舵
 
 - P0: done
 - P1/P1.1: done
@@ -22,13 +21,13 @@ status: active
 - P3.2: cancelled/no-go after strict `sm_120` blocker
 - P4: [[IsaacLab_Engineering_Port_Route]] in progress; Go2 asset/mapping done; P4.1 install completed under [[WSL_Memory_Recheck_24G]] policy; import/headless blocked by [[Issue_20260530_2240_isaacsim_eula_import_gate]]
 
-## 路径索引
+## 璺緞绱㈠紩
 
 - REPO_ROOT: `/home/kaiwen/code/Learning-All-Quadruped-Gaits-and-Transitions`
-- WORKSPACE_ROOT: `/mnt/c/Users/ykw/Desktop/泛源定位与组合导航/Learning-All-Quadruped-Gaits-and-Transitions`
-- OBSIDIAN_VAULT_DIR: `/mnt/c/Users/ykw/Desktop/泛源定位与组合导航/Learning-All-Quadruped-Gaits-and-Transitions/notes/obsidian`
+- WORKSPACE_ROOT: `/mnt/c/Users/ykw/Desktop/娉涙簮瀹氫綅涓庣粍鍚堝鑸?Learning-All-Quadruped-Gaits-and-Transitions`
+- OBSIDIAN_VAULT_DIR: `/mnt/c/Users/ykw/Desktop/娉涙簮瀹氫綅涓庣粍鍚堝鑸?Learning-All-Quadruped-Gaits-and-Transitions/notes/obsidian`
 
-## 论文索引
+## 璁烘枃绱㈠紩
 
 - [[AllGaits_2411_04787v1]]
 - [[Paper_Figures_Index]]
@@ -37,7 +36,7 @@ status: active
 - [[Paper_Local_Verification_Log]]
 - [[Paper_Claim_Traceability]]
 
-## 方法索引
+## 鏂规硶绱㈠紩
 
 - [[CPG_Rhythm_Generation]]
 - [[Gait_Coupling_Matrices]]
@@ -54,7 +53,7 @@ status: active
 - [[AllGaits_to_Go2_Port_Decision]]
 - [[IsaacGym_Strict_Route_Final_Decision]]
 
-## 环境索引
+## 鐜绱㈠紩
 
 - [[WSL_Ubuntu22_CUDA_RTX5080]]
 - [[Conda_Environment_Strategy]]
@@ -70,7 +69,7 @@ status: active
 - [[IsaacLab_Torch_Blackwell_Test]]
 - [[WSL_Memory_Recheck_24G]]
 
-## 复现日志索引
+## 澶嶇幇鏃ュ織绱㈠紩
 
 - [[Source_Code_Survey]]
 - [[Bootstrap_Log]]
@@ -84,7 +83,7 @@ status: active
 - [[Go2_URDF_Normalization]]
 - [[Go2_URDF_Import_Smoke]]
 
-## Issue 索引
+## Issue 绱㈠紩
 
 - [[Issue_20260530_1520_wsl_parallel_timeout]]
 - [[Issue_20260530_1530_local_pdf_parser_missing]]
@@ -101,12 +100,50 @@ status: active
 - [[Issue_20260530_2105_go2_config_joint_case_mismatch]]
 - [[Issue_20260530_2240_isaacsim_eula_import_gate]]
 
-## 结果索引
+## 缁撴灉绱㈠紩
 
 - [[Minimal_CPG_Smoke_Test]]
 - [[Gait_Timing_Figures]]
 
 ## Git
 
-- Branch: `repro/isaaclab-install-headless-go2-gate-24g`
-- Latest commit: pending longtask integration commit
+- Branch: `repro/isaaclab-prettytable-headless-go2-retry`
+- Latest commit: pending P4.1.3 commit
+
+## P4.1.1 IsaacLab EULA Path Guard Retry
+
+- [[IsaacLab_EULA_Gate]]: done
+- [[Path_Encoding_Guard]]: done
+- [[IsaacLab_Import_Test]]: passed
+- [[IsaacLab_Torch_Blackwell_Test]]: passed
+- [[IsaacLab_Empty_Scene_Headless_Test]]: failed on missing flatdict / gymnasium
+- [[Go2_URDF_Normalization]]: skipped
+- [[Go2_URDF_Import_Smoke]]: skipped
+- [[Issue_20260530_2333_isaaclab_empty_scene_missing_deps]]: open
+- [[P4_1_1_IsaacLab_EULA_Path_Guard_Retry_Log]]
+
+
+
+## P4.1.2 Dependency Repair Headless Go2
+
+- [[IsaacLab_Dependency_Repair]]: approved deps repaired
+- [[IsaacLab_Import_Test]]: passed
+- [[IsaacLab_Torch_Blackwell_Test]]: passed
+- [[IsaacLab_Empty_Scene_Headless_Test]]: failed on missing `prettytable`
+- [[Go2_URDF_Normalization]]: skipped
+- [[Go2_URDF_Import_Smoke]]: skipped
+- [[Issue_20260531_0015_isaaclab_dependency_or_headless_prettytable]]: open
+- [[Issue_20260531_0007_isaaclab_dependency_or_headless_pip_packaging]]: open
+- [[P4_1_2_Dependency_Repair_Headless_Go2_Log]]
+
+## P4.1.3 PrettyTable Repair Headless Go2
+
+- [[IsaacLab_PrettyTable_Repair]]: done
+- [[IsaacLab_Resolver_Conflicts]]: documented / not repaired
+- [[IsaacLab_Import_Test]]: passed
+- [[IsaacLab_Torch_Blackwell_Test]]: passed
+- [[IsaacLab_Empty_Scene_Headless_Test]]: failed on missing `hid`
+- [[Go2_URDF_Normalization]]: skipped
+- [[Go2_URDF_Import_Smoke]]: skipped
+- [[Issue_20260531_0042_isaaclab_prettytable_or_headless_hid]]: open
+- [[P4_1_3_PrettyTable_Repair_Headless_Go2_Log]]

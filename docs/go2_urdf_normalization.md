@@ -6,7 +6,7 @@ Generated: 2026-05-31
 
 `skipped_empty_scene_headless_missing_next_dependency`
 
-Go2 URDF normalization was not run in P4.1.2 because the empty-scene headless gate failed first on the next missing Isaac Lab dependency, `prettytable`.
+Go2 URDF normalization was not run in P4.1.3 because the empty-scene headless gate failed first on the next missing Isaac Lab dependency, `hid`.
 
 The original URDF archive and unpacked source were not modified.
 
@@ -28,6 +28,5 @@ Normalization goals:
 
 Reports:
 
-- `$WORKSPACE_ROOT/reports/go2_urdf_normalization_after_headless_pass_report.md`
-- `$WORKSPACE_ROOT/logs/go2_urdf_normalization_after_headless_pass.log`
-
+- `$WORKSPACE_ROOT/reports/go2_urdf_normalization_after_prettytable_headless_pass_report.md`
+- `$WORKSPACE_ROOT/logs/go2_urdf_normalization_after_prettytable_headless_pass.log`

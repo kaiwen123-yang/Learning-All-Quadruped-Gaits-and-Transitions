@@ -54,10 +54,14 @@ P4.1.2 repaired the approved missing Python dependencies:
 - `flatdict==4.0.1`
 - `gymnasium==1.2.1`
 
-Current blocker: empty-scene headless now exposes the next missing local Isaac Lab dependency:
+P4.1.3 repaired the approved local Isaac Lab dependency:
 
 - `prettytable==3.3.0`
 
-This version is listed in local `IsaacLab/source/isaaclab/setup.py`, but it was not in the P4.1.2 approved allowlist and was not installed.
+`wcwidth` was already present and was not installed in P4.1.3. `packaging` and `psutil` resolver conflicts remain documented and unrepaired.
 
-User input needed: approve another narrow dependency gate for `prettytable==3.3.0`, and decide whether to repair the `packaging` resolver conflict caused by the approved `setuptools<82 wheel` fallback. Until the empty-scene gate passes, do not run Go2 USD conversion, RL training, long simulation, or real robot control.
+Current blocker: empty-scene headless now exposes the next missing Python module:
+
+- `hid`
+
+User input needed: approve another narrow dependency gate only after confirming the exact package requirement for `hid` from local Isaac Lab metadata or official docs. Do not repair `packaging` or `psutil` unless a separate resolver gate is approved or a runtime failure explicitly requires it. Until the empty-scene gate passes, do not run Go2 USD conversion, RL training, long simulation, or real robot control.

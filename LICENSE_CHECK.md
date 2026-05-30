@@ -34,3 +34,4 @@ No third-party source code was copied in P0/P2. The minimal CPG implementation w
 6. The official IsaacLab repository was cloned only under `WORKSPACE_ROOT/external/IsaacLab` and is not vendored into this repository.
 7. Isaac Sim / Omniverse packages prompt for the NVIDIA Omniverse EULA during import. Do not bypass or accept this automatically; acceptance must be an explicit user action or follow an official documented noninteractive mechanism.
 8. P4.1.2 installed only the approved local Isaac Lab dependency repair targets directly: `flatdict==4.0.1` and `gymnasium==1.2.1`, with approved `setuptools<82` / `wheel` fallback for `flatdict`; pip dependency side effects are documented in `docs/isaaclab_dependency_repair.md`.
+9. P4.1.3 installed only the approved local Isaac Lab dependency repair target directly: `prettytable==3.3.0`; `wcwidth` was already present and was not installed in this round. `packaging` and `psutil` conflicts remain documented and unrepaired.

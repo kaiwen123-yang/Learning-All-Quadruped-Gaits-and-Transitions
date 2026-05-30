@@ -6,7 +6,7 @@ Generated: 2026-05-31
 
 `skipped_empty_scene_headless_missing_next_dependency`
 
-The Go2 URDF import / USD conversion smoke was not attempted because empty-scene headless failed first on missing `prettytable`.
+The Go2 URDF import / USD conversion smoke was not attempted because empty-scene headless failed first on missing `hid`.
 
 ## Asset State
 
@@ -32,6 +32,6 @@ $WORKSPACE_ROOT/external/IsaacLab/scripts/tools/convert_urdf.py
 
 Reports:
 
-- `$WORKSPACE_ROOT/reports/go2_urdf_import_smoke_after_headless_pass_report.md`
-- `$WORKSPACE_ROOT/reports/go2_urdf_import_smoke_after_headless_pass_result.json`
-- `$WORKSPACE_ROOT/logs/go2_urdf_import_smoke_after_headless_pass.log`
+- `$WORKSPACE_ROOT/reports/go2_urdf_import_smoke_after_prettytable_headless_pass_report.md`
+- `$WORKSPACE_ROOT/reports/go2_urdf_import_smoke_after_prettytable_headless_pass_result.json`
+- `$WORKSPACE_ROOT/logs/go2_urdf_import_smoke_after_prettytable_headless_pass.log`

@@ -145,6 +145,7 @@ P4 current state:
 - P4.1.1 EULA import gate passed using temporary command-scoped `OMNI_KIT_ACCEPT_EULA=YES`; do not persist this variable to shell profiles.
 - Torch Blackwell smoke passed on `torch 2.7.0+cu128`, CUDA `12.8`, capability `[12, 0]`.
 - P4.1.2 repaired approved missing dependencies `flatdict==4.0.1` and `gymnasium==1.2.1`.
-- Empty-scene headless is currently blocked by the next missing dependency: `prettytable==3.3.0`.
+- P4.1.3 repaired approved missing dependency `prettytable==3.3.0`; `wcwidth` was already present and not installed in that round.
+- Empty-scene headless is currently blocked by the next missing dependency: `hid`.
 
 Do not install/reinstall additional dependencies, run Go2 USD conversion, RL training, long simulation, or real robot control until the empty-scene dependency gate is explicitly resolved.

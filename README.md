@@ -13,7 +13,7 @@ No Isaac Gym, Isaac Lab, or RL training was installed or started in the first st
 
 P3.1 later created the approved isolated `allgaits-igym-py38` environment and installed the local Isaac Gym Preview 4 Python package. P3.1.1 proved the import failure can be fixed with command-scoped `LD_LIBRARY_PATH`, but the strict route is now blocked because PyTorch CUDA cannot execute a minimal kernel on RTX 5080 `sm_120`. No headless sample or training was run.
 
-P4 switches to the approved Isaac Lab engineering port route. This is not a strict reproduction. The target is Isaac Lab `v2.3.2` / Isaac Sim 5.x / Python 3.11 with a Go2 URDF asset gate. P4.1 corrected the previous memory result to `blocked_by_wsl_memory_preflight`, then resolved it only for install/import/headless under the user-approved 24G WSL policy. P4.1.1 used the user's explicit EULA acceptance through temporary `OMNI_KIT_ACCEPT_EULA=YES`; Isaac Lab import and Torch Blackwell CUDA smoke passed. P4.1.2 repaired `flatdict` and `gymnasium`, but empty-scene headless is now blocked by missing `prettytable==3.3.0`.
+P4 switches to the approved Isaac Lab engineering port route. This is not a strict reproduction. The target is Isaac Lab `v2.3.2` / Isaac Sim 5.x / Python 3.11 with a Go2 URDF asset gate. P4.1 corrected the previous memory result to `blocked_by_wsl_memory_preflight`, then resolved it only for install/import/headless under the user-approved 24G WSL policy. P4.1.1 used the user's explicit EULA acceptance through temporary `OMNI_KIT_ACCEPT_EULA=YES`; Isaac Lab import and Torch Blackwell CUDA smoke passed. P4.1.2 repaired `flatdict` and `gymnasium`; P4.1.3 repaired `prettytable`; empty-scene headless is now blocked by missing `hid`.
 
 ## Paths
 
@@ -40,12 +40,12 @@ scripts/sync_workspace.sh
 
 ## Current Status
 
-- Branch: `repro/isaaclab-eula-path-guard-go2-retry`
-- Stage: P4.1.2 Isaac Lab narrow dependency repair/headless retry under 24G WSL policy
+- Branch: `repro/isaaclab-prettytable-headless-go2-retry`
+- Stage: P4.1.3 Isaac Lab prettytable repair/headless retry under 24G WSL policy
 - Strict Isaac Gym reproduction: blocked on RTX 5080 `sm_120`
 - Strict Isaac Gym feasibility plan: local package hash, extraction, conda env, pip install, and loader-path import succeeded; minimal Torch CUDA kernel failed with `no kernel image is available for execution on the device`
 - P3.2 Go1/legged_gym strict integration: cancelled/no-go
-- Isaac Lab engineering port: in progress; install completed, EULA import gate passed, Torch Blackwell smoke passed, `flatdict`/`gymnasium` repaired, empty-scene headless blocked by missing `prettytable`
+- Isaac Lab engineering port: in progress; install completed, EULA import gate passed, Torch Blackwell smoke passed, `flatdict`/`gymnasium`/`prettytable` repaired, empty-scene headless blocked by missing `hid`
 - WSL memory: about 23.47 GiB RAM + 64 GiB swap; below official 32 GB recommendation, accepted only for install/import/headless smoke
 - ASCII path guard: `/home/kaiwen/allgaits_workspace` points to the canonical Windows workspace; malformed Desktop path scan found no matches
 - Go2 URDF asset audit: done

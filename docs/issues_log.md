@@ -183,16 +183,18 @@ P3.1.1 closure note: this issue is mitigated for command-scoped execution. `libp
 
 ## Issue_20260531_0015_isaaclab_prettytable_next_dependency
 
-- Status: open
+- Status: resolved_for_prettytable
 - Area: Isaac Lab engineering port empty-scene headless gate
 - Symptom: after repairing `flatdict` and `gymnasium`, empty-scene headless logs the next missing module.
 - Error text: `ModuleNotFoundError: No module named 'prettytable'`
 - Trigger: `timeout 120s ./isaaclab.sh -p scripts/tutorials/00_sim/create_empty.py --headless`.
 - Evidence: local Isaac Lab `source/isaaclab/setup.py` lists `prettytable==3.3.0`, but `prettytable` was outside the P4.1.2 install allowlist.
 - Initial judgement: stop and request another narrow dependency gate before installing `prettytable`.
-- Resolution: not resolved in this round.
+- Resolution: P4.1.3 installed only the approved `prettytable==3.3.0`; `wcwidth` was already present and was not installed in this round. Import and Torch CUDA gates still pass.
 - Verification: `logs/isaaclab_empty_scene_headless_after_dependency_repair.log` and `reports/isaaclab_empty_scene_headless_after_dependency_repair_result.json`.
 - Obsidian note: `05_Issues/Issue_20260531_0015_isaaclab_dependency_or_headless_prettytable.md`
+
+P4.1.3 recurrence note: after `prettytable==3.3.0` was installed, the official empty-scene headless command advanced to the next missing dependency, `hid`.
 
 ## Issue_20260531_0007_pip_resolver_packaging_side_effect
 
@@ -205,3 +207,18 @@ P3.1.1 closure note: this issue is mitigated for command-scoped execution. `libp
 - Resolution: not resolved in this round.
 - Verification: `logs/p4_1_2_dependency_audit_after.log` and `reports/p4_1_2_dependency_repair_report.md`.
 - Obsidian note: `05_Issues/Issue_20260531_0007_isaaclab_dependency_or_headless_pip_packaging.md`
+
+P4.1.3 note: `pip check` still reports the `packaging==26.2` conflict plus the existing `psutil==7.2.2` mismatch. Neither was modified in P4.1.3.
+
+## Issue_20260531_0042_isaaclab_hid_next_dependency
+
+- Status: open
+- Area: Isaac Lab engineering port empty-scene headless gate
+- Symptom: after repairing `prettytable`, empty-scene headless logs the next missing module.
+- Error text: `ModuleNotFoundError: No module named 'hid'`
+- Trigger: `timeout 120s ./isaaclab.sh -p scripts/tutorials/00_sim/create_empty.py --headless`.
+- Evidence: Isaac Lab import passed, Torch Blackwell smoke passed, and the P4.1.3 headless log reached Isaac Sim startup before extension import failed on `hid`.
+- Initial judgement: stop and request another narrow dependency gate. Do not infer or install the package provider for `hid` without local Isaac Lab setup metadata or official documentation plus user approval.
+- Resolution: not resolved in this round.
+- Verification: `logs/isaaclab_empty_scene_headless_after_prettytable_repair.log` and `reports/isaaclab_empty_scene_headless_after_prettytable_repair_result.json`.
+- Obsidian note: `05_Issues/Issue_20260531_0042_isaaclab_prettytable_or_headless_hid.md`
