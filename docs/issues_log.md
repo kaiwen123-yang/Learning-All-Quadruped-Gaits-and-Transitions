@@ -115,3 +115,18 @@ P3.1 recurrence note: a submit-safety `git grep` command with a pipe-regex again
 - Resolution: not resolved in this round. No `sudo`, `apt`, system CUDA, shell profile edit, or loader-path workaround was attempted.
 - Verification: `reports/isaacgym_import_test.json` records `status: fail`; headless result was marked skipped.
 - Obsidian note: `05_Issues/Issue_20260530_1945_isaacgym_import_libpython.md`
+
+P3.1.1 closure note: this issue is mitigated for command-scoped execution. `libpython3.8.so.1.0` exists in the conda env, `ldd gym_38.so` showed it as not found, and temporary `LD_LIBRARY_PATH=$CONDA_PREFIX/lib` fixed `import isaacgym` and `import isaacgym.gymapi`. The final strict-route blocker moved to `Issue_20260530_2027_isaacgym_torch_sm120`.
+
+## Issue_20260530_2027_isaacgym_torch_sm120
+
+- Status: open
+- Area: strict Isaac Gym closure gate / PyTorch CUDA compatibility
+- Symptom: minimal CUDA tensor smoke test failed on RTX 5080 after Isaac Gym import was fixed by `LD_LIBRARY_PATH`.
+- Error text: `RuntimeError: CUDA error: no kernel image is available for execution on the device`
+- Trigger: `torch.ones((8,), device="cuda")` in `scripts/test_torch_cuda_smoke.py`.
+- Evidence: `torch 2.4.1+cu121`, `torch.version.cuda=12.1`, GPU `NVIDIA GeForce RTX 5080 Laptop GPU`, capability `[12, 0]`.
+- Initial judgement: strict Isaac Gym route is blocked on `sm_120` before official headless sample or PhysX GPU simulation.
+- Resolution: not resolved in this round. No `pip install`, `conda install`, system CUDA changes, driver changes, or Isaac Lab install were attempted.
+- Verification: `reports/torch_cuda_sm120_smoke.json` records `status: fail`.
+- Obsidian note: `05_Issues/Issue_20260530_2027_isaacgym_torch_sm120.md`

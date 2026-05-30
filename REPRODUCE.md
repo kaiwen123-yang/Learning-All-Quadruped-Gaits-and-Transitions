@@ -53,6 +53,18 @@ conda run -n allgaits-igym-py38 python scripts/test_isaacgym_import.py
 
 Current result: `import isaacgym` failed with `libpython3.8.so.1.0` loader error. Stop here unless a new strict-route retry is approved. Do not run official headless samples, Go1 integration, RL training, or environment-count scaling while this gate is failed.
 
+P3.1.1 closure command:
+
+```bash
+source "$HOME/miniconda3/etc/profile.d/conda.sh"
+conda activate allgaits-igym-py38
+export LD_LIBRARY_PATH="$CONDA_PREFIX/lib:${LD_LIBRARY_PATH:-}"
+python scripts/test_isaacgym_import_ldpath.py
+python scripts/test_torch_cuda_smoke.py
+```
+
+Closure result: `LD_LIBRARY_PATH` fixed Isaac Gym import, but the Torch CUDA smoke test failed on RTX 5080 `sm_120` with `no kernel image is available for execution on the device`. Do not run official headless samples or Go1 integration under this strict stack.
+
 ## Stage 3: Engineering Port Gate
 
 Use Isaac Lab only as a fallback or explicit user choice. This is an engineering port, not a strict reproduction.

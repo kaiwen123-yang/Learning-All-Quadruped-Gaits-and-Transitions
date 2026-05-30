@@ -11,7 +11,7 @@ The current milestone is an educational minimal reproduction of:
 
 No Isaac Gym, Isaac Lab, or RL training was installed or started in the first stage.
 
-P3.1 later created the approved isolated `allgaits-igym-py38` environment and installed the local Isaac Gym Preview 4 Python package. That gate is blocked at `import isaacgym`; no headless sample or training was run.
+P3.1 later created the approved isolated `allgaits-igym-py38` environment and installed the local Isaac Gym Preview 4 Python package. P3.1.1 proved the import failure can be fixed with command-scoped `LD_LIBRARY_PATH`, but the strict route is now blocked because PyTorch CUDA cannot execute a minimal kernel on RTX 5080 `sm_120`. No headless sample or training was run.
 
 ## Paths
 
@@ -38,9 +38,9 @@ scripts/sync_workspace.sh
 ## Current Status
 
 - Branch: `repro/isaacgym-py38-import-headless`
-- Stage: P3.1 strict Isaac Gym import/headless gate
-- Strict Isaac Gym reproduction: blocked at import
-- Strict Isaac Gym feasibility plan: local package hash, extraction, conda env, and pip install succeeded; `import isaacgym` failed with a `libpython3.8.so.1.0` loader error
+- Stage: P3.1.1 strict Isaac Gym closure gate
+- Strict Isaac Gym reproduction: blocked on RTX 5080 `sm_120`
+- Strict Isaac Gym feasibility plan: local package hash, extraction, conda env, pip install, and loader-path import succeeded; minimal Torch CUDA kernel failed with `no kernel image is available for execution on the device`
 - Isaac Lab engineering port: not started
 - Training: not started
 

@@ -105,3 +105,16 @@ The approved strict Isaac Gym import/headless validation reached the import gate
 - Headless sample, Go1 integration, RL training, and env-count scaling were not run.
 
 Do not bypass this gate without explicit user approval.
+
+## P3.1.1 Status
+
+The final strict Isaac Gym legacy closure gate was run without installs or system changes:
+
+- `libpython3.8.so.1.0` exists in `allgaits-igym-py38`.
+- `ldd gym_38.so` showed `libpython3.8.so.1.0 => not found`.
+- Command-scoped `LD_LIBRARY_PATH=$CONDA_PREFIX/lib` fixed `import isaacgym`.
+- `LD_PRELOAD` was not used.
+- Minimal Torch CUDA smoke failed on RTX 5080 capability `[12, 0]` with `no kernel image is available for execution on the device`.
+- Official headless sample, Go1 integration, RL training, and env-count scaling were not run.
+
+Strict Isaac Gym route status: `blocked_on_torch_sm120`. Prefer the Isaac Lab engineering port next, clearly labeled as a port.

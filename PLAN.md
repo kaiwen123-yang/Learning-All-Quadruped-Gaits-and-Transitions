@@ -81,6 +81,16 @@
 - Risks: RTX 5080/WSL2 compatibility remains unvalidated; PyTorch warned that `sm_120` is not supported by the installed CUDA wheel.
 - Next step: either explicitly approve a narrow strict-route import retry, or move to the Isaac Lab engineering port longtask.
 
+## P3.1.1 Strict Isaac Gym Libpython Closure Gate
+
+- Goal: close the P3.1 libpython import blocker and test the minimum CUDA viability of the strict Isaac Gym Python environment.
+- Input: existing `allgaits-igym-py38` env and extracted Isaac Gym Preview 4 package.
+- Output: loader-path import test, Torch `sm_120` smoke test, final strict-route decision.
+- Acceptance: no installs, no system changes, no training, no headless sample unless import and CUDA smoke both pass.
+- Current status: blocked_on_torch_sm120.
+- Results: command-scoped `LD_LIBRARY_PATH` fixed `import isaacgym`, but minimal Torch CUDA tensor execution failed with `no kernel image is available for execution on the device`.
+- Next step: move to Isaac Lab engineering port longtask unless the user explicitly approves a new environment-level CUDA/PyTorch strategy.
+
 ## P4 Isaac Lab Engineering Port
 
 - Goal: create a fallback implementation in Isaac Lab if strict Isaac Gym fails.

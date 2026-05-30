@@ -46,3 +46,26 @@ CUDA capability sm_120 is not compatible with the current PyTorch installation.
 
 Do not run headless samples or Go1 integration until the import gate is explicitly re-opened. A future approved strict-route retry could test a local, non-persistent loader-path workaround such as setting `LD_LIBRARY_PATH` only for the conda process, but this P3.1 run stopped at the requested import-failure boundary.
 
+## P3.1.1 Closure Decision
+
+Current class: `torch_sm120_failed`.
+
+The P3.1 `libpython3.8.so.1.0` failure was closed as a command-scoped loader-path issue:
+
+```text
+LD_LIBRARY_PATH="$CONDA_PREFIX/lib:${LD_LIBRARY_PATH:-}" python scripts/test_isaacgym_import_ldpath.py
+```
+
+Result:
+
+- `import isaacgym`: pass
+- `import isaacgym.gymapi`: pass
+- `LD_PRELOAD`: not used
+
+The next gate failed:
+
+```text
+RuntimeError: CUDA error: no kernel image is available for execution on the device
+```
+
+Decision case: Case B. Strict Isaac Gym route is `blocked_on_torch_sm120`. Do not run official headless samples or Go1 integration.

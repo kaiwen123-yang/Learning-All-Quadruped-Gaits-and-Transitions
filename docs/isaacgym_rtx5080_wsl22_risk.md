@@ -39,3 +39,23 @@ ImportError: libpython3.8.so.1.0: cannot open shared object file: No such file o
 The conda environment does contain the library under its own `lib/` directory, so this is a loader-path failure rather than a missing file in the environment. No workaround was attempted in P3.1 because the requested rule was to stop after import failure.
 
 The RTX 5080 `sm_120` warning is a second risk that would likely matter even if the loader-path issue were resolved.
+
+## P3.1.1 Observation
+
+P3.1.1 confirmed that the libpython issue can be fixed with a command-scoped loader path:
+
+```bash
+LD_LIBRARY_PATH="$CONDA_PREFIX/lib:${LD_LIBRARY_PATH:-}"
+```
+
+However, the minimal PyTorch CUDA smoke test failed on RTX 5080 capability `[12, 0]`:
+
+```text
+CUDA error: no kernel image is available for execution on the device
+```
+
+This means the strict legacy route is blocked before PhysX or an official headless sample is reached. The current strict route status is `blocked_on_torch_sm120`.
+
+## Binary Risk Audit
+
+`libPhysXGpu_64.so` is present under the Isaac Gym Preview 4 binding directory. `cuobjdump` was not available, so no formal cubin inventory was run. Passive ELF/string inspection found CUDA fatbin markers and visible `compute_86` / `sm_86` strings, but no visible `sm_120` / `compute_120` markers. This supports the judgement that PhysX GPU execution on RTX 5080 / Blackwell is high risk even beyond the PyTorch smoke failure.
