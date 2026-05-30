@@ -46,3 +46,5 @@ The user approved the switch to the Isaac Lab engineering port on 2026-05-30. Th
 - P3.2 Go1/legged_gym strict integration = cancelled/no-go.
 
 P4 does not revise the strict Isaac Gym conclusion.
+
+P4.1 update: the Isaac Lab engineering port remains separate from this strict-route decision. The strict Isaac Gym route is still `blocked_on_torch_sm120`. The Isaac Lab route is an engineering port and is currently blocked at the Isaac Sim / Omniverse EULA import gate after installation under the user-approved 24G WSL policy.

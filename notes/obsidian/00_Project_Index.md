@@ -1,7 +1,7 @@
 ---
 title: AllGaits Project Index
 created: 2026-05-30T15:35:00+08:00
-updated: 2026-05-30T21:10:00+08:00
+updated: 2026-05-30T22:40:00+08:00
 tags: [allgaits, index, reproduction]
 source: project_bootstrap
 status: active
@@ -20,7 +20,7 @@ status: active
 - P1.2: local PDF alignment and [[Paper_Claim_Traceability]] done
 - P3: [[IsaacGym_Feasibility_Plan]] done, P3.1.1 closure complete via [[P3_1_1_Strict_Legacy_Closure_Log]] and [[IsaacGym_Strict_Route_Final_Decision]]
 - P3.2: cancelled/no-go after strict `sm_120` blocker
-- P4: [[IsaacLab_Engineering_Port_Route]] in progress; Go2 asset/mapping done; install/headless blocked by WSL memory below official minimum
+- P4: [[IsaacLab_Engineering_Port_Route]] in progress; Go2 asset/mapping done; P4.1 install completed under [[WSL_Memory_Recheck_24G]] policy; import/headless blocked by [[Issue_20260530_2240_isaacsim_eula_import_gate]]
 
 ## 路径索引
 
@@ -65,8 +65,10 @@ status: active
 - [[IsaacGym_Libpython_Closure_Gate]]
 - [[IsaacGym_Torch_SM120_Test]]
 - [[IsaacLab_Install_Log]]
+- [[IsaacLab_Import_Test]]
 - [[IsaacLab_Empty_Scene_Headless_Test]]
 - [[IsaacLab_Torch_Blackwell_Test]]
+- [[WSL_Memory_Recheck_24G]]
 
 ## 复现日志索引
 
@@ -77,7 +79,9 @@ status: active
 - [[P3_1_Install_Import_Headless_Log]]
 - [[P3_1_1_Strict_Legacy_Closure_Log]]
 - [[P4_IsaacLab_Go2_Port_Log]]
+- [[P4_1_IsaacLab_Install_Headless_Go2_Gate_24G_Log]]
 - [[Go2_URDF_Asset_Audit]]
+- [[Go2_URDF_Normalization]]
 - [[Go2_URDF_Import_Smoke]]
 
 ## Issue 索引
@@ -95,6 +99,7 @@ status: active
 - [[Issue_20260530_2027_isaacgym_torch_sm120]]
 - [[Issue_20260530_2100_isaaclab_wsl_memory_below_minimum]]
 - [[Issue_20260530_2105_go2_config_joint_case_mismatch]]
+- [[Issue_20260530_2240_isaacsim_eula_import_gate]]
 
 ## 结果索引
 
@@ -103,5 +108,5 @@ status: active
 
 ## Git
 
-- Branch: `repro/isaaclab-go2-port-asset-gate`
+- Branch: `repro/isaaclab-install-headless-go2-gate-24g`
 - Latest commit: pending longtask integration commit

@@ -35,13 +35,22 @@ P3.1 result: `import isaacgym` failed, so the headless sample was not run.
 2. Decide whether the observed RTX 5080 / `sm_120` warning is enough to stop strict Isaac Gym and move to the Isaac Lab engineering port.
 3. Explicit approval is still required before any Isaac Lab install, Go1 integration, RL training, or environment-count simulation.
 
-## P4 Isaac Lab Port Blocker
+## P4 Isaac Lab Port Gate
 
 The user approved switching from strict Isaac Gym to the Isaac Lab engineering port. The strict route is closed as `blocked_on_torch_sm120`.
 
-Before Isaac Lab install can continue safely, choose one:
+The previous memory blocker is corrected and resolved only for install/import/headless under the user-approved 24G policy:
 
-1. Raise WSL memory to at least the official Isaac Sim minimum of 32 GB, then rerun P4.1.
-2. Explicitly approve an unsupported-risk install/headless attempt with the current 15 GiB WSL-visible RAM.
+- Previous failure type: `blocked_by_wsl_memory_preflight`.
+- Resolution: `resolved_for_install_import_headless_under_user_24g_policy`.
+- Current WSL memory: about 23.47 GiB RAM plus 64 GiB swap.
+- Official recommendation remains 32 GB RAM or more.
+- Training remains blocked.
 
-Until then, do not create `allgaits-isaaclab-py311`, install Isaac Lab/Isaac Sim, run empty-scene headless, run Go2 URDF import, train RL, or run real robot control.
+P4.1 created `allgaits-isaaclab-py311` and installed Isaac Sim / Isaac Lab packages. The current blocker is now explicit NVIDIA Omniverse EULA acceptance during Isaac Sim import:
+
+```text
+Do you accept the EULA? (Yes/No):
+```
+
+User input needed: decide how to handle EULA acceptance using an explicit user action or an official documented noninteractive mechanism. Until the import gate passes, do not run empty-scene headless, Go2 USD conversion, RL training, long simulation, or real robot control.

@@ -133,6 +133,9 @@ P4 current state:
 - Go2 asset audit passed with 29 links, 28 joints, 12 revolute joints, and 16 fixed joints.
 - Go2 config has a real casing mismatch: `Fl_thigh_joint` vs `FL_thigh_joint`.
 - AllGaits-to-Go2 mapping is `FR->FR`, `FL->FL`, `HR->RR`, `HL->RL`.
-- Isaac Lab install is blocked before conda environment creation because WSL memory is below the official Isaac Sim 5.1 minimum.
+- Previous Isaac Lab install wording has been corrected: the earlier failure was `blocked_by_wsl_memory_preflight` because installation had not started.
+- P4.1 WSL memory is about 23.47 GiB RAM plus 64 GiB swap. This is below the official 32 GB recommendation, but accepted by the user only for install/import/headless smoke.
+- `allgaits-isaaclab-py311` was created and Isaac Sim / Isaac Lab packages installed.
+- Isaac Lab import/headless is currently blocked by the NVIDIA Omniverse EULA prompt during Isaac Sim import.
 
-Do not create `allgaits-isaaclab-py311` or install Isaac Lab until the memory gate is explicitly unblocked.
+Do not run empty-scene, Go2 USD conversion, RL training, long simulation, or real robot control until the import/EULA gate is explicitly resolved.

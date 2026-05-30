@@ -24,7 +24,7 @@ Environment gate:
 Known risks:
 
 - Current audit Python is 3.10.12, not the intended strict Isaac Gym Python.
-- Current WSL memory is about 15 GiB visible; 4096 envs may be unrealistic.
+- Earlier WSL memory was about 15 GiB visible; after the P4.1 recheck, WSL exposes about 23.47 GiB RAM plus 64 GiB swap. This is still below the official Isaac Lab / Isaac Sim 32 GB recommendation and does not permit training.
 - RTX 5080 Laptop GPU, Ubuntu 22.04, WSL2, and legacy Isaac Gym may expose driver/runtime compatibility problems.
 - IsaacGymEnvs is now archived on GitHub as of 2026-04-14 and read-only: <https://github.com/isaac-sim/IsaacGymEnvs>.
 
@@ -46,7 +46,8 @@ Current P4 status:
 
 - Go2 asset audit: done
 - Go2 leg mapping: done
-- Isaac Lab install/import/headless: blocked before install because WSL RAM is below the official Isaac Sim 5.1 minimum
+- Isaac Lab install: completed in `allgaits-isaaclab-py311` under the user-approved 24G policy
+- Isaac Lab import/headless: blocked by NVIDIA Omniverse EULA prompt during import
 
 Port obligations:
 

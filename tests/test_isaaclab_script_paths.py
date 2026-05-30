@@ -6,6 +6,7 @@ def test_isaaclab_gate_scripts_exist():
     for relative in [
         "scripts/test_isaaclab_import.py",
         "scripts/test_isaaclab_torch_cuda_smoke.py",
+        "scripts/test_go2_urdf_normalization.py",
         "scripts/test_go2_urdf_import_smoke.py",
     ]:
         path = root / relative

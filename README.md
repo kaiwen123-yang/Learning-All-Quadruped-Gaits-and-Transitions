@@ -13,7 +13,7 @@ No Isaac Gym, Isaac Lab, or RL training was installed or started in the first st
 
 P3.1 later created the approved isolated `allgaits-igym-py38` environment and installed the local Isaac Gym Preview 4 Python package. P3.1.1 proved the import failure can be fixed with command-scoped `LD_LIBRARY_PATH`, but the strict route is now blocked because PyTorch CUDA cannot execute a minimal kernel on RTX 5080 `sm_120`. No headless sample or training was run.
 
-P4 switches to the approved Isaac Lab engineering port route. This is not a strict reproduction. The target is Isaac Lab `v2.3.2` / Isaac Sim 5.x / Python 3.11 with a Go2 URDF asset gate. In this round, Go2 asset and mapping audits passed, but Isaac Lab installation was stopped before environment creation because WSL exposes about 15 GiB RAM while official Isaac Sim 5.1 requirements list 32 GB minimum RAM.
+P4 switches to the approved Isaac Lab engineering port route. This is not a strict reproduction. The target is Isaac Lab `v2.3.2` / Isaac Sim 5.x / Python 3.11 with a Go2 URDF asset gate. P4.1 corrected the previous memory result to `blocked_by_wsl_memory_preflight`, then resolved it only for install/import/headless under the user-approved 24G WSL policy. Isaac Lab installed in `allgaits-isaaclab-py311`, but import/headless is now blocked by the NVIDIA Omniverse EULA prompt during Isaac Sim import.
 
 ## Paths
 
@@ -39,12 +39,13 @@ scripts/sync_workspace.sh
 
 ## Current Status
 
-- Branch: `repro/isaaclab-go2-port-asset-gate`
-- Stage: P4 Isaac Lab engineering port asset gate
+- Branch: `repro/isaaclab-install-headless-go2-gate-24g`
+- Stage: P4.1 Isaac Lab install/import/headless gate under 24G WSL policy
 - Strict Isaac Gym reproduction: blocked on RTX 5080 `sm_120`
 - Strict Isaac Gym feasibility plan: local package hash, extraction, conda env, pip install, and loader-path import succeeded; minimal Torch CUDA kernel failed with `no kernel image is available for execution on the device`
 - P3.2 Go1/legged_gym strict integration: cancelled/no-go
-- Isaac Lab engineering port: in progress, blocked before install by WSL memory below official Isaac Sim minimum
+- Isaac Lab engineering port: in progress; install completed, import/headless blocked by Isaac Sim / Omniverse EULA acceptance gate
+- WSL memory: about 23.47 GiB RAM + 64 GiB swap; below official 32 GB recommendation, accepted only for install/import/headless smoke
 - Go2 URDF asset audit: done
 - Go2 leg mapping: done, `FR->FR`, `FL->FL`, `HR->RR`, `HL->RL`
 - Training: not started

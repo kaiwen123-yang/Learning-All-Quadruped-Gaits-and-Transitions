@@ -133,14 +133,14 @@ P3.1.1 closure note: this issue is mitigated for command-scoped execution. `libp
 
 ## Issue_20260530_2100_isaaclab_wsl_memory_below_minimum
 
-- Status: open
+- Status: resolved_for_install_import_headless_under_user_24g_policy
 - Area: Isaac Lab engineering port install gate
 - Symptom: local WSL exposes about 15 GiB RAM.
 - Trigger: P4 Isaac Lab preflight before creating `allgaits-isaaclab-py311`.
 - Evidence: official Isaac Sim 5.1 requirements list 32 GB minimum RAM; local `free -h` reports about 15 GiB.
-- Initial judgement: stop before conda environment creation and Isaac Lab/Isaac Sim install. Do not attempt empty scene headless under an unsupported memory gate.
-- Resolution: pending user action to raise WSL memory or explicitly approve an unsupported-risk run.
-- Verification: `logs/isaaclab_preflight.log` and `logs/conda_create_allgaits_isaaclab_py311.log`.
+- Initial judgement: stop before conda environment creation and Isaac Lab/Isaac Sim install. The previous wording `isaaclab_install_failed` was incorrect because installation had not started; corrected failure type is `blocked_by_wsl_memory_preflight`.
+- Resolution: user updated WSL memory policy and explicitly accepted about 24 GB WSL RAM plus 64 GB swap only for install/import/headless/asset smoke. Current WSL `MemTotal` is about 23.47 GiB and swap is about 64 GiB.
+- Verification: `logs/wsl_memory_recheck_24g.log` and `reports/wsl_memory_recheck_24g_report.md`.
 - Obsidian note: `05_Issues/Issue_20260530_2100_isaaclab_wsl_memory_below_minimum.md`
 
 ## Issue_20260530_2105_go2_config_joint_case_mismatch
@@ -154,3 +154,16 @@ P3.1.1 closure note: this issue is mitigated for command-scoped execution. `libp
 - Resolution: do not modify the original URDF archive; handle through normalization or explicit mapping in a later port step.
 - Verification: `reports/go2_urdf_asset_audit.json` and `reports/go2_leg_order_mapping.json`.
 - Obsidian note: `05_Issues/Issue_20260530_2105_go2_config_joint_case_mismatch.md`
+
+## Issue_20260530_2240_isaacsim_eula_import_gate
+
+- Status: open
+- Area: Isaac Lab / Isaac Sim import gate
+- Symptom: importing Isaac Sim / Isaac Lab prompts for NVIDIA Omniverse EULA acceptance in a noninteractive shell.
+- Error text: `Unable to bootstrap inner kit kernel: EOF when reading a line` followed by `Do you accept the EULA? (Yes/No):`
+- Trigger: `conda run -n allgaits-isaaclab-py311 python scripts/test_isaaclab_import.py`.
+- Evidence: Isaac Sim / Isaac Lab package install completed in `allgaits-isaaclab-py311`, but import failed before empty-scene validation.
+- Initial judgement: stop after import gate failure. Do not run empty-scene, Go2 USD conversion, RL training, long simulation, or real robot control.
+- Resolution: pending explicit user acceptance or an official documented noninteractive EULA acceptance mechanism.
+- Verification: `logs/isaaclab_import_test_24g.log` and `reports/isaaclab_import_test_24g.json`.
+- Obsidian note: `05_Issues/Issue_20260530_2240_isaacsim_eula_import_gate.md`

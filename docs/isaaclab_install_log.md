@@ -4,33 +4,48 @@ Generated: 2026-05-30
 
 ## Status
 
-`blocked_before_install`
+`install_completed_import_blocked`
 
-No conda environment was created and no Isaac Lab / Isaac Sim Python package was installed in this round.
+The isolated conda environment was created and Isaac Sim / Isaac Lab Python packages were installed inside it only.
 
-## Reason
+## Environment
 
-The safe target is Isaac Lab `v2.3.2` on Isaac Sim 5.x with Python 3.11 and PyTorch `2.7.0+cu128`. Local preflight found WSL-visible memory of about 15 GiB, while official Isaac Sim 5.1 requirements list 32 GB RAM minimum.
+- Conda env: `allgaits-isaaclab-py311`
+- Python: `3.11.15`
+- Isaac Lab tag: `v2.3.2`
+- Isaac Lab commit: `37ddf626871758333d6ed89cf64ad702aef127d0`
+- Isaac Sim pip package target: `isaacsim[all,extscache]==5.1.0`
+- Torch target: `torch==2.7.0`, `torchvision==0.22.0`, CUDA `cu128`
+- Install command: `./isaaclab.sh --install none`
 
-Per the P4 gate rules, Integration Worker stopped before install and recorded the blocker.
+The `none` learning-framework option was intentional for the first install gate. No RL training framework smoke, env-count scaling, long simulation, or real robot control was started.
 
-## Local Evidence
+## Memory Policy
 
-- Conda available: `conda 26.1.1`.
-- Existing envs: `base`, `allgaits-igym-py38`, `env_isaaclab`.
-- Requested env `allgaits-isaaclab-py311`: not created.
-- GPU: NVIDIA GeForce RTX 5080 Laptop GPU.
-- Driver: 592.01.
-- CUDA reported by `nvidia-smi`: 13.1.
-- WSL RAM: 15 GiB.
-- Swap: 32 GiB.
-- Workspace free space: about 115 GB.
+Official Isaac Lab / Isaac Sim guidance still recommends 32 GB RAM or more. The user accepted the practical 24 GB WSL RAM + 64 GB swap policy only for install/import/headless/asset smoke.
+
+- WSL RAM: about 23.47 GiB.
+- Swap: about 64 GiB.
+- `memory_below_official_recommended=true`
+- `memory_user_accepted_24g_plus_swap=true`
+- `training_allowed=false`
+
+## Install Result
+
+Package/source installation completed with process exit code 0. The final VSCode setup helper prompted for the NVIDIA Omniverse EULA and did not accept it in the noninteractive shell:
+
+```text
+Do you accept the EULA? (Yes/No): The EULA was not accepted.
+```
+
+The next import gate then failed on the same EULA prompt. That is recorded in `docs/isaaclab_import_test.md`.
 
 Logs:
 
-- `$WORKSPACE_ROOT/logs/isaaclab_preflight.log`
 - `$WORKSPACE_ROOT/logs/conda_create_allgaits_isaaclab_py311.log`
-- `$WORKSPACE_ROOT/logs/isaaclab_repo_setup.log`
+- `$WORKSPACE_ROOT/logs/isaaclab_repo_status.log`
+- `$WORKSPACE_ROOT/logs/isaaclab_install_24g.log`
+- `$WORKSPACE_ROOT/reports/isaaclab_install_24g_report.md`
 
 ## External Repo
 

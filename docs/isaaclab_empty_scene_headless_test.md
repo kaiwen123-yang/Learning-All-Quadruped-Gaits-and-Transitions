@@ -4,13 +4,13 @@ Generated: 2026-05-30
 
 ## Status
 
-`skipped_blocked_before_install`
+`skipped_due_to_isaaclab_import_gate`
 
-The official empty scene headless test was not run because Isaac Lab / Isaac Sim was not installed. The install gate stopped first due to WSL-visible RAM being below the official Isaac Sim 5.1 minimum.
+The official empty scene headless test was not run. Isaac Lab import failed first because Isaac Sim prompted for the NVIDIA Omniverse EULA in a noninteractive shell.
 
 ## Intended Command
 
-After memory is unblocked and Isaac Lab `v2.3.2` is installed in `allgaits-isaaclab-py311`, use:
+After the import/EULA gate is resolved and Isaac Lab `v2.3.2` imports in `allgaits-isaaclab-py311`, use:
 
 ```bash
 cd "$WORKSPACE_ROOT/external/IsaacLab"
@@ -27,6 +27,6 @@ Constraints:
 
 ## Result Files
 
-- `$WORKSPACE_ROOT/logs/isaaclab_empty_scene_headless.log`: not produced by a real run this round.
-- `$WORKSPACE_ROOT/reports/isaaclab_empty_scene_headless_report.md`: blocker report.
-- `$WORKSPACE_ROOT/reports/isaaclab_empty_scene_headless_result.json`: blocker result.
+- `$WORKSPACE_ROOT/logs/isaaclab_empty_scene_headless_24g.log`
+- `$WORKSPACE_ROOT/reports/isaaclab_empty_scene_headless_24g_report.md`
+- `$WORKSPACE_ROOT/reports/isaaclab_empty_scene_headless_24g_result.json`

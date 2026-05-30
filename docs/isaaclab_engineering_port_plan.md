@@ -18,7 +18,7 @@ Engineering port:
 
 - target stack: Isaac Lab + Isaac Sim 5.x + Python 3.11 + Go2 URDF;
 - objective: rebuild the AllGaits behavioral interface in a maintained simulator stack;
-- status: asset/mapping gate in progress, install/headless gate blocked by WSL memory being below official Isaac Sim minimum.
+- status: install completed under user-approved 24G policy; import/headless is blocked by the Isaac Sim / Omniverse EULA prompt.
 
 ## Version Selection
 
@@ -39,9 +39,11 @@ Official references:
 - https://isaac-sim.github.io/IsaacLab/v2.3.0/source/refs/release_notes.html
 - https://docs.isaacsim.omniverse.nvidia.com/5.1.0/installation/requirements.html
 
-## Local Gate
+## P4.1 Local Gate
 
-Preflight found:
+Original P4 preflight found WSL visible RAM of about 15 GiB. That stopped before installation. The previous wording `isaaclab_install_failed` has been corrected to `blocked_by_wsl_memory_preflight` because installation had not started.
+
+After the user updated `%UserProfile%\.wslconfig` and restarted WSL, P4.1 found:
 
 - Ubuntu WSL: 22.04 line.
 - GPU: NVIDIA GeForce RTX 5080 Laptop GPU.
@@ -50,11 +52,19 @@ Preflight found:
 - VRAM: 16 GB class.
 - Windows workspace free space: about 115 GB.
 - Conda: available.
-- WSL visible RAM: about 15 GiB.
+- WSL visible RAM: about 23.47 GiB.
+- Swap: about 64 GiB.
 
-Official Isaac Sim 5.1 minimum RAM is 32 GB. Therefore this round does not create `allgaits-isaaclab-py311`, does not install Isaac Lab/Isaac Sim, and does not attempt empty-scene headless. This is recorded as `isaaclab_install_failed` / memory preflight blocker rather than an installation failure.
+Official Isaac Lab / Isaac Sim guidance still recommends 32 GB RAM or more. The user deliberately accepted 24 GB WSL RAM plus 64 GB swap only for install/import/headless/asset smoke, not for training.
 
-## Planned Install Path After Memory Is Unblocked
+P4.1 memory status:
+
+- `blocked_by_wsl_memory_preflight=resolved_for_install_import_headless_under_user_24g_policy`
+- `memory_below_official_recommended=true`
+- `memory_user_accepted_24g_plus_swap=true`
+- `training_allowed=false`
+
+## Install Path Used
 
 ```bash
 source "$HOME/miniconda3/etc/profile.d/conda.sh"
@@ -72,7 +82,9 @@ python -m pip install -U torch==2.7.0 torchvision==0.22.0 --index-url https://do
 
 `--install none` is intentional for the first gate because this round forbids `sudo` and `apt`; full learning-framework installs can pull optional dependencies that document system packages.
 
-## Smoke Command After Install
+Result: the environment was created and package/source install completed. The import gate then failed because Isaac Sim prompted for NVIDIA Omniverse EULA acceptance in a noninteractive shell.
+
+## Smoke Command After Import Is Unblocked
 
 Use the official wrapper and only headless examples:
 

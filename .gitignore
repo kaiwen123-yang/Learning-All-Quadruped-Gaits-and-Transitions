@@ -11,6 +11,8 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 .mypy_cache/
+.cache/
+cache/
 *.egg-info/
 .venv/
 venv/
@@ -28,6 +30,10 @@ reports/
 issues/
 tmp/
 wandb/
+*.log
+*.out
+*.err
+events.out.tfevents*
 *.pt
 *.pth
 *.onnx

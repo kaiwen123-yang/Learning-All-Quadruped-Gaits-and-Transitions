@@ -84,7 +84,10 @@ Current P4 result:
 - Go2 URDF stdlib audit passed.
 - All 12 movable Go2 joints are present.
 - Mapping is `FR->FR`, `FL->FL`, `HR->RR`, `HL->RL`.
-- Isaac Lab install was not started because WSL-visible RAM is about 15 GiB and official Isaac Sim 5.1 minimum RAM is 32 GB.
+- Previous Isaac Lab memory blocker was corrected to `blocked_by_wsl_memory_preflight`; after the WSL recheck, about 23.47 GiB RAM + 64 GiB swap was accepted only for install/import/headless smoke.
+- `allgaits-isaaclab-py311` was created with Python 3.11.15.
+- Isaac Sim / Isaac Lab packages installed for tag `v2.3.2`.
+- Isaac Lab import failed because Isaac Sim prompted for NVIDIA Omniverse EULA acceptance in a noninteractive shell.
 
 Safe local checks that do not require Isaac Lab:
 
@@ -94,4 +97,4 @@ python3 scripts/check_go2_leg_order_mapping.py
 python3 -m pytest tests/test_go2_urdf_audit_logic.py tests/test_go2_leg_order_mapping.py tests/test_isaaclab_script_paths.py
 ```
 
-Do not run Isaac Lab import, empty-scene, URDF import, RL training, environment scaling, or real robot control until the install gate is unblocked.
+Do not run empty-scene, URDF import/USD conversion, RL training, environment scaling, or real robot control until the Isaac Sim / Omniverse EULA import gate is resolved and the import smoke passes.

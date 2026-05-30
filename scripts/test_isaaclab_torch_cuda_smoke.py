@@ -18,11 +18,48 @@ if str(SRC) not in sys.path:
 from allgaits.paths import workspace_subdir  # noqa: E402
 
 
+OFFICIAL_RECOMMENDED_RAM_GIB = 32.0
+
+
+def _memory_visible_gib() -> float | None:
+    try:
+        for line in Path("/proc/meminfo").read_text(encoding="utf-8").splitlines():
+            if line.startswith("MemTotal:"):
+                kb = int(line.split()[1])
+                return round(kb / 1024 / 1024, 2)
+    except Exception:
+        return None
+    return None
+
+
+def _swap_visible_gib() -> float | None:
+    total_kb = 0
+    try:
+        for line in Path("/proc/swaps").read_text(encoding="utf-8").splitlines()[1:]:
+            parts = line.split()
+            if len(parts) >= 3:
+                total_kb += int(parts[2])
+    except Exception:
+        return None
+    return round(total_kb / 1024 / 1024, 2)
+
+
 def run_smoke() -> dict[str, object]:
+    memory_visible_gib = _memory_visible_gib()
+    swap_visible_gib = _swap_visible_gib()
     payload: dict[str, object] = {
         "generated": datetime.now().isoformat(timespec="seconds"),
         "sys_executable": sys.executable,
         "python_version": platform.python_version(),
+        "memory_visible_gib": memory_visible_gib,
+        "swap_visible_gib": swap_visible_gib,
+        "memory_below_official_recommended": (
+            memory_visible_gib is None or memory_visible_gib < OFFICIAL_RECOMMENDED_RAM_GIB
+        ),
+        "memory_user_accepted_24g_plus_swap": True,
+        "training_allowed": False,
+        "viewer_allowed": False,
+        "real_robot_control_allowed": False,
         "status": "failed",
         "failure_type": None,
     }
@@ -55,10 +92,13 @@ def run_smoke() -> dict[str, object]:
 
 def main() -> int:
     payload = run_smoke()
-    json_path = workspace_subdir("reports") / "isaaclab_torch_cuda_smoke.json"
-    log_path = workspace_subdir("logs") / "isaaclab_torch_cuda_smoke.log"
+    json_path = workspace_subdir("reports") / "isaaclab_torch_cuda_smoke_24g.json"
+    log_path = workspace_subdir("logs") / "isaaclab_torch_cuda_smoke_24g.log"
     json_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
-    log_path.write_text("\n".join(f"{key}={value}" for key, value in payload.items()) + "\n", encoding="utf-8")
+    lines = [f"{key}={value}" for key, value in payload.items()]
+    log_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    for line in lines:
+        print(line)
     return 0 if payload["status"] == "passed" else 1
 
 

@@ -106,16 +106,24 @@
 - Acceptance: explicitly documented as a port, not a strict reproduction.
 - Current status: in_progress.
 - Results: strict Isaac Gym route marked `blocked_on_torch_sm120`; Isaac Lab port route documented as engineering port; Go2 zip archived and unpacked; Go2 URDF stdlib asset audit passed; leg mapping passed.
-- Risks: results may not match the paper because simulator, APIs, and assets differ; local WSL memory is below official Isaac Sim 5.1 minimum.
-- Next step: unblock Isaac Lab install gate by raising WSL memory or explicitly accepting an unsupported-risk run.
+- Risks: results may not match the paper because simulator, APIs, and assets differ; current WSL memory is below the official Isaac Lab / Isaac Sim 32 GB recommendation.
+- Next step: resolve the Isaac Sim / Omniverse EULA import gate before headless or Go2 conversion.
+
+## P4.0 WSL Memory Repair
+
+- Goal: recheck WSL memory after user `.wslconfig` update.
+- Current status: done_under_user_24g_policy.
+- Results: previous WSL RAM was about 15 GiB; current WSL RAM is about 23.47 GiB with 64 GiB swap.
+- Policy: still below official 32 GB recommendation, accepted only for install/import/headless/asset smoke.
+- Training status: blocked_until_user_explicit_approval_and_resource_review.
 
 ## P4.1 Isaac Lab Install Import Headless
 
 - Goal: create `allgaits-isaaclab-py311`, install Isaac Lab/Isaac Sim only inside that env, run import, torch CUDA, and empty scene headless gates.
-- Current status: blocked.
-- Reason: official Isaac Sim 5.1 minimum RAM is 32 GB; current WSL-visible RAM is about 15 GiB.
-- Results: official IsaacLab repo cloned to `WORKSPACE_ROOT/external/IsaacLab` and checked out at `v2.3.2` / `37ddf62`; no conda env created; no install attempted.
-- Next step: retry after memory gate is unblocked.
+- Current status: failed.
+- Reason: installation completed, but Isaac Lab import failed when Isaac Sim prompted for NVIDIA Omniverse EULA acceptance in a noninteractive shell.
+- Results: `allgaits-isaaclab-py311` created with Python 3.11.15; Isaac Lab `v2.3.2` installed with Isaac Sim 5.1.0 and Torch `2.7.0+cu128`; Torch metadata probe reports CUDA 12.8 and RTX 5080 capability `[12, 0]`; Torch tensor smoke and empty-scene were skipped after import failed.
+- Next step: resolve the EULA import gate using explicit user acceptance or an official documented noninteractive mechanism.
 
 ## P4.2 Go2 URDF Asset Audit
 
@@ -125,23 +133,31 @@
 - Risk: config YAML contains `Fl_thigh_joint` but the URDF uses `FL_thigh_joint`.
 - Next step: normalize or bypass config YAML before port control integration.
 
+## P4.2 Go2 URDF Normalization
+
+- Goal: create a generated normalized URDF copy without modifying the original archive or source URDF.
+- Current status: skipped.
+- Reason: gated behind empty-scene headless success; P4.1 import failed first.
+- Planned output: `$WORKSPACE_ROOT/external/assets/go2_urdf/normalized/go2_description_normalized.urdf`.
+- Next step: run after Isaac Lab import and empty-scene headless pass.
+
 ## P4.3 Go2 URDF Import Smoke
 
 - Goal: use official Isaac Lab/Isaac Sim URDF importer to parse and optionally convert Go2 to USD.
 - Current status: skipped.
-- Reason: Isaac Lab install and empty-scene headless did not run because P4.1 is blocked before install.
-- Next step: run only after P4.1 import, torch CUDA, and empty-scene gates pass.
+- Reason: Isaac Lab import failed on the NVIDIA Omniverse EULA prompt and empty-scene headless did not pass.
+- Next step: run only after P4.1 import, torch CUDA tensor smoke, and empty-scene gates pass.
 
 ## P5 AllGaits CPG-to-IsaacLab Task Design
 
 - Goal: design the Isaac Lab task interface that preserves AllGaits CPG action semantics and Go2 mapping.
-- Current status: not_started.
+- Current status: waiting.
 - Next step: wait for P4.1 and P4.3.
 
 ## P6 Small-Scale RL Smoke Training
 
 - Goal: after task design, run a small RL smoke only if explicitly approved.
-- Current status: waiting.
+- Current status: blocked_until_user_explicit_approval_and_resource_review.
 - Next step: no RL training in P4.
 
 ## P7 Paper Experiment Reproduction Under Port
