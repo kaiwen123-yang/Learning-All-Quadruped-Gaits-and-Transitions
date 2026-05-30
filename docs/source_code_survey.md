@@ -53,3 +53,21 @@ Decision: useful for Unitree RL patterns and Go2/G1 migration, not direct proof 
 - Do not copy third-party code during bootstrap.
 - If a reference implementation is needed later, prefer submodule or explicit dependency with license review.
 - Keep this repository's first-stage code independently implemented from equations and project requirements.
+
+## P1.2 Longtask Update
+
+No official public AllGaits code was found in OpenReview/CatalyzeX/GitHub-visible survey. Useful references are:
+
+| Target | URL | License / Terms | Strict route | Port route | Decision |
+| --- | --- | --- | --- | --- | --- |
+| AllGaits official code | <https://openreview.net/forum?id=i3hPyjG4lC> | Paper CC BY 4.0; no code license found | No public official repo found | Paper is primary spec | No submodule. |
+| CPG-RL | <https://arxiv.org/abs/2211.00458> | No official code license found | Conceptual predecessor | CPG interface reference | Read paper only. |
+| DeepTransition | <https://github.com/MiladShafiee/DeepTransition> | MIT plus redistributed code licenses | Useful author-overlap reference | Useful CPG/RL reference | Read-only first; submodule only after license/size audit. |
+| legged_gym | <https://github.com/leggedrobotics/legged_gym> | BSD-3-Clause; asset licenses separate | Legacy Isaac Gym legged RL reference | Superseded by Isaac Lab | Possible pinned reference after approval. |
+| IsaacGymEnvs | <https://github.com/isaac-sim/IsaacGymEnvs> | BSD-3-Clause; archived/read-only | Preview 4 API/sample reference | Less relevant | Reference only. |
+| Isaac Lab | <https://github.com/isaac-sim/IsaacLab> | BSD-3-Clause / Apache-2.0 components; Isaac Sim terms | Not strict | Strong fallback route | Do not install until port approved. |
+| Unitree RL Gym | <https://github.com/unitreerobotics/unitree_rl_gym> | BSD-3-Clause | Useful modern Unitree Isaac Gym reference, not Go1 strict | Useful extension reference | Read-only first. |
+| Unitree RL Lab | <https://github.com/unitreerobotics/unitree_rl_lab> | Apache-2.0 | Not strict | Useful Isaac Lab Unitree reference | Port-only. |
+| walk-these-ways | <https://github.com/Improbable-AI/walk-these-ways> | MIT plus legged_gym/rsl_rl licenses | Strong Go1 + Isaac Gym Preview 4 reference, not AllGaits | Go1 deployment reference | Read-only first; repo contains runs/pretrained-like content. |
+
+Risk: source requirements are README-derived and may be stale for RTX 5080 + WSL2 Ubuntu 22.04.

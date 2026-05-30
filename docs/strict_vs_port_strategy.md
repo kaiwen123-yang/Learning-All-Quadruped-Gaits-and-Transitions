@@ -28,6 +28,8 @@ Known risks:
 - RTX 5080 Laptop GPU, Ubuntu 22.04, WSL2, and legacy Isaac Gym may expose driver/runtime compatibility problems.
 - IsaacGymEnvs is now archived on GitHub as of 2026-04-14 and read-only: <https://github.com/isaac-sim/IsaacGymEnvs>.
 
+Detailed current plan: `docs/isaacgym_feasibility_plan.md`, `docs/isaacgym_dependency_matrix.md`, and `docs/conda_env_plan.md`.
+
 ## B. Isaac Lab Engineering Port
 
 Isaac Lab is only a backup route unless explicitly selected. It is not a strict reproduction because simulator, APIs, assets, and training tasks differ from the paper. Isaac Lab is a GPU-accelerated robot-learning framework built on Isaac Sim and supports RL workflows and many robot models: <https://github.com/isaac-sim/IsaacLab>.
@@ -39,6 +41,8 @@ Port obligations:
 - preserve pattern formation parameters,
 - rebuild reward and evaluation protocols,
 - document every deviation from the strict paper stack.
+
+Route-specific note: `notes/obsidian/02_Method/IsaacLab_Engineering_Port_Route.md`.
 
 ## C. Educational Minimal Reproduction
 

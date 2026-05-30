@@ -15,9 +15,10 @@ status: active
 
 ## 当前阶段
 
-- P0: environment audit and repository bootstrap
-- P1: paper decomposition and Obsidian network
-- P2: educational minimal [[CPG_Rhythm_Generation]] reproduction
+- P0: done
+- P1/P1.1: done
+- P1.2: local PDF alignment and [[Paper_Claim_Traceability]] done
+- P3: [[IsaacGym_Feasibility_Plan]] done, P3.1 waiting user approval
 
 ## 路径索引
 
@@ -30,6 +31,9 @@ status: active
 - [[AllGaits_2411_04787v1]]
 - [[Paper_Figures_Index]]
 - [[Paper_Reading_Log]]
+- [[PDF_Source_Alignment]]
+- [[Paper_Local_Verification_Log]]
+- [[Paper_Claim_Traceability]]
 
 ## 方法索引
 
@@ -42,6 +46,8 @@ status: active
 - [[Evaluation_Protocol]]
 - [[Sim_to_Real_Boundary]]
 - [[Strict_vs_Port_Strategy]]
+- [[Strict_IsaacGym_Reproduction_Route]]
+- [[IsaacLab_Engineering_Port_Route]]
 
 ## 环境索引
 
@@ -49,6 +55,8 @@ status: active
 - [[Conda_Environment_Strategy]]
 - [[IsaacGym_Legacy_Risk]]
 - [[IsaacLab_Port_Risk]]
+- [[IsaacGym_Feasibility_Plan]]
+- [[IsaacGym_RTX5080_WSL22_Risk]]
 
 ## 复现日志索引
 
@@ -64,6 +72,10 @@ status: active
 - [[Issue_20260530_1540_pytest_path]]
 - [[Issue_20260530_1545_matplotlib_axes3d_warning]]
 - [[Issue_20260530_1650_fig3_timing_mapping]]
+- [[Issue_20260530_1730_b_traceability_subagent_timeout]]
+- [[Issue_20260530_1735_shell_workspace_variable_expansion]]
+- [[Issue_20260530_1740_conda_path_uncertain]]
+- [[Issue_20260530_1828_shell_grep_regex_split]]
 
 ## 结果索引
 
@@ -72,5 +84,5 @@ status: active
 
 ## Git
 
-- Branch: `repro/bootstrap`
-- Latest commit: pending first commit during bootstrap
+- Branch: `repro/longtask-source-feasibility`
+- Latest commit: pending longtask integration commit

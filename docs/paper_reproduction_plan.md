@@ -55,6 +55,13 @@ z_{i,\mathrm{foot}} =
 \end{cases}
 $$
 
+Pattern-formation training ranges recorded for strict traceability:
+
+- \(h\in[0.18,0.35]\)
+- \(x_{\mathrm{off}}\in[-0.08,0.03]\)
+- \(g_c\in[0.02,0.12]\)
+- \(g_p\in[0,0.015]\)
+
 Cost of Transport:
 
 $$

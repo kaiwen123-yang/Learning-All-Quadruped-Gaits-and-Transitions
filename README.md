@@ -38,5 +38,18 @@ scripts/sync_workspace.sh
 - Branch: `repro/bootstrap`
 - Stage: P0/P1/P2 bootstrap
 - Strict Isaac Gym reproduction: not started
+- Strict Isaac Gym feasibility plan: done, waiting for user approval before install/import/headless validation
 - Isaac Lab engineering port: not started
 - Training: not started
+
+## Paper Source
+
+The local paper PDF is archived outside Git at:
+
+`$WORKSPACE_ROOT/papers/2411.04787v1.pdf`
+
+Verify it with:
+
+```bash
+python3 scripts/verify_paper_source.py
+```

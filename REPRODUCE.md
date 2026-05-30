@@ -34,6 +34,17 @@ Expected outputs:
 
 Do not start this without explicit approval. The strict path requires a separate Python 3.8 conda environment and Isaac Gym Preview 4 import/headless validation before any training.
 
+Planning-only scripts:
+
+```bash
+bash scripts/check_install_prereqs_dryrun.sh
+bash scripts/plan_create_conda_env.sh
+bash scripts/plan_isaacgym_import_test.sh
+bash scripts/plan_headless_sample_test.sh
+```
+
+These are DRY RUN scripts. They do not create environments, install packages, download SDKs, or run samples.
+
 ## Stage 3: Engineering Port Gate
 
 Use Isaac Lab only as a fallback or explicit user choice. This is an engineering port, not a strict reproduction.

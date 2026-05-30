@@ -9,6 +9,12 @@ status: deferred
 
 # Conda Environment Strategy
 
-P0 does not install anything. For strict Isaac Gym reproduction, create a separate Python 3.8 conda environment only after user approval. Keep the audit Python separate from strict simulator dependencies.
+P0/P1/P1.2 do not install anything. For [[Strict_IsaacGym_Reproduction_Route]], create a separate Python 3.8 conda environment only after user approval.
 
-Related: [[IsaacGym_Legacy_Risk]], [[Strict_vs_Port_Strategy]], [[PPO_Training_Setup]].
+- Planned env: `allgaits-igym-py38`
+- Current risk: `conda` may not be on PATH in the audit shell.
+- Do not modify ROS2 Humble.
+- Do not modify system CUDA.
+- Rollback after approval: `conda env remove -n allgaits-igym-py38`.
+
+Related: [[IsaacGym_Feasibility_Plan]], [[IsaacGym_RTX5080_WSL22_Risk]], [[PPO_Training_Setup]], [[Source_Code_Survey]].

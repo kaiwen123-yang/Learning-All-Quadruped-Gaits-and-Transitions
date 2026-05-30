@@ -13,6 +13,8 @@ status: draft
 - Fig. 2: hierarchical architecture connecting policy, [[CPG_Rhythm_Generation]], [[Gait_Coupling_Matrices]], [[Pattern_Formation]], IK, and PD.
 - Fig. 3: contact timings used by [[Gait_Coupling_Matrices]].
 - Fig. 4: [[Cost_of_Transport_COT]] parameter experiment.
-- Fig. 5: [[Evaluation_Protocol]] metrics for mean angular velocity and joint acceleration.
+- Fig. 5: most optimal [[Cost_of_Transport_COT]] for all gaits.
+- Fig. 6: mean oscillator amplitudes and frequencies for [[CPG_Rhythm_Generation]].
+- Fig. 7: mean angular velocity and joint acceleration residuals for [[Evaluation_Protocol]].
 
 Figures that depend on PDF visual layout are marked as requiring manual review before strict reproduction.

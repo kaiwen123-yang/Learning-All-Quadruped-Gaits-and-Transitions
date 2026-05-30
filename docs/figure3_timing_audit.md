@@ -124,7 +124,7 @@ The local sign is stabilizing: if \(\theta_i\) is slightly ahead while other leg
 Code was modified:
 
 - Corrected Amble from `[0.5, 0.0, 0.7, 0.2]` to `[0.5, 0.0, 0.3, 0.8]`.
-- Renamed timing provenance from Fig. 4 to Fig. 3.
+- Normalized all contact-timing provenance to Fig. 3.
 - Added explicit Fig. 3 raw timing constants and visual layout mapping.
 - Added tests for Fig. 3 values and phase convention.
 - Added `scripts/audit_gait_matrices.py`.

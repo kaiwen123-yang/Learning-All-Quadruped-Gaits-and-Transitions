@@ -21,9 +21,12 @@ No third-party source code was copied in P0/P2. The minimal CPG implementation w
 - IsaacGymEnvs: repository has a visible license file, but is archived/read-only as of 2026-04-14.
 - Isaac Lab: GitHub page lists BSD-3-Clause and Apache-2.0 license metadata.
 - Unitree RL Gym: repository page states BSD 3-Clause license.
+- Unitree RL Lab: repository page states Apache-2.0 license.
+- walk-these-ways: repository page states MIT, but it carries additional `legged_gym`/`rsl_rl` license considerations and includes run/checkpoint-like content.
 
 ## Next License Actions
 
 1. Choose this repository's own license before public release.
 2. If later importing upstream code, record exact commit, license file, and whether the import is submodule, vendored copy, or conceptual reference.
 3. Do not move code with unclear license into this repository.
+4. NVIDIA Isaac Gym and Isaac Sim packages are subject to NVIDIA terms and must be user-provided/approved before handling.

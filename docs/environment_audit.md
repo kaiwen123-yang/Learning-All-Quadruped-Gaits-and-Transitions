@@ -12,7 +12,7 @@ OBSIDIAN_VAULT_DIR: `/mnt/c/Users/ykw/Desktop/泛源定位与组合导航/Learni
 
 - GitHub SSH: normal. See raw command output below.
 - CUDA visibility: visible through `nvidia-smi`.
-- Conda availability: available.
+- Conda availability: uncertain. The original summary overestimated this from the raw log; P1.2 review found `conda` may not be on PATH and must be rechecked before P3.1.
 - Current Python: `Python 3.10.12`.
 - Isaac Gym Python fit: Isaac Gym Preview 4 commonly expects a Python 3.8 style environment; this current interpreter is only an audit baseline and should not be treated as the strict reproduction environment.
 - Educational minimal reproduction fit: suitable if `numpy`, `matplotlib`, and `pytest` import successfully.

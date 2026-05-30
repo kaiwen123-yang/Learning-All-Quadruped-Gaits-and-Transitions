@@ -73,6 +73,20 @@ scripts/sync_workspace.sh
 
 Do not install dependencies without explicit user confirmation. First-stage work is read-only environment audit plus minimal math/code reproduction. Do not install Isaac Gym, Isaac Lab, system packages, or CUDA changes in P0/P2.
 
+## Multi-Agent Longtask Rule
+
+For long tasks with explicit subagents:
+
+- Supervisor decomposes work, spawns subagents, and summarizes reports.
+- Subagents are read-only by default and must not modify files unless explicitly assigned as workers with a disjoint write scope.
+- Only the Integration Worker writes files during integration.
+- Final Reviewer performs a read-only pass before commit.
+- Any dangerous action must stop and wait for user confirmation.
+- Installation and training must not be mixed into documentation or planning tasks.
+- Strict Isaac Gym reproduction and Isaac Lab engineering port must remain clearly separated.
+- All generated outputs go to `WORKSPACE_ROOT`.
+- Docs and Obsidian must be synced before commit.
+
 ## Reproduction Boundaries
 
 Strict reproduction means following the paper as closely as possible: Isaac Gym + PhysX + Unitree Go1 + PPO with the AllGaits action interface, gait coupling matrix, pattern formation, rewards, randomization, and evaluation. Engineering port means re-implementing the same behavioral interface in Isaac Lab when legacy Isaac Gym is infeasible; it is not a strict reproduction.

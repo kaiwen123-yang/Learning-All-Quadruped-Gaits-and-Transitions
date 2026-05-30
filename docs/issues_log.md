@@ -54,3 +54,48 @@
 - Resolution: corrected Amble, added explicit Fig. 3 raw timing constants, added mapping docs and tests.
 - Verification: `python3 -m pytest` and `python3 scripts/audit_gait_matrices.py`.
 - Obsidian note: `05_Issues/Issue_20260530_1650_fig3_timing_mapping.md`
+
+## Issue_20260530_1730_b_traceability_subagent_timeout
+
+- Status: mitigated
+- Area: multi-agent workflow
+- Symptom: Subagent B did not return after two 10-minute waits.
+- Trigger: longtask paper claim traceability delegation.
+- Initial judgement: the main task had enough independent evidence from Subagent A plus repo docs to proceed.
+- Resolution: closed Subagent B, recorded this issue, and completed claim traceability in Integration Worker.
+- Verification: `docs/paper_claim_traceability.md` and workspace report generated.
+- Obsidian note: `05_Issues/Issue_20260530_1730_b_traceability_subagent_timeout.md`
+
+## Issue_20260530_1735_shell_workspace_variable_expansion
+
+- Status: mitigated
+- Area: Windows-to-WSL command quoting
+- Symptom: a WSL command intended to use `WORKSPACE_ROOT` expanded to `/papers` and failed with permission denied.
+- Trigger: cross-shell command string with `$WORKSPACE_ROOT` crossing PowerShell and WSL quoting boundaries.
+- Initial judgement: command quoting was unsafe; no target project files were overwritten.
+- Resolution: used Python standard library path handling to archive the PDF safely without shell variable interpolation.
+- Verification: archived PDF exists and SHA256 matches expected value.
+- Obsidian note: `05_Issues/Issue_20260530_1735_shell_workspace_variable_expansion.md`
+
+## Issue_20260530_1740_conda_path_uncertain
+
+- Status: open
+- Area: Isaac Gym feasibility
+- Symptom: first audit summary reported conda availability, but raw audit output and Subagent C indicate `conda` may not be on PATH.
+- Trigger: P3 feasibility review.
+- Initial judgement: do not assume conda is usable until command path is verified.
+- Resolution: record in `docs/conda_env_plan.md` and user confirmation checklist; do not alter shell config.
+- Verification: pending P3.1 user approval.
+- Obsidian note: `05_Issues/Issue_20260530_1740_conda_path_uncertain.md`
+
+## Issue_20260530_1828_shell_grep_regex_split
+
+- Status: mitigated
+- Area: QA command safety
+- Symptom: a `git grep` safety scan containing pipe characters was split by cross-shell quoting and attempted to run bare `git clone`, `wget`, `curl`, `apt install`, `conda`, and related commands.
+- Trigger: Windows-to-WSL `bash -lc` command with an untrusted regex containing `|`.
+- Error text: commands failed with missing URL/repository/no permission or command-not-found messages.
+- Initial judgement: no download, installation, environment creation, training, or system modification occurred, but the command form violated the longtask safety boundary.
+- Resolution: stop using pipe-regex shell grep across the Windows/WSL boundary; use Python file scanning for safety checks.
+- Verification: final QA uses Python read-only scans and `git diff --check`; no tracked large/PDF/secret files are present.
+- Obsidian note: `05_Issues/Issue_20260530_1828_shell_grep_regex_split.md`
