@@ -1,0 +1,34 @@
+# Environment and secrets
+.env
+*.env
+!.env.example
+!*.example.env
+!configs/*.example.env
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+.venv/
+venv/
+
+# Large or generated reproduction outputs
+artifacts/
+runs/
+checkpoints/
+videos/
+wandb/
+*.pt
+*.pth
+*.onnx
+*.mp4
+*.avi
+*.zip
+*.tar.gz
+
+# Local paper copies stay outside Git unless intentionally whitelisted.
+papers/*.pdf
+2411.04787v1.pdf

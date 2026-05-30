@@ -1,0 +1,80 @@
+# AGENTS
+
+## Project Goal
+
+Reproduce the paper "AllGaits: Learning All Quadruped Gaits and Transitions" in a Windows + WSL2 Ubuntu 22.04 workflow. The first accepted milestone is an educational minimal reproduction of gait timing, CPG rhythm generation, and pattern formation. Strict Isaac Gym reproduction and Isaac Lab migration are later stages.
+
+## Dual-Path Architecture
+
+- `REPO_ROOT=/home/kaiwen/code/Learning-All-Quadruped-Gaits-and-Transitions`
+- `WORKSPACE_ROOT=/mnt/c/Users/ykw/Desktop/泛源定位与组合导航/Learning-All-Quadruped-Gaits-and-Transitions`
+- `OBSIDIAN_VAULT_DIR=$WORKSPACE_ROOT/notes/obsidian`
+
+`REPO_ROOT` is for Git-controlled code, tests, scripts, configuration templates, and small documentation. `WORKSPACE_ROOT` is for generated outputs, papers, logs, figures, reports, results, checkpoints, videos, temporary files, and the primary Obsidian vault.
+
+All scripts must support overrides through:
+
+- `ALLGAITS_REPO_ROOT`
+- `ALLGAITS_WORKSPACE_ROOT`
+- `OBSIDIAN_VAULT_DIR`
+
+Any path containing Chinese characters must be handled through variables and quoted in shell scripts.
+
+## Output Rules
+
+Do not write run outputs to the current directory by default. Generated figures, logs, results, reports, checkpoints, videos, and temporary files go under `WORKSPACE_ROOT`. Temporary files go under `$WORKSPACE_ROOT/tmp`.
+
+If the Codex sandbox blocks writes to `WORKSPACE_ROOT`, stop and ask the user to add the path as an allowed workspace. Do not use `sudo` to force permissions.
+
+## Obsidian Rules
+
+The primary vault is `OBSIDIAN_VAULT_DIR`. Repository seed notes live under `REPO_ROOT/notes/obsidian` and are synced by `scripts/sync_workspace.sh`. Every note must include YAML frontmatter and use double links for major concepts, including [[CPG_Rhythm_Generation]], [[Gait_Coupling_Matrices]], [[Pattern_Formation]], [[Strict_vs_Port_Strategy]], [[IsaacGym_Legacy_Risk]], and [[IsaacLab_Port_Risk]].
+
+Every encountered error must get an issue note in `05_Issues/` and an entry in `docs/issues_log.md`.
+
+## Git Rules
+
+Work on `repro/bootstrap`, not directly on `main`. Commit types:
+
+- `docs:` documentation, notes, plans
+- `chore:` engineering structure and path configuration
+- `feat:` functional code
+- `test:` tests
+- `fix:` repairs
+
+Before stage completion run:
+
+```bash
+git status
+pytest || python scripts/smoke_cpg.py || true
+du -ah . | sort -h | tail -50
+```
+
+Then run:
+
+```bash
+scripts/sync_workspace.sh
+```
+
+## Do Not Commit
+
+- `papers/*.pdf`
+- `artifacts/`
+- `runs/`
+- `checkpoints/`
+- `videos/`
+- `*.pt`, `*.pth`, `*.onnx`
+- `*.mp4`, `*.avi`
+- `wandb/`
+- large archives such as `*.zip`, `*.tar.gz`
+- private keys, tokens, passwords, `.env`
+
+## Dependency Rule
+
+Do not install dependencies without explicit user confirmation. First-stage work is read-only environment audit plus minimal math/code reproduction. Do not install Isaac Gym, Isaac Lab, system packages, or CUDA changes in P0/P2.
+
+## Reproduction Boundaries
+
+Strict reproduction means following the paper as closely as possible: Isaac Gym + PhysX + Unitree Go1 + PPO with the AllGaits action interface, gait coupling matrix, pattern formation, rewards, randomization, and evaluation. Engineering port means re-implementing the same behavioral interface in Isaac Lab when legacy Isaac Gym is infeasible; it is not a strict reproduction.
+
+Current stage is educational minimal reproduction: CPG math, gait matrices, pattern formation, plots, and tests only.

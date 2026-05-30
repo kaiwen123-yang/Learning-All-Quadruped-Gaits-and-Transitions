@@ -1,0 +1,54 @@
+# Strict Vs Port Strategy
+
+## A. Strict Isaac Gym Reproduction
+
+Strict reproduction aims to follow the paper stack:
+
+- Isaac Gym + PhysX
+- Unitree Go1
+- PPO
+- action interface \(a=[\mu,\omega]\in\mathbb{R}^{8}\)
+- gait coupling matrices for the 9 gait timings in Fig. 4
+- pattern formation with \(h\), \(g_c\), \(g_p\), \(x_{\mathrm{off}}\), \(d_{\mathrm{step}}\)
+- paper-style reward, randomization, push disturbances, and evaluation
+
+Environment gate:
+
+1. Create a separate Python 3.8 conda environment only after approval.
+2. Install Isaac Gym Preview 4 only after approval.
+3. Validate `import isaacgym`.
+4. Run a headless sample.
+5. Run small env-count smoke tests at 128, 256, and 512.
+6. Consider 1024, 2048, and 4096 only after memory and stability checks.
+
+Known risks:
+
+- Current audit Python is 3.10.12, not the intended strict Isaac Gym Python.
+- Current WSL memory is about 15 GiB visible; 4096 envs may be unrealistic.
+- RTX 5080 Laptop GPU, Ubuntu 22.04, WSL2, and legacy Isaac Gym may expose driver/runtime compatibility problems.
+- IsaacGymEnvs is now archived on GitHub as of 2026-04-14 and read-only: <https://github.com/isaac-sim/IsaacGymEnvs>.
+
+## B. Isaac Lab Engineering Port
+
+Isaac Lab is only a backup route unless explicitly selected. It is not a strict reproduction because simulator, APIs, assets, and training tasks differ from the paper. Isaac Lab is a GPU-accelerated robot-learning framework built on Isaac Sim and supports RL workflows and many robot models: <https://github.com/isaac-sim/IsaacLab>.
+
+Port obligations:
+
+- preserve the AllGaits CPG action interface,
+- preserve gait coupling and phase timing semantics,
+- preserve pattern formation parameters,
+- rebuild reward and evaluation protocols,
+- document every deviation from the strict paper stack.
+
+## C. Educational Minimal Reproduction
+
+This is the active route. It does not use Isaac Gym, Isaac Lab, RL training, Go1 IK, or physical deployment. It verifies:
+
+- `paths.py` output routing,
+- phase-bias matrix construction,
+- CPG integration,
+- pattern formation,
+- smoke plots,
+- tests and documentation sync.
+
+This route is the mathematical base for both strict and port routes.

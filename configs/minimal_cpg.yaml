@@ -1,0 +1,13 @@
+dt: 0.001
+seconds: 2.0
+coupling_weight: 10.0
+alpha: 50.0
+leg_order: [FR, FL, HR, HL]
+omega_hz: 2.0
+mu: [1.0, 1.0, 1.0, 1.0]
+pattern_formation:
+  h: 0.28
+  gc: 0.08
+  gp: 0.03
+  xoff: 0.0
+  dstep: 0.08
