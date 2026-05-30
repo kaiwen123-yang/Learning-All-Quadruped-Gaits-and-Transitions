@@ -75,3 +75,11 @@ This is the active route. It does not use Isaac Gym, Isaac Lab, RL training, Go1
 - tests and documentation sync.
 
 This route is the mathematical base for both strict and port routes.
+
+<!-- LONGRUN_P4_1_4_TO_P6_UPDATE:START -->
+
+## Longrun P4.1.4 To P6 Update
+
+- Strict Isaac Gym remains blocked on `sm_120`; Isaac Lab + Go2 remains an engineering port and must not be described as strict reproduction.
+
+<!-- LONGRUN_P4_1_4_TO_P6_UPDATE:END -->

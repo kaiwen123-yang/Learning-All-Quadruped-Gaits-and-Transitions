@@ -31,3 +31,11 @@ Reports:
 - `$WORKSPACE_ROOT/logs/isaaclab_torch_cuda_smoke_eula_retry.log`
 - `$WORKSPACE_ROOT/logs/isaaclab_torch_cuda_smoke_after_dependency_repair.log`
 - `$WORKSPACE_ROOT/logs/isaaclab_torch_cuda_smoke_after_prettytable_repair.log`
+
+<!-- LONGRUN_P4_1_4_TO_P6_UPDATE:START -->
+
+## Longrun P4.1.4 To P6 Update
+
+- Torch Blackwell smoke passed: `torch==2.7.0+cu128`, CUDA `12.8`, available `true`, capability `[12, 0]`.
+
+<!-- LONGRUN_P4_1_4_TO_P6_UPDATE:END -->

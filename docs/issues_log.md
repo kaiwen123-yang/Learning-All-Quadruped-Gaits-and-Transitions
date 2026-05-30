@@ -222,3 +222,14 @@ P4.1.3 note: `pip check` still reports the `packaging==26.2` conflict plus the e
 - Resolution: not resolved in this round.
 - Verification: `logs/isaaclab_empty_scene_headless_after_prettytable_repair.log` and `reports/isaaclab_empty_scene_headless_after_prettytable_repair_result.json`.
 - Obsidian note: `05_Issues/Issue_20260531_0042_isaaclab_prettytable_or_headless_hid.md`
+
+<!-- LONGRUN_P4_1_4_TO_P6_UPDATE:START -->
+
+## Longrun Empty Scene Timeout Issue
+
+- `2026-05-31T02:29:34`: `LONGRUN_P4_1_4_TO_P6_SAFE_AUTOPROGRESS_DEPENDENCY_HEADLESS_GO2_PORT_AND_MICRO_TRAINING_SMOKE` reached empty-scene headless startup but did not close within the bounded window.
+- Classification: `empty_scene_headless_timeout_after_startup_needs_manual_review`.
+- Go2/P5/P6 were skipped by gate policy.
+- Next step: debug why official `create_empty.py --headless` does not exit cleanly after startup, without changing packaging/psutil unless runtime points there.
+
+<!-- LONGRUN_P4_1_4_TO_P6_UPDATE:END -->

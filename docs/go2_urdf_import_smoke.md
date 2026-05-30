@@ -35,3 +35,11 @@ Reports:
 - `$WORKSPACE_ROOT/reports/go2_urdf_import_smoke_after_prettytable_headless_pass_report.md`
 - `$WORKSPACE_ROOT/reports/go2_urdf_import_smoke_after_prettytable_headless_pass_result.json`
 - `$WORKSPACE_ROOT/logs/go2_urdf_import_smoke_after_prettytable_headless_pass.log`
+
+<!-- LONGRUN_P4_1_4_TO_P6_UPDATE:START -->
+
+## Longrun P4.1.4 To P6 Update
+
+- Skipped in this run because empty-scene headless did not pass.
+
+<!-- LONGRUN_P4_1_4_TO_P6_UPDATE:END -->

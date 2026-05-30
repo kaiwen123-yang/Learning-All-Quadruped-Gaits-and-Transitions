@@ -43,3 +43,11 @@ The import script adds the Isaac Lab `source/*` directories to `sys.path` for th
 ## Next Gate
 
 Run Torch Blackwell smoke and empty-scene headless. Do not run RL training or real robot control.
+
+<!-- LONGRUN_P4_1_4_TO_P6_UPDATE:START -->
+
+## Longrun P4.1.4 To P6 Update
+
+- Isaac Lab import passed after `hidapi` and local `isaaclab==0.54.2 --no-deps` repairs.
+
+<!-- LONGRUN_P4_1_4_TO_P6_UPDATE:END -->

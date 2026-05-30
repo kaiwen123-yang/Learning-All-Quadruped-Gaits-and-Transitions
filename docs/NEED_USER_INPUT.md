@@ -65,3 +65,15 @@ Current blocker: empty-scene headless now exposes the next missing Python module
 - `hid`
 
 User input needed: approve another narrow dependency gate only after confirming the exact package requirement for `hid` from local Isaac Lab metadata or official docs. Do not repair `packaging` or `psutil` unless a separate resolver gate is approved or a runtime failure explicitly requires it. Until the empty-scene gate passes, do not run Go2 USD conversion, RL training, long simulation, or real robot control.
+
+<!-- LONGRUN_P4_1_4_TO_P6_UPDATE:START -->
+
+## Longrun Next User Decision
+
+No immediate unknown dependency approval is requested.
+
+Recommended next decision: authorize a focused empty-scene shutdown/debug gate for `empty_scene_headless_timeout_after_startup_needs_manual_review`.
+
+Do not authorize Go2 import, P5 task registration, or P6 training until empty-scene headless is either cleanly passing or explicitly accepted by reviewer as a clean-start timeout.
+
+<!-- LONGRUN_P4_1_4_TO_P6_UPDATE:END -->

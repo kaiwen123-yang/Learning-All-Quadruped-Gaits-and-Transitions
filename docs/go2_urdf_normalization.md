@@ -30,3 +30,11 @@ Reports:
 
 - `$WORKSPACE_ROOT/reports/go2_urdf_normalization_after_prettytable_headless_pass_report.md`
 - `$WORKSPACE_ROOT/logs/go2_urdf_normalization_after_prettytable_headless_pass.log`
+
+<!-- LONGRUN_P4_1_4_TO_P6_UPDATE:START -->
+
+## Longrun P4.1.4 To P6 Update
+
+- Skipped in this run because empty-scene headless did not pass. Previous Go2 audit remains 29 links, 28 joints, 12 revolute, 16 fixed.
+
+<!-- LONGRUN_P4_1_4_TO_P6_UPDATE:END -->
