@@ -1,49 +1,44 @@
 # Isaac Lab Empty Scene Headless Test
 
-Generated: 2026-05-30
+Generated: 2026-05-31
 
 ## Status
 
-`failed`
+`failed_missing_next_dependency`
 
 Failure type:
 
-`empty_scene_headless_missing_python_dependency`
+`empty_scene_headless_missing_next_dependency`
 
-The official v2.3.2 script path is:
-
-```bash
-scripts/tutorials/00_sim/create_empty.py
-```
-
-The previously suggested `source/standalone/tutorials/00_sim/create_empty.py` path does not exist in this checkout.
-
-## Attempted Command
+P4.1.2 repaired the previously observed `flatdict` and `gymnasium` blockers, then retried the official local command:
 
 ```bash
 cd /home/kaiwen/allgaits_workspace/external/IsaacLab
-OMNI_KIT_ACCEPT_EULA=YES \
-ALLGAITS_WORKSPACE_ROOT=/home/kaiwen/allgaits_workspace \
-ISAACLAB_ROOT=/home/kaiwen/allgaits_workspace/external/IsaacLab \
-PYTHONPATH=/home/kaiwen/allgaits_workspace/external/IsaacLab/source/isaaclab:... \
 timeout 120s ./isaaclab.sh -p scripts/tutorials/00_sim/create_empty.py --headless
 ```
 
-The first wrapper attempt failed before launch because `isaaclab` was not discoverable. A second attempt added the Isaac Lab `source/*` directories through command-scoped `PYTHONPATH`; Isaac Sim then launched far enough to create a Kit log, but the script failed on missing Python dependencies.
+The wrapper used the current conda env `PATH`, temporary `OMNI_KIT_ACCEPT_EULA=YES`, ASCII workspace path, and command-scoped Isaac Lab `source/*` `PYTHONPATH`.
 
-Observed missing modules:
+## Result
 
-- `flatdict`
-- `gymnasium`
+Isaac Sim launched and Isaac Lab reached `SimulationContext`, but extension startup logged the next missing Python module:
 
-No `sudo`, `apt`, reinstall, shell profile edit, RL training, long simulation, viewer, or real robot control was attempted.
+```text
+ModuleNotFoundError: No module named 'prettytable'
+```
+
+Local Isaac Lab `source/isaaclab/setup.py` lists:
+
+```text
+24:     "prettytable==3.3.0",
+```
+
+`prettytable` was not installed because it was outside this round's approved allowlist. The tutorial script is an infinite simulation loop; after timeout handling failed to clean the child process, the residual `create_empty.py --headless` process was killed manually to enforce the no-long-simulation boundary.
+
+No viewer, RL training, Go2 import, USD conversion, or real robot control was started.
 
 Reports:
 
-- `$WORKSPACE_ROOT/logs/isaaclab_empty_scene_headless_eula_retry.log`
-- `$WORKSPACE_ROOT/reports/isaaclab_empty_scene_headless_eula_retry_report.md`
-- `$WORKSPACE_ROOT/reports/isaaclab_empty_scene_headless_eula_retry_result.json`
-
-## Next Gate
-
-Stop and repair the Isaac Lab Python dependency gate only after explicit user approval for the required install action. Go2 normalization and import/USD smoke remain skipped.
+- `$WORKSPACE_ROOT/logs/isaaclab_empty_scene_headless_after_dependency_repair.log`
+- `$WORKSPACE_ROOT/reports/isaaclab_empty_scene_headless_after_dependency_repair_report.md`
+- `$WORKSPACE_ROOT/reports/isaaclab_empty_scene_headless_after_dependency_repair_result.json`

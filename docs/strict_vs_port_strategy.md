@@ -49,7 +49,8 @@ Current P4 status:
 - Isaac Lab install: completed in `allgaits-isaaclab-py311` under the user-approved 24G policy
 - Isaac Lab import: passed after user EULA acceptance with temporary `OMNI_KIT_ACCEPT_EULA=YES`
 - Torch Blackwell smoke: passed on `torch 2.7.0+cu128` / CUDA `12.8`
-- Isaac Lab empty-scene headless: blocked by missing `flatdict` and `gymnasium`
+- Dependency repair: `flatdict==4.0.1` and `gymnasium==1.2.1` installed; `flatdict` required approved fallback
+- Isaac Lab empty-scene headless: now blocked by missing `prettytable==3.3.0`
 - Go2 URDF normalization/import: skipped until empty-scene headless passes
 
 Port obligations:

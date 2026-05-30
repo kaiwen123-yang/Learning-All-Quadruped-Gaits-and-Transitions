@@ -6,7 +6,7 @@ Generated: 2026-05-30
 
 `passed`
 
-P4.1.1 retried the import gate after the user explicitly accepted the NVIDIA Omniverse / Isaac Sim EULA and allowed command-scoped `OMNI_KIT_ACCEPT_EULA=YES`.
+P4.1.1 retried the import gate after the user explicitly accepted the NVIDIA Omniverse / Isaac Sim EULA and allowed command-scoped `OMNI_KIT_ACCEPT_EULA=YES`. P4.1.2 rechecked import after the narrow dependency repair; import still passed.
 
 No shell profile was edited. The environment variable was not persisted.
 
@@ -34,9 +34,10 @@ The import script adds the Isaac Lab `source/*` directories to `sys.path` for th
 ## Reports
 
 - `$WORKSPACE_ROOT/reports/isaaclab_import_test_eula_accepted.json`
+- `$WORKSPACE_ROOT/reports/isaaclab_import_test_after_dependency_repair.json`
 - `$WORKSPACE_ROOT/logs/isaaclab_import_test_eula_accepted.log`
+- `$WORKSPACE_ROOT/logs/isaaclab_import_test_after_dependency_repair.log`
 
 ## Next Gate
 
 Run Torch Blackwell smoke and empty-scene headless. Do not run RL training or real robot control.
-

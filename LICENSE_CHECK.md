@@ -33,3 +33,4 @@ No third-party source code was copied in P0/P2. The minimal CPG implementation w
 5. The user-provided Go2 URDF package declares `BSD` in `GO2_URDF/package.xml`; the archive and mesh files remain outside Git under `WORKSPACE_ROOT/external/assets/go2_urdf`.
 6. The official IsaacLab repository was cloned only under `WORKSPACE_ROOT/external/IsaacLab` and is not vendored into this repository.
 7. Isaac Sim / Omniverse packages prompt for the NVIDIA Omniverse EULA during import. Do not bypass or accept this automatically; acceptance must be an explicit user action or follow an official documented noninteractive mechanism.
+8. P4.1.2 installed only the approved local Isaac Lab dependency repair targets directly: `flatdict==4.0.1` and `gymnasium==1.2.1`, with approved `setuptools<82` / `wheel` fallback for `flatdict`; pip dependency side effects are documented in `docs/isaaclab_dependency_repair.md`.

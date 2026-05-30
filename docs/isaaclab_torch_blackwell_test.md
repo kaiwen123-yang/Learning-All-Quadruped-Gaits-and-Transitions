@@ -6,7 +6,7 @@ Generated: 2026-05-30
 
 `passed`
 
-After the EULA import gate passed, P4.1.1 ran the minimal CUDA tensor operation in `allgaits-isaaclab-py311`:
+After the EULA import gate passed, P4.1.1 ran the minimal CUDA tensor operation in `allgaits-isaaclab-py311`. P4.1.2 rechecked the same operation after dependency repair:
 
 ```python
 torch.ones((8,), device="cuda") + 1
@@ -26,5 +26,6 @@ torch.cuda.synchronize()
 Reports:
 
 - `$WORKSPACE_ROOT/reports/isaaclab_torch_cuda_smoke_eula_retry.json`
+- `$WORKSPACE_ROOT/reports/isaaclab_torch_cuda_smoke_after_dependency_repair.json`
 - `$WORKSPACE_ROOT/logs/isaaclab_torch_cuda_smoke_eula_retry.log`
-
+- `$WORKSPACE_ROOT/logs/isaaclab_torch_cuda_smoke_after_dependency_repair.log`

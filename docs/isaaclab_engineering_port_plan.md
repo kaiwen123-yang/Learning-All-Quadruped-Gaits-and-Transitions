@@ -18,7 +18,7 @@ Engineering port:
 
 - target stack: Isaac Lab + Isaac Sim 5.x + Python 3.11 + Go2 URDF;
 - objective: rebuild the AllGaits behavioral interface in a maintained simulator stack;
-- status: install completed under user-approved 24G policy; EULA import and Torch CUDA smokes passed; empty-scene headless is blocked by missing Python dependencies in the current Isaac Lab environment.
+- status: install completed under user-approved 24G policy; EULA import and Torch CUDA smokes passed; P4.1.2 repaired `flatdict` and `gymnasium`, but empty-scene headless is now blocked by missing `prettytable`.
 
 ## Version Selection
 
@@ -92,6 +92,16 @@ P4.1.1 result:
 - Isaac Lab import passed.
 - Torch Blackwell smoke passed.
 - Empty-scene headless failed after Isaac Sim startup because `flatdict` and `gymnasium` are missing.
+- Go2 URDF normalization/import were skipped by gate.
+
+P4.1.2 result:
+
+- `flatdict==4.0.1` and `gymnasium==1.2.1` were installed in the existing conda env.
+- The approved `setuptools<82` / `--no-build-isolation` fallback was required for `flatdict`.
+- `pip check` reports a `packaging` version conflict after the fallback.
+- Isaac Lab import and Torch CUDA smoke still pass.
+- Empty-scene headless now reports missing `prettytable`; local setup.py lists `prettytable==3.3.0`.
+- `prettytable` was not installed because it was outside the P4.1.2 allowlist.
 - Go2 URDF normalization/import were skipped by gate.
 
 ## Smoke Command After Import Is Unblocked

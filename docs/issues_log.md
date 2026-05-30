@@ -170,13 +170,38 @@ P3.1.1 closure note: this issue is mitigated for command-scoped execution. `libp
 
 ## Issue_20260530_2333_isaaclab_empty_scene_missing_deps
 
-- Status: open
+- Status: partially_resolved_for_flatdict_gymnasium
 - Area: Isaac Lab engineering port empty-scene headless gate
 - Symptom: the official empty-scene script reached Isaac Sim startup but failed on missing Python modules.
 - Error text: `ModuleNotFoundError: No module named 'flatdict'`; extension startup also reported `No module named 'gymnasium'`.
 - Trigger: `timeout 120s ./isaaclab.sh -p scripts/tutorials/00_sim/create_empty.py --headless` in `allgaits-isaaclab-py311`.
 - Evidence: EULA import gate passed first, Torch Blackwell smoke passed, then the headless log recorded missing dependencies.
 - Initial judgement: the current Isaac Lab install is incomplete for headless simulation. Stop here because this round forbids reinstall unless reported first.
-- Resolution: not resolved in this round. No `sudo`, `apt`, system CUDA/driver/ROS change, shell profile edit, conda env recreation, reinstall, RL training, or real robot control was attempted.
-- Verification: `logs/isaaclab_empty_scene_headless_eula_retry.log` and `reports/isaaclab_empty_scene_headless_eula_retry_result.json`.
+- Resolution: P4.1.2 installed `flatdict==4.0.1` and `gymnasium==1.2.1` in `allgaits-isaaclab-py311`; `flatdict` required the approved `setuptools<82` / `--no-build-isolation` fallback.
+- Verification: `logs/p4_1_2_dependency_audit_after.log` and `reports/p4_1_2_dependency_repair_report.md` show both imports pass.
 - Obsidian note: `05_Issues/Issue_20260530_2333_isaaclab_empty_scene_missing_deps.md`
+
+## Issue_20260531_0015_isaaclab_prettytable_next_dependency
+
+- Status: open
+- Area: Isaac Lab engineering port empty-scene headless gate
+- Symptom: after repairing `flatdict` and `gymnasium`, empty-scene headless logs the next missing module.
+- Error text: `ModuleNotFoundError: No module named 'prettytable'`
+- Trigger: `timeout 120s ./isaaclab.sh -p scripts/tutorials/00_sim/create_empty.py --headless`.
+- Evidence: local Isaac Lab `source/isaaclab/setup.py` lists `prettytable==3.3.0`, but `prettytable` was outside the P4.1.2 install allowlist.
+- Initial judgement: stop and request another narrow dependency gate before installing `prettytable`.
+- Resolution: not resolved in this round.
+- Verification: `logs/isaaclab_empty_scene_headless_after_dependency_repair.log` and `reports/isaaclab_empty_scene_headless_after_dependency_repair_result.json`.
+- Obsidian note: `05_Issues/Issue_20260531_0015_isaaclab_dependency_or_headless_prettytable.md`
+
+## Issue_20260531_0007_pip_resolver_packaging_side_effect
+
+- Status: open
+- Area: Isaac Lab dependency repair / pip resolver
+- Symptom: the approved `setuptools<82 wheel` fallback caused pip to change `packaging` to `26.2`.
+- Trigger: fallback after `flatdict==4.0.1` failed to build due to missing `pkg_resources`.
+- Evidence: `pip check` reports `isaaclab-rl` requires `packaging<24` and `isaacsim-core` requires `packaging==23.0`.
+- Initial judgement: do not repair this with an unapproved package operation. Record the conflict and stop if it causes runtime failure.
+- Resolution: not resolved in this round.
+- Verification: `logs/p4_1_2_dependency_audit_after.log` and `reports/p4_1_2_dependency_repair_report.md`.
+- Obsidian note: `05_Issues/Issue_20260531_0007_isaaclab_dependency_or_headless_pip_packaging.md`

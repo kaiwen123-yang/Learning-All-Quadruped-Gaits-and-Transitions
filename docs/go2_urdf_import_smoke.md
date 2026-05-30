@@ -1,12 +1,12 @@
 # Go2 URDF Import Smoke
 
-Generated: 2026-05-30
+Generated: 2026-05-31
 
 ## Status
 
-`skipped_empty_scene_headless_failed`
+`skipped_empty_scene_headless_missing_next_dependency`
 
-The Go2 URDF import / USD conversion smoke was not attempted because the Isaac Lab empty-scene headless gate failed first on missing Python dependencies.
+The Go2 URDF import / USD conversion smoke was not attempted because empty-scene headless failed first on missing `prettytable`.
 
 ## Asset State
 
@@ -30,10 +30,8 @@ The official converter for this checkout remains:
 $WORKSPACE_ROOT/external/IsaacLab/scripts/tools/convert_urdf.py
 ```
 
-The updated smoke script will use the official `isaaclab.sh -p scripts/tools/convert_urdf.py ... --headless` path only after empty-scene headless passes.
-
 Reports:
 
-- `$WORKSPACE_ROOT/reports/go2_urdf_import_smoke_eula_retry_report.md`
-- `$WORKSPACE_ROOT/reports/go2_urdf_import_smoke_eula_retry_result.json`
-- `$WORKSPACE_ROOT/logs/go2_urdf_import_smoke_eula_retry.log`
+- `$WORKSPACE_ROOT/reports/go2_urdf_import_smoke_after_headless_pass_report.md`
+- `$WORKSPACE_ROOT/reports/go2_urdf_import_smoke_after_headless_pass_result.json`
+- `$WORKSPACE_ROOT/logs/go2_urdf_import_smoke_after_headless_pass.log`

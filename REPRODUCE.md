@@ -91,8 +91,10 @@ Current P4 result:
 - ASCII path guard created `/home/kaiwen/allgaits_workspace -> $WORKSPACE_ROOT`; malformed Desktop path scan found no matching bad folder.
 - Isaac Lab import passed after adding Isaac Lab `source/*` directories for discovery.
 - Torch Blackwell smoke passed with `torch 2.7.0+cu128`, CUDA `12.8`, `torch.cuda.is_available()=True`, capability `[12, 0]`.
-- Empty-scene headless failed after Isaac Sim startup because the current Isaac Lab environment is missing `flatdict` and `gymnasium`.
-- Go2 URDF normalization and import/USD smoke were skipped because empty-scene headless did not pass.
+- P4.1.2 repaired `flatdict==4.0.1` and `gymnasium==1.2.1`; `flatdict` needed the approved `setuptools<82` / `--no-build-isolation` fallback.
+- After repair, Isaac Lab import and Torch Blackwell smoke still passed.
+- Empty-scene headless now fails on the next missing setup.py dependency, `prettytable==3.3.0`, which was outside the P4.1.2 allowlist.
+- Go2 URDF normalization and import/USD smoke remain skipped because empty-scene headless did not pass.
 
 Safe local checks that do not require Isaac Lab:
 
@@ -102,4 +104,4 @@ python3 scripts/check_go2_leg_order_mapping.py
 python3 -m pytest tests/test_go2_urdf_audit_logic.py tests/test_go2_leg_order_mapping.py tests/test_isaaclab_script_paths.py
 ```
 
-Do not install or reinstall Isaac Lab dependencies without explicit approval. Do not run URDF import/USD conversion, RL training, environment scaling, or real robot control until the empty-scene dependency gate is repaired and the headless smoke passes.
+Do not install `prettytable` or repair pip resolver conflicts without explicit approval. Do not run URDF import/USD conversion, RL training, environment scaling, or real robot control until the empty-scene dependency gate is repaired and the headless smoke passes.

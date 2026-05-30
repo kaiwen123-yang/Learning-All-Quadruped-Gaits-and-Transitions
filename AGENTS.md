@@ -144,6 +144,7 @@ P4 current state:
 - `allgaits-isaaclab-py311` was created and Isaac Sim / Isaac Lab packages installed.
 - P4.1.1 EULA import gate passed using temporary command-scoped `OMNI_KIT_ACCEPT_EULA=YES`; do not persist this variable to shell profiles.
 - Torch Blackwell smoke passed on `torch 2.7.0+cu128`, CUDA `12.8`, capability `[12, 0]`.
-- Empty-scene headless is currently blocked by missing Python dependencies in the current Isaac Lab environment: `flatdict` and `gymnasium`.
+- P4.1.2 repaired approved missing dependencies `flatdict==4.0.1` and `gymnasium==1.2.1`.
+- Empty-scene headless is currently blocked by the next missing dependency: `prettytable==3.3.0`.
 
-Do not install/reinstall dependencies, run Go2 USD conversion, RL training, long simulation, or real robot control until the empty-scene dependency gate is explicitly resolved.
+Do not install/reinstall additional dependencies, run Go2 USD conversion, RL training, long simulation, or real robot control until the empty-scene dependency gate is explicitly resolved.
