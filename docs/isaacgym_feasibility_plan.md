@@ -31,6 +31,15 @@ Validation gates:
 4. Small-scale training smoke only after Go1 integration.
 5. Start with 128/256 envs; do not start at 4096 envs.
 
+P3.1 result:
+
+- Local Isaac Gym Preview 4 package was present and matched the approved SHA256.
+- `allgaits-igym-py38` was created with Python 3.8.20.
+- Editable Isaac Gym Python install succeeded inside that environment.
+- Import validation failed with `ImportError: libpython3.8.so.1.0: cannot open shared object file`.
+- Headless official sample validation was skipped because import did not pass.
+- No Go1 integration, small-scale training smoke, or 128/256/4096 env run was attempted.
+
 ## B. Isaac Lab Engineering Port Route
 
 Isaac Lab is a fallback, not a strict reproduction. It must never be presented as strict Isaac Gym reproduction.

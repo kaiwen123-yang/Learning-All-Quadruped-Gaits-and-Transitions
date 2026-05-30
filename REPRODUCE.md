@@ -45,6 +45,14 @@ bash scripts/plan_headless_sample_test.sh
 
 These are DRY RUN scripts. They do not create environments, install packages, download SDKs, or run samples.
 
+P3.1 approved validation command:
+
+```bash
+conda run -n allgaits-igym-py38 python scripts/test_isaacgym_import.py
+```
+
+Current result: `import isaacgym` failed with `libpython3.8.so.1.0` loader error. Stop here unless a new strict-route retry is approved. Do not run official headless samples, Go1 integration, RL training, or environment-count scaling while this gate is failed.
+
 ## Stage 3: Engineering Port Gate
 
 Use Isaac Lab only as a fallback or explicit user choice. This is an engineering port, not a strict reproduction.

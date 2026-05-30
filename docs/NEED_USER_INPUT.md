@@ -16,14 +16,21 @@ SHA256:
 
 `3dffecb5fcdf572b86c517c1729201142a6c29ec343eecef5fc3a08fec9ae13e`
 
-## Still Needed Before P3.1
+## P3.1 User Approval Status
 
-1. Allow creating conda environment `allgaits-igym-py38`: yes/no
-2. Confirm whether Isaac Gym Preview 4 has been manually downloaded: yes/no
-3. Provide Isaac Gym package local path.
-4. Allow extraction to `$WORKSPACE_ROOT/external/isaacgym`: yes/no
-5. Allow installing Python dependencies inside the conda env: yes/no
-6. Allow running `import isaacgym`: yes/no
-7. Allow running one headless sample: yes/no
-8. Allow adjusting `.wslconfig` memory if needed: yes/no
-9. If strict Isaac Gym fails, allow switching to Isaac Lab engineering port: yes/no
+The user approved:
+
+1. Creating conda environment `allgaits-igym-py38`.
+2. Using the local Isaac Gym Preview 4 package.
+3. Extracting it to `$WORKSPACE_ROOT/external/isaacgym`.
+4. Installing the Isaac Gym Python package in `allgaits-igym-py38`.
+5. Running `import isaacgym`.
+6. Running one official headless sample only if import succeeded.
+
+P3.1 result: `import isaacgym` failed, so the headless sample was not run.
+
+## Still Needed After P3.1
+
+1. Decide whether to approve a strict-route retry using only a temporary per-command loader path for the existing conda environment.
+2. Decide whether the observed RTX 5080 / `sm_120` warning is enough to stop strict Isaac Gym and move to the Isaac Lab engineering port.
+3. Explicit approval is still required before any Isaac Lab install, Go1 integration, RL training, or environment-count simulation.

@@ -76,9 +76,10 @@
 - Input: user confirmation checklist and Isaac Gym Preview 4 package path.
 - Output: import logs, headless logs, issue notes.
 - Acceptance: no training, no Go1 integration until import/headless pass.
-- Current status: waiting_user_approval.
-- Risks: conda command may not be on PATH; RTX 5080/WSL2 compatibility unknown.
-- Next step: wait for user confirmation in `docs/user_confirmation_before_install.md`.
+- Current status: blocked at `import_failed`.
+- Results: conda environment creation, package hash check, extraction, and `pip install -e` succeeded; `import isaacgym` failed with `libpython3.8.so.1.0` loader error; headless sample was skipped.
+- Risks: RTX 5080/WSL2 compatibility remains unvalidated; PyTorch warned that `sm_120` is not supported by the installed CUDA wheel.
+- Next step: either explicitly approve a narrow strict-route import retry, or move to the Isaac Lab engineering port longtask.
 
 ## P4 Isaac Lab Engineering Port
 

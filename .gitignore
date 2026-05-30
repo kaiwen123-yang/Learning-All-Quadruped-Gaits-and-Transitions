@@ -20,6 +20,11 @@ artifacts/
 runs/
 checkpoints/
 videos/
+external/
+logs/
+reports/
+issues/
+tmp/
 wandb/
 *.pt
 *.pth

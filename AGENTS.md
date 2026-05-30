@@ -92,3 +92,16 @@ For long tasks with explicit subagents:
 Strict reproduction means following the paper as closely as possible: Isaac Gym + PhysX + Unitree Go1 + PPO with the AllGaits action interface, gait coupling matrix, pattern formation, rewards, randomization, and evaluation. Engineering port means re-implementing the same behavioral interface in Isaac Lab when legacy Isaac Gym is infeasible; it is not a strict reproduction.
 
 Current stage is educational minimal reproduction: CPG math, gait matrices, pattern formation, plots, and tests only.
+
+## P3.1 Status
+
+The approved strict Isaac Gym import/headless validation reached the import gate and failed:
+
+- `allgaits-igym-py38` was created with Python 3.8.20.
+- The local Isaac Gym Preview 4 package hash matched the approved SHA256.
+- Isaac Gym was extracted under `WORKSPACE_ROOT/external/isaacgym`.
+- `pip install -e` ran only inside `allgaits-igym-py38`.
+- `import isaacgym` failed with `libpython3.8.so.1.0` loader error.
+- Headless sample, Go1 integration, RL training, and env-count scaling were not run.
+
+Do not bypass this gate without explicit user approval.

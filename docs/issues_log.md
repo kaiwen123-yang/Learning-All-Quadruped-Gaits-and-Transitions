@@ -99,3 +99,19 @@
 - Resolution: stop using pipe-regex shell grep across the Windows/WSL boundary; use Python file scanning for safety checks.
 - Verification: final QA uses Python read-only scans and `git diff --check`; no tracked large/PDF/secret files are present.
 - Obsidian note: `05_Issues/Issue_20260530_1828_shell_grep_regex_split.md`
+
+P3.1 recurrence note: a submit-safety `git grep` command with a pipe-regex again crossed Windows/WSL quoting incorrectly and invoked bare `apt` help output. No `apt install`, package mutation, download, or system change occurred. Final safety scanning uses Python read-only file scanning instead.
+
+## Issue_20260530_1945_isaacgym_import_libpython
+
+- Status: open
+- Area: strict Isaac Gym import gate
+- Symptom: `conda run -n allgaits-igym-py38 python scripts/test_isaacgym_import.py` failed during `import isaacgym`.
+- Error text: `ImportError: libpython3.8.so.1.0: cannot open shared object file: No such file or directory`
+- Trigger: Isaac Gym Preview 4 `gym_38.so` binding import inside the newly created Python 3.8 conda environment.
+- Evidence: the environment contains `/home/kaiwen/miniconda3/envs/allgaits-igym-py38/lib/libpython3.8.so.1.0`, but the loader did not find it during this run.
+- Secondary risk: PyTorch 2.4.1+cu121 warned that RTX 5080 `sm_120` is not supported by the installed wheel.
+- Initial judgement: P3.1 strict Isaac Gym route is blocked at `import_failed`; do not run headless samples, Go1 integration, or training.
+- Resolution: not resolved in this round. No `sudo`, `apt`, system CUDA, shell profile edit, or loader-path workaround was attempted.
+- Verification: `reports/isaacgym_import_test.json` records `status: fail`; headless result was marked skipped.
+- Obsidian note: `05_Issues/Issue_20260530_1945_isaacgym_import_libpython.md`

@@ -8,14 +8,19 @@
 
 ## Draft Commands
 
-Do not execute before user approval:
+P3.1 approval was granted on 2026-05-30 for the isolated Isaac Gym import/headless validation.
 
 ```bash
-conda create -n allgaits-igym-py38 python=3.8
-conda activate allgaits-igym-py38
+conda create -y -n allgaits-igym-py38 python=3.8
 ```
 
-If `conda` is not on PATH, locate the conda/micromamba executable first. Do not edit shell startup files without approval.
+Result:
+
+- `conda` was not on PATH in the non-interactive WSL shell.
+- `/home/kaiwen/miniconda3/etc/profile.d/conda.sh` was sourced temporarily for this session only.
+- `allgaits-igym-py38` was created successfully.
+- Environment Python is `Python 3.8.20`.
+- No shell startup files were modified.
 
 ## PyTorch/CUDA Strategy
 
@@ -30,6 +35,13 @@ If `conda` is not on PATH, locate the conda/micromamba executable first. Do not 
 - Extract only after approval to `$WORKSPACE_ROOT/external/isaacgym`.
 - Install Python package only inside `allgaits-igym-py38`.
 - Record all commands before execution.
+
+P3.1 result:
+
+- Local package hash matched the approved SHA256.
+- Isaac Gym was extracted to `$WORKSPACE_ROOT/external/isaacgym`.
+- `pip install -e "$ISAACGYM_PY_DIR"` completed inside `allgaits-igym-py38`.
+- `import isaacgym` failed at the dynamic loader gate and headless testing was skipped.
 
 ## Environment Records
 
@@ -53,4 +65,4 @@ After approval, rollback command would be:
 conda env remove -n allgaits-igym-py38
 ```
 
-No rollback is needed for this longtask because no environment was created.
+No rollback was performed. The environment is preserved for audit because it contains the failed import evidence.

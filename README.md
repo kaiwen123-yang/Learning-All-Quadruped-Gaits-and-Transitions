@@ -9,7 +9,9 @@ The current milestone is an educational minimal reproduction of:
 - pattern formation from CPG states to foot trajectories,
 - smoke-test plots and numerical outputs.
 
-No Isaac Gym, Isaac Lab, or RL training is installed or started in the first stage.
+No Isaac Gym, Isaac Lab, or RL training was installed or started in the first stage.
+
+P3.1 later created the approved isolated `allgaits-igym-py38` environment and installed the local Isaac Gym Preview 4 Python package. That gate is blocked at `import isaacgym`; no headless sample or training was run.
 
 ## Paths
 
@@ -35,10 +37,10 @@ scripts/sync_workspace.sh
 
 ## Current Status
 
-- Branch: `repro/bootstrap`
-- Stage: P0/P1/P2 bootstrap
-- Strict Isaac Gym reproduction: not started
-- Strict Isaac Gym feasibility plan: done, waiting for user approval before install/import/headless validation
+- Branch: `repro/isaacgym-py38-import-headless`
+- Stage: P3.1 strict Isaac Gym import/headless gate
+- Strict Isaac Gym reproduction: blocked at import
+- Strict Isaac Gym feasibility plan: local package hash, extraction, conda env, and pip install succeeded; `import isaacgym` failed with a `libpython3.8.so.1.0` loader error
 - Isaac Lab engineering port: not started
 - Training: not started
 
