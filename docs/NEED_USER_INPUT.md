@@ -135,3 +135,9 @@ P5 adapter skeleton, dry-run, and Go2 asset reset/step smoke passed. P6 training
 was skipped by dependency/task gates. The next user decision is whether to
 authorize a separate P6.1 task-registration and small controlled RL smoke plan;
 that would still not be paper-scale training or a performance result.
+
+## 2026-05-31 P6.1 next input
+
+P6.1 static task-registration metadata passed, but trainer backends are missing
+and `no_ik_pd_command_path=true`. The recommended next user decision is whether
+to authorize P6.2 IK/PD command path design, not RL training.

@@ -190,3 +190,10 @@ This log is appended by `scripts/sync_workspace.sh`.
 - Synced top-level docs to `/mnt/c/Users/ykw/Desktop/泛源定位与组合导航/Learning-All-Quadruped-Gaits-and-Transitions/repo_mirror`.
 - Synced repository Obsidian seed notes to `/mnt/c/Users/ykw/Desktop/泛源定位与组合导航/Learning-All-Quadruped-Gaits-and-Transitions/notes/obsidian`.
 - Log: `/mnt/c/Users/ykw/Desktop/泛源定位与组合导航/Learning-All-Quadruped-Gaits-and-Transitions/logs/sync_workspace.log`.
+
+## 2026-05-31T20:38:28+08:00
+
+- Synced `docs/` to `/mnt/c/Users/ykw/Desktop/泛源定位与组合导航/Learning-All-Quadruped-Gaits-and-Transitions/docs_mirror`.
+- Synced top-level docs to `/mnt/c/Users/ykw/Desktop/泛源定位与组合导航/Learning-All-Quadruped-Gaits-and-Transitions/repo_mirror`.
+- Synced repository Obsidian seed notes to `/mnt/c/Users/ykw/Desktop/泛源定位与组合导航/Learning-All-Quadruped-Gaits-and-Transitions/notes/obsidian`.
+- Log: `/mnt/c/Users/ykw/Desktop/泛源定位与组合导航/Learning-All-Quadruped-Gaits-and-Transitions/logs/sync_workspace.log`.

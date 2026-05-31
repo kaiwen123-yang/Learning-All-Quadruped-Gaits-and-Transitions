@@ -298,3 +298,10 @@ P4.1.3 note: `pip check` still reports the `packaging==26.2` conflict plus the e
 - P6 AllGaits-Go2 micro-training skipped: task not registered and no validated IK/PD command path.
 - Runtime cleanup remains process-isolated controlled termination; clean close unresolved.
 - GPU reset path remains unresolved.
+
+## 2026-05-31 P6.1 issues
+
+- Official training smoke skipped: trainer backends `rsl_rl`, `rl_games`, and `skrl` missing.
+- AllGaits-Go2 reset/step skipped: no IK/PD action-to-command path.
+- AllGaits-Go2 micro-training skipped: no IK/PD action-to-command path.
+- P6.2 recommended next gate: IK/PD command path design and validation.

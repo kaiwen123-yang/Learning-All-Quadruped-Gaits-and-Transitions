@@ -78,3 +78,9 @@ P4.3 generated a Go2 USD conversion artifact under `WORKSPACE_ROOT/external/asse
 No new third-party source, external asset, USD, DAE mesh, checkpoint, video, or
 training artifact is intended to be committed by the P5/P6 adapter skeleton.
 Generated reports remain under the workspace output tree.
+
+## 2026-05-31 P6.1 note
+
+P6.1 adds only project-local Python metadata/tests/docs. It does not vendor
+trainer backends, external Isaac Lab sources, assets, checkpoints, videos, or
+training outputs.

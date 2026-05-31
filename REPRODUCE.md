@@ -277,3 +277,12 @@ python3 scripts/test_allgaits_go2_cpg_adapter_dryrun.py
 P5.1 Go2 asset smoke requires the existing Isaac Lab environment and must use
 `scripts/run_go2_asset_reset_step_parent.py` with CPU-only parent/child timeout
 policy. Do not run P6 training without a separate approved gate.
+
+## P6.1 static task registration smoke
+
+```bash
+python3 scripts/test_allgaits_go2_task_registration_smoke.py --static-only
+```
+
+This mode is static only. It does not import Isaac Lab runtime, does not call
+`gym.make`, does not reset/step an environment, and does not train.

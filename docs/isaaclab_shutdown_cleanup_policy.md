@@ -50,3 +50,8 @@ P5.1 reused the CPU parent/child shutdown policy. The Go2 asset reset/step smoke
 completed five CPU steps, wrote JSON before close, and required parent
 termination because the child reached `before_close` with `close_called=true` and
 `close_returned=false`.
+
+## 2026-05-31 P6.1 update
+
+No new Isaac runtime command was launched. Clean close remains unresolved and
+controlled parent/child termination remains required.

@@ -215,3 +215,10 @@ CPU-only Isaac Lab smoke must use parent/child process isolation when clean clos
 For Isaac Lab runtime work, keep using CPU simulation, parent/child process
 isolation, explicit timeout, and generated outputs under `WORKSPACE_ROOT`. Do not
 commit external assets, USD files, checkpoints, videos, or training runs.
+
+## 2026-05-31 P6.1 note
+
+Normal pytest must keep P6.1 task-registration checks static. Do not call
+`gym.make`, parse Isaac Lab env configs, instantiate RL wrappers, start
+`AppLauncher`, or run trainer scripts unless a future runtime gate explicitly
+approves it.

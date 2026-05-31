@@ -20,6 +20,8 @@ venv/
 # Large or generated reproduction outputs
 artifacts/
 runs/
+training_smoke/
+training_smoke/**
 results/
 figures/
 checkpoints/

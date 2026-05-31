@@ -159,3 +159,10 @@ This branch adds a pure Python AllGaits CPG-to-IsaacLab Go2 adapter skeleton and
 safe smoke gates. It validates the adapter dry-run and Go2 USD CPU reset/step
 path, but it does not train, does not claim convergence, and is not strict paper
 reproduction.
+
+## 2026-05-31 P6.1 summary
+
+P6.1 adds static task-registration metadata for `AllGaits-Go2-Smoke-v0` and
+trainer-backend dependency gates. It does not launch official training and does
+not run AllGaits-Go2 micro-training because trainer backends are missing and no
+IK/PD command path exists.

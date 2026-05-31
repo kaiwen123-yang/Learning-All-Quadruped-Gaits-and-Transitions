@@ -211,3 +211,8 @@ Current next step: authorize Isaac-based Go2 import only under parent/child isol
 P5 is now an Isaac-free adapter skeleton plus dry-run validation. P6 remains a
 future task-registration/training-stack gate because trainer dependencies are
 missing and no AllGaits-Go2 task is registered.
+
+## 2026-05-31 P6.1 update
+
+P6.1 adds static task-registration metadata for `AllGaits-Go2-Smoke-v0`.
+Trainer and micro-training paths remain blocked.

@@ -68,3 +68,8 @@ The normalized URDF retained 12 movable Go2 joints and the known config issue re
 The P5 adapter codifies the fixed mapping `FR->FR`, `FL->FL`, `HR->RR`,
 `HL->RL` in `src/allgaits/isaaclab_port/leg_mapping.py` and tests it in
 `tests/test_isaaclab_port_leg_mapping.py`.
+
+## 2026-05-31 P6.1 update
+
+The static task metadata keeps the same mapping and does not introduce a command
+path.

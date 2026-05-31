@@ -16,3 +16,8 @@ written.
 This policy is based on the P4.3 gate and the P5.1 Go2 asset reset/step smoke:
 CPU reset and step passed, but the child still required controlled parent
 termination after `close_called=true` and `close_returned=false`.
+
+## 2026-05-31 P6.1 update
+
+P6.1 did not run Isaac runtime or trainer commands. The policy remains mandatory
+for any future runtime smoke.

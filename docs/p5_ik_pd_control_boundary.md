@@ -17,3 +17,8 @@ joints.
 Until those pieces are implemented and tested separately, the adapter must not
 send joint position, velocity, torque, or impedance commands to Isaac Lab or to a
 real robot.
+
+## 2026-05-31 P6.1 update
+
+`no_ik_pd_command_path=true` remains the controlling gate. AllGaits-Go2
+micro-training was skipped in P6.1 for this reason.

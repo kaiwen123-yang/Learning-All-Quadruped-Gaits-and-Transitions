@@ -125,3 +125,8 @@ The CPU-only path is diagnostic for the engineering port. Strict Isaac Gym remai
 The current branch remains an engineering port. It must not be described as the
 strict AllGaits reproduction route because the strict route is Isaac Gym +
 PhysX + Unitree Go1 + PPO and remains blocked on the SM120 Torch/Isaac Gym gate.
+
+## 2026-05-31 P6.1 update
+
+P6.1 task registration and trainer-backend gates are engineering smoke gates
+only. They are not strict reproduction gates.
