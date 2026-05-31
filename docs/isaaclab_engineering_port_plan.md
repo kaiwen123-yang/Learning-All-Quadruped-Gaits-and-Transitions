@@ -206,3 +206,8 @@ P4.1.9 established `process_isolated_controlled_termination_required` for CPU-on
 Pure Go2 URDF normalization passed and generated the normalized copy under the workspace external assets directory. Isaac-based Go2 import remains skipped until the next CPU-only import gate uses the parent/child isolation policy.
 
 Current next step: authorize Isaac-based Go2 import only under parent/child isolation and timeout policy, or run one more shutdown-specific debug if clean close is required first.
+# 2026-05-31 P5/P6 update
+
+P5 is now an Isaac-free adapter skeleton plus dry-run validation. P6 remains a
+future task-registration/training-stack gate because trainer dependencies are
+missing and no AllGaits-Go2 task is registered.

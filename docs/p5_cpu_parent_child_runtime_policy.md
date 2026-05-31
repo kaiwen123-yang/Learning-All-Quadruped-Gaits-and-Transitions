@@ -1,0 +1,18 @@
+# P5 CPU Parent/Child Runtime Policy
+
+## 2026-05-31 status
+
+- CPU simulation path: required for Isaac runtime smokes
+- parent/child isolation: required
+- timeout: required
+- GPU reset path: unresolved
+- clean `simulation_app.close()`: unresolved for Go2 smokes
+
+All Isaac Lab runtime commands in this port must run through a bounded parent
+process that starts a child process group, waits for a child JSON result, and
+terminates only that child group if `close()` hangs after the useful result is
+written.
+
+This policy is based on the P4.3 gate and the P5.1 Go2 asset reset/step smoke:
+CPU reset and step passed, but the child still required controlled parent
+termination after `close_called=true` and `close_returned=false`.

@@ -15,3 +15,8 @@ AllGaits-Go2 simulated micro-training remains `skipped_task_not_registered`.
 Required boundaries: no paper result claim, no convergence claim, no locomotion quality claim, no real robot deployment claim.
 
 <!-- LONGRUN_P4_1_4_TO_P6_UPDATE:END -->
+# 2026-05-31 P5/P6 update
+
+AllGaits-Go2 simulated micro-training was skipped. Required gates did not pass:
+official trainer backends are missing, the AllGaits-Go2 task is not registered,
+and the adapter has no validated command path. No checkpoint was created.

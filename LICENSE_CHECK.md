@@ -73,3 +73,8 @@ The finite empty-scene gate failed before Go2 normalization/import. The Go2 BSD 
 ## P4.3 Asset Boundary Update
 
 P4.3 generated a Go2 USD conversion artifact under `WORKSPACE_ROOT/external/assets/go2_urdf/usd/`. This artifact, the original Go2 archive, DAE meshes, Isaac caches, and external IsaacLab checkout remain outside Git.
+# 2026-05-31 P5/P6 license/storage note
+
+No new third-party source, external asset, USD, DAE mesh, checkpoint, video, or
+training artifact is intended to be committed by the P5/P6 adapter skeleton.
+Generated reports remain under the workspace output tree.

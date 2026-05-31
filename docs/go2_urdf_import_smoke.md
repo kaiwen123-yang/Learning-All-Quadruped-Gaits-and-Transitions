@@ -103,3 +103,8 @@ Reports:
 - `$WORKSPACE_ROOT/reports/go2_import_debug/go2_import_usd_smoke_summary.md`
 
 <!-- P4_3_GO2_IMPORT_USD_CPU_ISOLATED:END -->
+# 2026-05-31 P5/P6 update
+
+The P5.1 smoke did not reconvert the URDF. It consumed the existing imported USD
+from the P4.3 gate and verified that the asset can still spawn, reset, and step
+under CPU parent/child isolation.

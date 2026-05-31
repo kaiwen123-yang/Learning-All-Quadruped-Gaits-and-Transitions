@@ -15,3 +15,8 @@ AllGaits-Go2 simulated micro-training remains `skipped_task_not_registered`.
 Required boundaries: no paper result claim, no convergence claim, no locomotion quality claim, no real robot deployment claim.
 
 <!-- LONGRUN_P4_1_4_TO_P6_UPDATE:END -->
+# 2026-05-31 P5/P6 update
+
+AllGaits-Go2 environment reset/step was skipped because no AllGaits-Go2 Isaac Lab
+task is registered and no validated IK/PD bridge exists. The separate P5 dry-run
+and P5.1 Go2 asset reset/step smoke both passed.

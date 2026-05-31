@@ -16,3 +16,8 @@ Design retained for the next gated run:
 - Tests for any future skeleton must remain pure Python and must not require Isaac Lab, assets, or trainer dependencies.
 
 <!-- LONGRUN_P4_1_4_TO_P6_UPDATE:END -->
+# 2026-05-31 P5/P6 update
+
+- Policy action interface preserved as `a=[mu, omega] in R^8`.
+- The adapter validates shape `(8,)`, splits `mu=a[0:4]`, `omega=a[4:8]`, and treats `omega` as Hz before converting to rad/s for the current CPG oscillator.
+- No policy network, trainer, or Isaac Lab action term is included in P5.

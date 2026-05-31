@@ -153,3 +153,9 @@ Pure Go2 URDF normalization passed without starting Isaac runtime or converting 
 `/home/kaiwen/allgaits_workspace/external/assets/go2_urdf/normalized/go2_description_normalized.urdf`
 
 Isaac-based Go2 import remains skipped until a CPU-only import gate uses the parent/child isolation policy.
+# 2026-05-31 P5/P6 summary
+
+This branch adds a pure Python AllGaits CPG-to-IsaacLab Go2 adapter skeleton and
+safe smoke gates. It validates the adapter dry-run and Go2 USD CPU reset/step
+path, but it does not train, does not claim convergence, and is not strict paper
+reproduction.

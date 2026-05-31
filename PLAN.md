@@ -414,3 +414,22 @@ Evidence:
 Next step: authorize Isaac-based Go2 import only under parent/child isolation and timeout policy, or run one more shutdown-specific debug if desired.
 
 <!-- P4_1_9_CPU_SHUTDOWN_POLICY_GO2_NORMALIZATION:END -->
+# 2026-05-31 P5/P6 status update
+
+- P3 strict Isaac Gym: blocked_on_torch_sm120.
+- P3.2 strict Go1/legged_gym integration: cancelled/no_go.
+- P4 Isaac Lab engineering port: in_progress.
+- P4.1.9 shutdown cleanup policy: process_isolated_controlled_termination_required.
+- P4.2 pure Go2 URDF normalization: done.
+- P4.3 Isaac-based Go2 import/USD smoke: passed_cpu_parent_child_one_step.
+- P5 AllGaits CPG-to-IsaacLab task design: done.
+- P5 adapter skeleton: done.
+- P5 CPG adapter dry-run: done.
+- P5.1 Go2 asset reset/step smoke: done.
+- P6.0 official training stack smoke: skipped_dependency_missing.
+- P6.0 AllGaits-Go2 reset/step smoke: skipped_task_not_registered.
+- P6.0 AllGaits-Go2 simulated micro-training smoke: skipped_task_not_registered.
+- P6.1 small-scale controlled RL smoke: not_started, requires separate explicit approval.
+- P6.paper-scale training: forbidden_current_hardware_policy.
+- Performance claims: forbidden_until_real_training_and_evaluation.
+- Real robot deployment: forbidden_until_separate_safety_plan_and_user_approval.

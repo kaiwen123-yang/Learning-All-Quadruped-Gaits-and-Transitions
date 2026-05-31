@@ -44,3 +44,9 @@ Isaac-based Go2 import can be considered only under this parent/child isolation 
 P4.3 applied this policy to the Go2 URDF import/USD/spawn smoke. The child reached USD conversion, asset spawn, CPU reset, and one CPU step, then hung at close. The parent terminated only the child process group and found no leftover matching process.
 
 Current policy status: `process_isolated_controlled_termination_required`.
+# 2026-05-31 P5/P6 update
+
+P5.1 reused the CPU parent/child shutdown policy. The Go2 asset reset/step smoke
+completed five CPU steps, wrote JSON before close, and required parent
+termination because the child reached `before_close` with `close_called=true` and
+`close_returned=false`.

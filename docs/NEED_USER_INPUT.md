@@ -129,3 +129,9 @@ No dependency repair or package installation is requested. CPU one-step and twen
 ## P4.1.9 Shutdown Policy
 
 No dependency repair or package installation is requested. A controlled parent/child cleanup policy is now available, but clean close remains unresolved. The next decision is whether to authorize Isaac-based Go2 import under parent/child isolation and timeout policy, or run one more shutdown-specific debug first.
+# 2026-05-31 P5/P6 next input
+
+P5 adapter skeleton, dry-run, and Go2 asset reset/step smoke passed. P6 training
+was skipped by dependency/task gates. The next user decision is whether to
+authorize a separate P6.1 task-registration and small controlled RL smoke plan;
+that would still not be paper-scale training or a performance result.

@@ -15,3 +15,9 @@ AllGaits-Go2 simulated micro-training remains `skipped_task_not_registered`.
 Required boundaries: no paper result claim, no convergence claim, no locomotion quality claim, no real robot deployment claim.
 
 <!-- LONGRUN_P4_1_4_TO_P6_UPDATE:END -->
+# 2026-05-31 P5/P6 update
+
+- Official training stack smoke: skipped, `official_training_dependency_missing`.
+- AllGaits-Go2 reset/step smoke: skipped, `skipped_task_not_registered`.
+- AllGaits-Go2 simulated micro-training smoke: skipped, `task_not_registered`.
+- Next gate: task registration and validated command/reset-step path, not paper-scale training.

@@ -15,3 +15,8 @@ AllGaits-Go2 simulated micro-training remains `skipped_task_not_registered`.
 Required boundaries: no paper result claim, no convergence claim, no locomotion quality claim, no real robot deployment claim.
 
 <!-- LONGRUN_P4_1_4_TO_P6_UPDATE:END -->
+# 2026-05-31 P5/P6 update
+
+The official Isaac Lab training smoke was not launched. Preflight found local
+training scripts, but `rsl_rl`, `rl_games`, and `skrl` were missing in
+`allgaits-isaaclab-py311`, and `pip check` still reports dependency conflicts.

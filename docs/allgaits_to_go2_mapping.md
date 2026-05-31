@@ -63,3 +63,8 @@ FR->FR, FL->FL, HR->RR, HL->RL
 ```
 
 The normalized URDF retained 12 movable Go2 joints and the known config issue remains a recorded issue only: `Fl_thigh_joint -> FL_thigh_joint`.
+# 2026-05-31 P5/P6 update
+
+The P5 adapter codifies the fixed mapping `FR->FR`, `FL->FL`, `HR->RR`,
+`HL->RL` in `src/allgaits/isaaclab_port/leg_mapping.py` and tests it in
+`tests/test_isaaclab_port_leg_mapping.py`.

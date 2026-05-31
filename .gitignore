@@ -20,6 +20,8 @@ venv/
 # Large or generated reproduction outputs
 artifacts/
 runs/
+results/
+figures/
 checkpoints/
 videos/
 external/

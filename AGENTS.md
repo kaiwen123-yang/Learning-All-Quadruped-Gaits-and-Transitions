@@ -210,3 +210,8 @@ CPU one-step and twenty-step empty-scene checks passed under `SimulationCfg(devi
 ## P4.1.9 Shutdown Policy Boundary
 
 CPU-only Isaac Lab smoke must use parent/child process isolation when clean close is not available. The child must write reset/step JSON before close; the parent may terminate only the child process group it created. Isaac-based Go2 import is allowed only under this policy or after a clean-close fix. Pure Go2 normalization is file-level asset processing and must remain separate from Isaac runtime import.
+# 2026-05-31 P5/P6 agent note
+
+For Isaac Lab runtime work, keep using CPU simulation, parent/child process
+isolation, explicit timeout, and generated outputs under `WORKSPACE_ROOT`. Do not
+commit external assets, USD files, checkpoints, videos, or training runs.

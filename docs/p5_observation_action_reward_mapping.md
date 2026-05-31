@@ -16,3 +16,10 @@ Design retained for the next gated run:
 - Tests for any future skeleton must remain pure Python and must not require Isaac Lab, assets, or trainer dependencies.
 
 <!-- LONGRUN_P4_1_4_TO_P6_UPDATE:END -->
+# 2026-05-31 P5/P6 update
+
+- Action: `a=[mu, omega] in R^8`, ordered `[FR, FL, HR, HL]`.
+- `mu` range: `[1, 2]`.
+- `omega` range: `[0, 8]` Hz.
+- Observation spec: metadata only, with dry-run CPG fields implemented.
+- Reward spec: metadata only; no paper reward implementation or performance claim.

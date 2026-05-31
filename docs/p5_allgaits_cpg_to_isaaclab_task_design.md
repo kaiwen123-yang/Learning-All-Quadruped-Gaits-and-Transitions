@@ -16,3 +16,10 @@ Design retained for the next gated run:
 - Tests for any future skeleton must remain pure Python and must not require Isaac Lab, assets, or trainer dependencies.
 
 <!-- LONGRUN_P4_1_4_TO_P6_UPDATE:END -->
+# 2026-05-31 P5/P6 update
+
+- P5 pure adapter skeleton: done.
+- Scope: pure Python action, CPG, mapping, observation/reward metadata, and runtime policy.
+- Isaac Lab task registration: not done.
+- IK/PD command path: not implemented.
+- P6 AllGaits-Go2 training: skipped because the task is not registered and no validated command path exists.

@@ -25,3 +25,8 @@ Boundaries:
 - No training.
 - No P5/P6 in this round.
 - No strict reproduction, performance, convergence, or real-robot safety claim.
+# 2026-05-31 P5/P6 update
+
+The existing USD path remains the P5.1 asset input:
+`external/assets/go2_urdf/usd/go2_description_normalized_imported.usd`.
+No USD, USDA, or USDC artifact is tracked by Git.

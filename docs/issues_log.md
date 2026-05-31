@@ -291,3 +291,10 @@ P4.1.3 note: `pip check` still reports the `packaging==26.2` conflict plus the e
 - Evidence: child wrote JSON after CPU reset and 20 steps; close did not return; parent terminated only the child process group; no exact leftover child process remained.
 - Go2 normalization: pure file-level normalization passed.
 - Next action: Isaac-based Go2 import can be attempted only under parent/child isolation and timeout policy, or after a clean-close fix.
+# 2026-05-31 P5/P6 issues
+
+- P6 official training smoke skipped: `rsl_rl`, `rl_games`, and `skrl` missing.
+- P6 AllGaits-Go2 reset/step skipped: task not registered.
+- P6 AllGaits-Go2 micro-training skipped: task not registered and no validated IK/PD command path.
+- Runtime cleanup remains process-isolated controlled termination; clean close unresolved.
+- GPU reset path remains unresolved.

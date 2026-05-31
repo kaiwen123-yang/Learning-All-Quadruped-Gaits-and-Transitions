@@ -266,3 +266,14 @@ python scripts/run_go2_urdf_import_parent.py \
 ```
 
 Current result: USD conversion, asset spawn, CPU reset, and one CPU step passed. Clean close still does not return, so parent/child controlled termination remains required.
+# 2026-05-31 P5/P6 reproduce notes
+
+P5 dry-run:
+
+```bash
+python3 scripts/test_allgaits_go2_cpg_adapter_dryrun.py
+```
+
+P5.1 Go2 asset smoke requires the existing Isaac Lab environment and must use
+`scripts/run_go2_asset_reset_step_parent.py` with CPU-only parent/child timeout
+policy. Do not run P6 training without a separate approved gate.

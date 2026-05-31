@@ -1,0 +1,92 @@
+asset:
+  normalized_urdf_env: NORMALIZED_GO2_URDF
+  normalized_urdf_default: external/assets/go2_urdf/normalized/go2_description_normalized.urdf
+  usd_env: GO2_USD_PATH
+  usd_default: external/assets/go2_urdf/usd/go2_description_normalized_imported.usd
+  prim_path: /World/Go2
+
+mapping:
+  allgaits_leg_order: [FR, FL, HR, HL]
+  go2_leg_order: [FR, FL, RR, RL]
+  allgaits_to_go2:
+    FR: FR
+    FL: FL
+    HR: RR
+    HL: RL
+  allgaits_internal_joint_order:
+    - FR_hip
+    - FR_thigh
+    - FR_calf
+    - FL_hip
+    - FL_thigh
+    - FL_calf
+    - HR_hip
+    - HR_thigh
+    - HR_calf
+    - HL_hip
+    - HL_thigh
+    - HL_calf
+  go2_control_joint_order:
+    - FR_hip_joint
+    - FR_thigh_joint
+    - FR_calf_joint
+    - FL_hip_joint
+    - FL_thigh_joint
+    - FL_calf_joint
+    - RR_hip_joint
+    - RR_thigh_joint
+    - RR_calf_joint
+    - RL_hip_joint
+    - RL_thigh_joint
+    - RL_calf_joint
+  normalized_urdf_movable_joint_order:
+    - FL_hip_joint
+    - FL_thigh_joint
+    - FL_calf_joint
+    - FR_hip_joint
+    - FR_thigh_joint
+    - FR_calf_joint
+    - RL_hip_joint
+    - RL_thigh_joint
+    - RL_calf_joint
+    - RR_hip_joint
+    - RR_thigh_joint
+    - RR_calf_joint
+  control_to_normalized_urdf_indices: [3, 4, 5, 0, 1, 2, 9, 10, 11, 6, 7, 8]
+
+action:
+  paper_interface: "a=[mu, omega] in R^8"
+  dimension: 8
+  leg_order: [FR, FL, HR, HL]
+  mu_range: [1.0, 2.0]
+  omega_hz_range: [0.0, 8.0]
+  default_action: [1.2, 1.2, 1.2, 1.2, 2.0, 2.0, 2.0, 2.0]
+
+style_params:
+  defaults:
+    h: 0.28
+    xoff: 0.0
+    gc: 0.08
+    gp: 0.01
+    dstep: 0.08
+  ranges:
+    h: [0.18, 0.35]
+    xoff: [-0.08, 0.03]
+    gc: [0.02, 0.12]
+    gp: [0.0, 0.015]
+    dstep: [0.04, 0.10]
+  dstep_boundary: engineering dry-run parameter; not directly specified by the paper
+
+runtime_policy:
+  cpu_only: true
+  parent_child_isolation_required: true
+  gpu_reset_status: unresolved_blocked_at_reset_after_physx_gpu_pipeline_warnings
+  close_returned_known_value: false
+  max_smoke_steps: 5
+  training_allowed: false
+  micro_training_allowed_only_with_explicit_gate: true
+  max_micro_training_num_envs: 4
+  max_micro_training_iterations: 2
+  no_viewer: true
+  no_video: true
+  no_real_robot: true

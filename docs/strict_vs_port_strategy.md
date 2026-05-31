@@ -120,3 +120,8 @@ P4.1.8 confirms CPU-device reset and finite empty-scene stepping only. It does n
 P4.1.9 adds a CPU-only shutdown cleanup policy and pure file-level Go2 normalization. It still does not validate Isaac-based Go2 import, USD conversion, GPU reset, training, convergence, performance, paper reproduction, or real robot safety.
 
 The CPU-only path is diagnostic for the engineering port. Strict Isaac Gym remains blocked on `torch_sm120`.
+# 2026-05-31 P5/P6 update
+
+The current branch remains an engineering port. It must not be described as the
+strict AllGaits reproduction route because the strict route is Isaac Gym +
+PhysX + Unitree Go1 + PPO and remains blocked on the SM120 Torch/Isaac Gym gate.
