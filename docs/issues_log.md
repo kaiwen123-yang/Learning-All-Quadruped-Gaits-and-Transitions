@@ -265,3 +265,12 @@ P4.1.3 note: `pip check` still reports the `packaging==26.2` conflict plus the e
 - Mitigation tested: `SimulationCfg(device="cpu")` reaches `after_reset`.
 - Remaining blocker: one-step CPU confirmation was not run because WSL exec became unavailable after the CPU reset run, and visible WSL client processes belonged to another project and were not terminated.
 - Next action: rerun CPU one-step confirmation when WSL exec is available.
+
+## P4.1.8 Shutdown Close Hang
+
+- Status: open.
+- Evidence: CPU one-step and twenty-step both reached `after_step`, but both entered `before_close` and did not reach `after_close`.
+- Classification: `cpu_steps_passed_shutdown_hang_controlled`.
+- Cleanup: external `timeout -k` ended the run; no exact leftover `test_isaaclab_reset_variants.py.*cpu_device_reset` process remained.
+- WSL health: `WSL_EXEC_OK` after CPU step tests; prior WSL exec outage did not recur.
+- Next action: run a focused shutdown/cleanup gate before Isaac-based Go2 import.

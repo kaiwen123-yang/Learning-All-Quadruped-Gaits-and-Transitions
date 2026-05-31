@@ -182,3 +182,10 @@ Related: [[IsaacLab_Engineering_Port_Route]] [[IsaacGym_Strict_Route_Final_Decis
 - [[PhysX_GPU_Pipeline_Reset_Warnings]]: CUDA/default reset variants hang after GPU solver/broadphase fallback warnings.
 - [[Reset_CPU_vs_CUDA_Variant]]: CPU reset path differs from CUDA reset path.
 - [[P4_1_7_Reset_Runtime_Debug_Log]]: reproduction log and boundaries.
+
+## P4.1.8 CPU Step Confirmation
+
+- [[IsaacLab_CPU_Reset_Step_Confirmation]]: CPU reset and finite stepping passed.
+- [[IsaacLab_Shutdown_Close_Hang]]: close remains a controlled shutdown blocker.
+- [[Reset_CPU_vs_CUDA_Variant]]: CPU step path differs from unresolved CUDA reset path.
+- [[P4_1_8_CPU_Step_Confirmation_Log]]: gate log and safety boundaries.

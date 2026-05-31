@@ -136,3 +136,16 @@ The current empty-scene gate status is `blocked_at_reset`. Go2 normalization/imp
 The P4.1.7 reset isolation gate found that the reset hang is variant-sensitive. CUDA/default reset paths still hang at `before_reset`; camera removal, render suppression, and app warmup do not change that behavior. The CPU device variant reaches `after_reset`, but one-step confirmation is still pending because WSL exec became unavailable after the CPU reset run.
 
 Current empty-scene gate status: `reset_passed_step_unconfirmed_wsl_exec_unavailable`.
+
+## P4.1.8 CPU Step Confirmation
+
+The CPU device empty-scene path now reaches finite stepping:
+
+- `cpu_device_reset` with `--num_steps 1`: reset and one step passed.
+- `cpu_device_reset` with `--num_steps 20`: reset and twenty steps passed.
+- Both runs hung at `simulation_app.close()` with `close_called=true`, `close_returned=false`.
+- Cleanup was controlled by `timeout -k`; no exact matching debug-script process remained.
+
+Current empty-scene gate status: `cpu_steps_passed_shutdown_hang_controlled`.
+
+Next runtime task: shutdown/cleanup gate before Isaac-based Go2 import. Pure Go2 normalization may proceed as asset processing only.

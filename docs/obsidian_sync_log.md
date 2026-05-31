@@ -148,3 +148,17 @@ This log is appended by `scripts/sync_workspace.sh`.
 - Synced top-level docs to `/home/kaiwen/allgaits_workspace/repo_mirror`.
 - Synced repository Obsidian seed notes to `/home/kaiwen/allgaits_workspace/notes/obsidian`.
 - Log: `/home/kaiwen/allgaits_workspace/logs/sync_workspace.log`.
+
+## 2026-05-31T16:25:13+08:00
+
+- Synced `docs/` to `/home/kaiwen/allgaits_workspace/docs_mirror`.
+- Synced top-level docs to `/home/kaiwen/allgaits_workspace/repo_mirror`.
+- Synced repository Obsidian seed notes to `/home/kaiwen/allgaits_workspace/notes/obsidian`.
+- Log: `/home/kaiwen/allgaits_workspace/logs/sync_workspace.log`.
+
+## 2026-05-31T16:27:22+08:00
+
+- Synced `docs/` to `/home/kaiwen/allgaits_workspace/docs_mirror`.
+- Synced top-level docs to `/home/kaiwen/allgaits_workspace/repo_mirror`.
+- Synced repository Obsidian seed notes to `/home/kaiwen/allgaits_workspace/notes/obsidian`.
+- Log: `/home/kaiwen/allgaits_workspace/logs/sync_workspace.log`.

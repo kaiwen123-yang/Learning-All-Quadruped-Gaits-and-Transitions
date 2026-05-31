@@ -110,3 +110,7 @@ Do not authorize Go2 normalization/import, P5/P6, training, or dependency repair
 No dependency repair or package installation is requested. The next user-level decision is only needed if WSL exec remains unavailable because visible WSL client processes belong to another project and should not be terminated by this task.
 
 When WSL exec is available, the next technical action is to run CPU one-step confirmation for `SimulationCfg(device="cpu")`.
+
+## P4.1.8 CPU Step Confirmation
+
+No dependency repair or package installation is requested. CPU one-step and twenty-step passed, but `simulation_app.close()` did not return. The next decision is whether to run a dedicated Isaac Lab shutdown/cleanup gate before any Isaac-based Go2 import. Pure Go2 URDF normalization can proceed separately as asset processing.

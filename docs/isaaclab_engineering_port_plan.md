@@ -174,3 +174,13 @@ Go2 URDF normalization/import, P5/P6, and training remain gated behind a passing
 P4.1.7 remains within the Isaac Lab engineering port route. It does not change dependencies or run training. The current finding is that `SimulationCfg(device="cpu")` can complete `sim.reset()` in the empty scene, while CUDA/default reset variants hang at `before_reset` after PhysX GPU solver and broadphase fallback warnings.
 
 The Go2 asset gate remains waiting for the empty-scene gate. It can only continue after the first successful reset variant is confirmed with a finite one-step smoke.
+
+## P4.1.8 CPU Step Confirmation
+
+CPU-only reset and finite stepping are now confirmed for one-step and twenty-step empty-scene runs. Shutdown is still not clean: `simulation_app.close()` does not return, but `timeout -k` controlled cleanup and no exact debug-script leftover remained.
+
+Planning implication:
+
+- Pure Go2 URDF normalization can be allowed next because it is asset processing.
+- Isaac-based Go2 import/USD smoke should wait for a shutdown/cleanup gate or an explicit CPU-only cleanup policy.
+- GPU reset remains unresolved after PhysX GPU pipeline warnings.

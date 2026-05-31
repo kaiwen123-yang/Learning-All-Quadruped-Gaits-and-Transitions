@@ -117,3 +117,17 @@ The Isaac Lab engineering-port empty-scene gate is currently narrowed to `sim.re
 Current empty-scene gate status: `reset_passed_step_unconfirmed_wsl_exec_unavailable`.
 
 No training, Go2 import, USD conversion, P5/P6 work, performance claim, convergence claim, paper reproduction claim, strict reproduction claim, or real robot control is included in P4.1.7.
+
+## P4.1.8 CPU Step Confirmation Gate
+
+The CPU-device Isaac Lab empty-scene path now completes finite stepping:
+
+- one-step: `reset_success=true`, `step_count_completed=1`;
+- twenty-step: `reset_success=true`, `step_count_completed=20`;
+- both runs hung at shutdown with `close_called=true`, `close_returned=false`;
+- `timeout -k` controlled cleanup and no exact debug-script leftover remained;
+- WSL exec stayed healthy after the runs.
+
+Current empty-scene gate status: `cpu_steps_passed_shutdown_hang_controlled`.
+
+GPU reset remains unresolved after PhysX GPU solver/broadphase fallback warnings. Go2 import, USD conversion, P5/P6, and training remain skipped.

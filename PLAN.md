@@ -340,3 +340,32 @@ Evidence:
 - Remaining runtime validation is CPU one-step confirmation after WSL exec becomes available.
 
 <!-- P4_1_7_RESET_RUNTIME_VARIANT_DEBUG:END -->
+
+<!-- P4_1_8_CPU_STEP_CONFIRMATION_GATE:START -->
+
+## P4.1.8 CPU One-Step Twenty-Step Confirmation Gate
+
+- P3 strict Isaac Gym: `blocked_on_torch_sm120`
+- P4 Isaac Lab engineering port: `in_progress`
+- P4.1.7 reset runtime variant debug: `cpu_reset_passed_step_unconfirmed_wsl_exec_unavailable`
+- P4.1.8 CPU one-step confirmation: `done`
+- P4.1.8 CPU twenty-step confirmation: `done`
+- P4.1.8 shutdown close status: `close_hang_controlled`
+- Empty scene gate: `cpu_steps_passed_shutdown_hang_controlled`
+- GPU reset: `unresolved_blocked_at_reset_after_physx_gpu_pipeline_warnings`
+- P4.2 Go2 URDF normalization: `waiting_empty_scene_gate_or_cpu_constraints`
+- P4.3 Go2 URDF import/USD smoke: `waiting_clean_shutdown_or_cpu_import_policy`
+- P5: `waiting_go2_asset_gate`
+- P6: `skipped_this_round`
+- RL training: `blocked_until_user_explicit_approval_and_resource_review`
+
+Evidence:
+
+- CPU one-step: `reset_success=true`, `step_count_completed=1`, `close_called=true`, `close_returned=false`.
+- CPU twenty-step: `reset_success=true`, `step_count_completed=20`, `close_called=true`, `close_returned=false`.
+- `timeout -k` controlled cleanup and no exact debug-script leftover remained.
+- WSL exec remained healthy after the runs and reached `WSL_EXEC_OK`.
+
+Next step: run a shutdown/cleanup gate before Isaac-based Go2 import. Pure Go2 URDF normalization can be allowed as asset processing under CPU-only route constraints.
+
+<!-- P4_1_8_CPU_STEP_CONFIRMATION_GATE:END -->

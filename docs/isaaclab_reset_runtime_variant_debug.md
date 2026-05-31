@@ -79,6 +79,20 @@ timeout -k 10s 300s ./isaaclab.sh -p "$REPO_ROOT/scripts/test_isaaclab_reset_var
 
 If one-step passes, the next Go2 normalization/import gate can be authorized with CPU-only constraints. GPU reset remains unresolved.
 
+## P4.1.8 Follow-up
+
+P4.1.8 reran the CPU device variant and confirmed both one-step and twenty-step execution:
+
+- CPU one-step: `reset_success=true`, `step_count_completed=1`.
+- CPU twenty-step: `reset_success=true`, `step_count_completed=20`.
+- Both runs entered `before_close`; `close_called=true`, `close_returned=false`.
+- External `timeout -k` controlled cleanup and no exact leftover debug-script process remained.
+- WSL exec stayed healthy after the runs and reached `WSL_EXEC_OK`.
+
+Updated empty-scene gate status: `cpu_steps_passed_shutdown_hang_controlled`.
+
+GPU reset remains unresolved.
+
 ## Boundaries
 
 - No package install.

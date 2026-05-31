@@ -106,3 +106,7 @@ The progressive empty-scene debug gate is `blocked_at_reset`: AppLauncher and Si
 ## P4.1.7 Route Boundary
 
 P4.1.7 is an Isaac Lab engineering-port runtime isolation gate. It is not strict reproduction. Strict Isaac Gym remains blocked on the local Torch/SM120 compatibility boundary. The CPU reset variant result is only an engineering-port diagnostic and does not imply training readiness, convergence, or paper reproduction.
+
+## P4.1.8 Boundary
+
+P4.1.8 confirms CPU-device reset and finite empty-scene stepping only. It does not validate the GPU reset path, Isaac-based Go2 import, training, policy performance, convergence, or paper-scale behavior. The current status remains engineering-port diagnostics only.

@@ -197,3 +197,33 @@ timeout -k 10s 300s ./isaaclab.sh -p "$REPO_ROOT/scripts/test_isaaclab_reset_var
 ```
 
 Run this only after WSL exec is available. It is the pending one-step confirmation for the CPU reset variant.
+
+## P4.1.8 CPU Step Confirmation Commands
+
+The confirmed CPU path uses `SimulationCfg(device="cpu")` through `scripts/test_isaaclab_reset_variants.py`.
+
+```bash
+cd "$ISAACLAB_ROOT"
+source "$HOME/miniconda3/etc/profile.d/conda.sh"
+conda activate allgaits-isaaclab-py311
+export OMNI_KIT_ACCEPT_EULA=YES
+export ALLGAITS_WORKSPACE_ROOT=/home/kaiwen/allgaits_workspace
+export CANONICAL_WORKSPACE_ROOT=/home/kaiwen/allgaits_workspace
+export PYTHONUNBUFFERED=1
+
+timeout -k 30s 300s ./isaaclab.sh -p "$REPO_ROOT/scripts/test_isaaclab_reset_variants.py" \
+  --headless \
+  --variant cpu_device_reset \
+  --num_steps 1 \
+  --dt 0.01 \
+  --output-json "$CANONICAL_WORKSPACE_ROOT/reports/cpu_step_debug/cpu_device_one_step_result.json"
+
+timeout -k 30s 420s ./isaaclab.sh -p "$REPO_ROOT/scripts/test_isaaclab_reset_variants.py" \
+  --headless \
+  --variant cpu_device_reset \
+  --num_steps 20 \
+  --dt 0.01 \
+  --output-json "$CANONICAL_WORKSPACE_ROOT/reports/cpu_step_debug/cpu_device_twenty_step_result.json"
+```
+
+Both commands currently complete stepping and then hang in `simulation_app.close()`. External timeout cleanup is required.

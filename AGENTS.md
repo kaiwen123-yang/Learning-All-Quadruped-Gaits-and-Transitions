@@ -198,3 +198,7 @@ Only terminate leftover processes whose full command line clearly contains `test
 For the reset runtime gate, do not install packages, repair dependencies, import Go2, convert USD, create P5/P6 assets, run training, or kill unrelated WSL processes. The only accepted runtime evidence is a bounded Isaac Lab empty-scene variant command with stage markers, heartbeat, partial JSON, and explicit cleanup of exact matching debug-script processes.
 
 Current evidence: `SimulationCfg(device="cpu")` reaches `after_reset`; CUDA/default reset variants hang at `before_reset` with PhysX GPU pipeline fallback warnings. One-step CPU confirmation is pending.
+
+## P4.1.8 CPU Step Confirmation Boundary
+
+CPU one-step and twenty-step empty-scene checks passed under `SimulationCfg(device="cpu")`, but `simulation_app.close()` did not return. Treat CPU step success and shutdown success as separate gates. Do not proceed to Isaac-based Go2 import until a shutdown/cleanup policy is approved or validated. Pure Go2 normalization remains asset-only and must not be mixed with Isaac Sim import or training.
