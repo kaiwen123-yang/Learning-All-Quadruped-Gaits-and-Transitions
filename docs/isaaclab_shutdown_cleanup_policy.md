@@ -55,3 +55,9 @@ termination because the child reached `before_close` with `close_called=true` an
 
 No new Isaac runtime command was launched. Clean close remains unresolved and
 controlled parent/child termination remains required.
+
+## 2026-05-31 P6.2 update
+
+P6.2 confirmed the same shutdown behavior for a neutral Go2 joint position target
+smoke. Useful runtime evidence was written before close; `close_returned=false`;
+the parent terminated the child process group; cleanup passed.

@@ -286,3 +286,33 @@ python3 scripts/test_allgaits_go2_task_registration_smoke.py --static-only
 
 This mode is static only. It does not import Isaac Lab runtime, does not call
 `gym.make`, does not reset/step an environment, and does not train.
+
+## P6.2 command path checks
+
+Offline checks:
+
+```bash
+python3 scripts/audit_go2_kinematic_chains.py
+python3 scripts/test_allgaits_go2_action_to_joint_targets_dryrun.py
+python3 scripts/inspect_isaaclab_articulation_action_api.py
+python3 -m pytest tests/test_go2_kinematics_static.py tests/test_go2_ik_solver.py tests/test_action_to_joint_targets.py tests/test_command_safety_limits.py tests/test_pd_command_spec.py tests/test_command_path_no_runtime.py
+```
+
+Optional bounded Isaac smoke:
+
+```bash
+python scripts/run_go2_joint_target_smoke_parent.py \
+  --isaaclab-root "$ISAACLAB_ROOT" \
+  --repo-root "$REPO_ROOT" \
+  --workspace-root "$CANONICAL_WORKSPACE_ROOT" \
+  --usd-path "$GO2_USD_PATH" \
+  --prim-path "/World/Go2" \
+  --num-steps 5 \
+  --dt 0.01 \
+  --timeout-sec 600 \
+  --kill-grace-sec 30 \
+  --output-json "$CANONICAL_WORKSPACE_ROOT/reports/p6_2/go2_joint_target_smoke_result.json"
+```
+
+Do not run official training stack smoke, RL training, AllGaits-Go2
+micro-training, or real robot control as part of P6.2.

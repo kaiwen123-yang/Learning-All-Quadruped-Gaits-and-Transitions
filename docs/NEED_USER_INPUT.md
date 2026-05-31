@@ -141,3 +141,13 @@ that would still not be paper-scale training or a performance result.
 P6.1 static task-registration metadata passed, but trainer backends are missing
 and `no_ik_pd_command_path=true`. The recommended next user decision is whether
 to authorize P6.2 IK/PD command path design, not RL training.
+
+## 2026-05-31 P6.2 next input
+
+P6.2 partially resolved the command-path gap: offline FK/IK, CPG-to-IK dry-run,
+joint safety validation, and a neutral Go2 joint target smoke passed. No
+training ran.
+
+Recommended next user decision: authorize P6.3 AllGaits-Go2 commanded
+reset/step with the validated command path, still no RL training and still not a
+paper-scale result. Trainer backend repair remains a separate explicit gate.

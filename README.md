@@ -166,3 +166,14 @@ P6.1 adds static task-registration metadata for `AllGaits-Go2-Smoke-v0` and
 trainer-backend dependency gates. It does not launch official training and does
 not run AllGaits-Go2 micro-training because trainer backends are missing and no
 IK/PD command path exists.
+
+## 2026-05-31 P6.2 summary
+
+P6.2 adds a pure offline FK/IK command path and safety gates for the Isaac Lab +
+Go2 engineering port. The CPG-to-IK dry-run passed for all 9 gait templates, and
+a CPU-only parent/child Go2 neutral joint target smoke completed spawn, reset,
+joint-order validation, target application, and 5 steps with controlled
+termination.
+
+This is still not strict reproduction, not training, not locomotion evaluation,
+and not safe for real robot deployment.

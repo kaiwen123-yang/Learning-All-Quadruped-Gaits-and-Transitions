@@ -79,6 +79,17 @@ status: active
 - [[P3_1_1_Strict_Legacy_Closure_Log]]
 - [[P4_IsaacLab_Go2_Port_Log]]
 
+## P6.2 IK/PD Command Path
+
+- [[P6_2_IK_PD_Command_Path_Design_Gate]]
+- [[Go2_URDF_Kinematic_Chains]]
+- [[AllGaits_PatternFormation_to_IK]]
+- [[Go2_IK_Solver_Design]]
+- [[PD_Command_Path_Boundary]]
+- [[Command_Safety_Limits]]
+- [[IsaacLab_Joint_Target_API]]
+- [[Go2_Joint_Target_Smoke]]
+
 <!-- P4_1_5_FINITE_EMPTY_SCENE_GO2_GATE:START -->
 
 ## P4.1.5 Finite Empty Scene Go2 Gate

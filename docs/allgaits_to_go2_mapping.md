@@ -73,3 +73,20 @@ The P5 adapter codifies the fixed mapping `FR->FR`, `FL->FL`, `HR->RR`,
 
 The static task metadata keeps the same mapping and does not introduce a command
 path.
+
+## 2026-05-31 P6.2 update
+
+The IK/PD command path keeps the same mapping:
+
+```text
+FR->FR, FL->FL, HR->RR, HL->RL
+```
+
+The runtime joint target smoke validated the Go2 articulation joint order:
+
+```text
+FR_hip_joint, FR_thigh_joint, FR_calf_joint,
+FL_hip_joint, FL_thigh_joint, FL_calf_joint,
+RR_hip_joint, RR_thigh_joint, RR_calf_joint,
+RL_hip_joint, RL_thigh_joint, RL_calf_joint
+```

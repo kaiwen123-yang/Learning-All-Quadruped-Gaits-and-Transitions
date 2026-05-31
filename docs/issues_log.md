@@ -305,3 +305,11 @@ P4.1.3 note: `pip check` still reports the `packaging==26.2` conflict plus the e
 - AllGaits-Go2 reset/step skipped: no IK/PD action-to-command path.
 - AllGaits-Go2 micro-training skipped: no IK/PD action-to-command path.
 - P6.2 recommended next gate: IK/PD command path design and validation.
+
+## 2026-05-31 P6.2 issues
+
+- Clean Isaac close remains unresolved; joint target smoke used controlled parent/child termination.
+- Trainer backends remain missing but were out of scope and were not installed.
+- No new IK/PD blocker remains for offline command-path dry-run.
+- Next gate should be P6.3 commanded reset/step, not training.
+- Final safety review command issue: one staged grep command was malformed at the shell boundary and invoked the `apt` CLI without sudo; it failed with permission/lock errors, installed nothing, and made no system changes. Mitigation: use base64-wrapped bash scripts for grep patterns containing shell metacharacters.

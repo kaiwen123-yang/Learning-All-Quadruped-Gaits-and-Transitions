@@ -84,3 +84,9 @@ Generated reports remain under the workspace output tree.
 P6.1 adds only project-local Python metadata/tests/docs. It does not vendor
 trainer backends, external Isaac Lab sources, assets, checkpoints, videos, or
 training outputs.
+
+## 2026-05-31 P6.2 note
+
+P6.2 adds project-local FK/IK/command-path code, tests, scripts, and docs. It
+does not vendor Go2 meshes, USD files, Isaac Lab source, trainer backends,
+checkpoints, videos, or run artifacts.

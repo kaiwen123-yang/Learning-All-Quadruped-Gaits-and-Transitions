@@ -457,3 +457,34 @@ Next step: authorize Isaac-based Go2 import only under parent/child isolation an
 - Real robot deployment: forbidden_until_separate_safety_plan_and_user_approval.
 
 AllGaits-Go2 micro-training remains blocked until action-to-joint command path is designed and validated.
+
+## 2026-05-31 P6.2 status update
+
+- P3 strict Isaac Gym: blocked_on_torch_sm120.
+- P3.2 strict Go1/legged_gym integration: cancelled/no_go.
+- P4 Isaac Lab engineering port: in_progress.
+- P4.3 Isaac-based Go2 import/USD smoke: passed_cpu_parent_child_one_step.
+- P5 AllGaits CPG-to-IsaacLab task design: done.
+- P5 adapter skeleton: done.
+- P5 CPG adapter dry-run: done.
+- P5.1 Go2 asset reset/step smoke: done.
+- P6.1 task registration gate: done_static_metadata_only.
+- P6.1 trainer backend gate: blocked_missing_rsl_rl_rl_games_skrl.
+- P6.1 AllGaits-Go2 task registration smoke: done_static.
+- P6.1 AllGaits-Go2 reset/step smoke: skipped_no_ik_pd_command_path.
+- P6.1 AllGaits-Go2 simulated micro-training: skipped_no_ik_pd_command_path.
+- P6.2 IK/PD command path design: done.
+- P6.2 FK/IK offline validation: done.
+- P6.2 CPG-to-IK joint target dry-run: done.
+- P6.2 Isaac joint target API audit: done.
+- P6.2 Go2 joint target smoke: done.
+- P6.3 AllGaits-Go2 commanded reset/step: not_started, requires P6.2 pass.
+- P6.4 small controlled RL smoke: not_started, requires separate explicit approval.
+- P6.paper-scale training: forbidden_current_hardware_policy.
+- Performance claims: forbidden_until_real_training_and_evaluation.
+- Real robot deployment: forbidden_until_separate_safety_plan_and_user_approval.
+
+P6.2 only proves that the offline command path and a neutral Isaac joint target
+smoke can run under the engineering-port safety policy. It does not prove
+locomotion, convergence, policy quality, paper figures, COT, or real robot
+safety.

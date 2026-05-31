@@ -222,3 +222,10 @@ Normal pytest must keep P6.1 task-registration checks static. Do not call
 `gym.make`, parse Isaac Lab env configs, instantiate RL wrappers, start
 `AppLauncher`, or run trainer scripts unless a future runtime gate explicitly
 approves it.
+
+## 2026-05-31 P6.2 note
+
+Normal pytest may cover the pure FK/IK/action-to-joint-target modules, but it
+must not start Isaac. The only approved P6.2 Isaac runtime was the bounded
+CPU-only parent/child neutral joint target smoke. Do not run training, official
+training stack smoke, micro-training, or real robot control from this branch.

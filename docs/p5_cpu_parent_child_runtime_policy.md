@@ -21,3 +21,10 @@ termination after `close_called=true` and `close_returned=false`.
 
 P6.1 did not run Isaac runtime or trainer commands. The policy remains mandatory
 for any future runtime smoke.
+
+## 2026-05-31 P6.2 update
+
+The Go2 joint target smoke reused this policy. The child completed spawn, reset,
+joint order validation, neutral position target application, and five CPU steps.
+It then hung at `simulation_app.close()`, so the parent terminated only the child
+process group. No leftover child process remained.

@@ -130,3 +130,10 @@ PhysX + Unitree Go1 + PPO and remains blocked on the SM120 Torch/Isaac Gym gate.
 
 P6.1 task registration and trainer-backend gates are engineering smoke gates
 only. They are not strict reproduction gates.
+
+## 2026-05-31 P6.2 update
+
+The FK/IK command path and Go2 neutral joint target smoke remain engineering-port
+work. They do not change the strict route status and must not be described as
+AllGaits paper reproduction, locomotion quality evidence, or real robot safety
+evidence.

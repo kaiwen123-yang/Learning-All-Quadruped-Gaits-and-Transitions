@@ -1,6 +1,6 @@
 # P6.1 Action-to-Command Gap
 
-## 2026-05-31 status
+## 2026-05-31 P6.1 status
 
 - action interface: `a=[mu, omega] in R^8`
 - CPG dry-run: available
@@ -13,3 +13,15 @@
 
 AllGaits-Go2 reset/step with policy actions and AllGaits-Go2 micro-training are
 blocked until this command path is designed and validated.
+
+## 2026-05-31 P6.2 update
+
+- Go2 3D URDF FK: implemented offline.
+- Numeric DLS IK: implemented offline.
+- CPG pattern delta to joint target dry-run: passed for all 9 gaits.
+- Joint limit / reorder / command safety validation: passed.
+- Isaac neutral joint target smoke: passed under CPU-only parent/child isolation.
+
+`no_ik_pd_command_path` is now `partially_resolved`: the offline command path
+and neutral joint target smoke exist, but a commanded AllGaits reset/step gate
+and torque-level controller validation remain future work.

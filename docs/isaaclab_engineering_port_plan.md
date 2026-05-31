@@ -216,3 +216,13 @@ missing and no AllGaits-Go2 task is registered.
 
 P6.1 adds static task-registration metadata for `AllGaits-Go2-Smoke-v0`.
 Trainer and micro-training paths remain blocked.
+
+## 2026-05-31 P6.2 update
+
+P6.2 adds the offline IK/PD command path and a bounded CPU-only neutral Go2
+joint target smoke. The smoke validates Articulation joint names, applies a
+neutral position target, steps five times, and exits through controlled parent
+termination because clean close still hangs.
+
+This still does not authorize training or paper-result claims. The next
+engineering gate is P6.3 commanded reset/step using the validated command path.

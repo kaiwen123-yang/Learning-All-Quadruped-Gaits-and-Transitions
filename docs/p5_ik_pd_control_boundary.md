@@ -22,3 +22,13 @@ real robot.
 
 `no_ik_pd_command_path=true` remains the controlling gate. AllGaits-Go2
 micro-training was skipped in P6.1 for this reason.
+
+## 2026-05-31 P6.2 update
+
+P6.2 partially resolves the gap with a pure offline command path:
+
+`CPG -> pattern delta -> Go2 foot target -> numeric IK -> q_des -> safety gate`
+
+The Isaac runtime smoke applied only a neutral joint position target and stepped
+five times. This does not validate walking, policy control, torque-level PD
+control, training, or real robot safety.
