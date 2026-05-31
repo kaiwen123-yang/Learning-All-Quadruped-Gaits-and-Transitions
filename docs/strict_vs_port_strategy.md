@@ -93,3 +93,13 @@ Strict Isaac Gym remains `blocked_on_torch_sm120`. The Isaac Lab route remains a
 The P4.1.5 finite empty-scene shutdown check failed with `finite_empty_scene_timeout`; therefore Go2 normalization/import, P5 task skeleton, and any P6 smoke remain skipped. No paper reproduction, performance, convergence, or real-robot safety claim is allowed.
 
 <!-- P4_1_5_FINITE_EMPTY_SCENE_GO2_GATE:END -->
+
+<!-- P4_1_6_PROGRESSIVE_EMPTY_SCENE_DEBUG:START -->
+
+## P4.1.6 Route Status
+
+Strict Isaac Gym remains `blocked_on_torch_sm120`. Isaac Lab remains an engineering port.
+
+The progressive empty-scene debug gate is `blocked_at_reset`: AppLauncher and SimulationContext construction pass, but reset-only times out. No Go2 import, P5/P6, training, paper reproduction, performance, convergence, or real-robot safety claim is allowed.
+
+<!-- P4_1_6_PROGRESSIVE_EMPTY_SCENE_DEBUG:END -->

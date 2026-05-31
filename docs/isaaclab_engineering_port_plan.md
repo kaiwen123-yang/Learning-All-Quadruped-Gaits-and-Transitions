@@ -159,3 +159,13 @@ Runtime result: `finite_empty_scene_timeout`. The finite command reached AppLaun
 No package repair, dependency resolver change, shell profile edit, training, USD conversion, viewer run, or real robot control was performed.
 
 <!-- P4_1_5_FINITE_EMPTY_SCENE_GO2_GATE:END -->
+
+<!-- P4_1_6_PROGRESSIVE_EMPTY_SCENE_DEBUG:START -->
+
+## P4.1.6 Progressive Empty Scene Debug
+
+The progressive debug gate passed AppLauncher-only and SimulationContext-only modes, then timed out at reset-only after writing `before_reset`. The current blocker is `blocked_at_reset`.
+
+Go2 URDF normalization/import, P5/P6, and training remain gated behind a passing empty-scene reset/step/close sequence.
+
+<!-- P4_1_6_PROGRESSIVE_EMPTY_SCENE_DEBUG:END -->

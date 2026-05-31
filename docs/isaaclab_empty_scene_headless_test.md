@@ -113,3 +113,21 @@ Result:
 Go2 normalization/import and P5 skeleton remain skipped. No dependency repair, training, viewer run, or real robot control was performed.
 
 <!-- P4_1_5_FINITE_EMPTY_SCENE_GO2_GATE:END -->
+
+<!-- P4_1_6_PROGRESSIVE_EMPTY_SCENE_DEBUG:START -->
+
+## P4.1.6 Progressive Debug Gate
+
+P4.1.6 added `scripts/test_isaaclab_progressive_empty_scene_debug.py` with partial JSON stage markers and heartbeat support.
+
+Results:
+
+- `app_launcher_only`: `passed`
+- `sim_context_only`: `passed`
+- `reset_only`: `timeout`
+- `one_step`: `skipped_after_reset_timeout`
+- `twenty_step`: `skipped_after_reset_timeout`
+
+The current empty-scene gate status is `blocked_at_reset`. Go2 normalization/import, P5, P6, and training remain skipped.
+
+<!-- P4_1_6_PROGRESSIVE_EMPTY_SCENE_DEBUG:END -->

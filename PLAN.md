@@ -283,3 +283,28 @@ Evidence:
 Next step: debug the finite empty-scene shutdown/runtime gate before Go2 asset import.
 
 <!-- P4_1_5_FINITE_EMPTY_SCENE_GO2_GATE:END -->
+
+<!-- P4_1_6_PROGRESSIVE_EMPTY_SCENE_DEBUG:START -->
+
+## P4.1.6 Progressive Empty Scene Runtime Isolation
+
+- P3 strict Isaac Gym: `blocked_on_torch_sm120`
+- P3.2 strict Go1/legged_gym integration: `cancelled/no_go`
+- P4 Isaac Lab engineering port: `in_progress`
+- P4.1.5 finite empty scene shutdown: `failed_finite_empty_scene_timeout`
+- P4.1.6 progressive empty scene debug: `blocked`
+- P4.1.6 AppLauncher-only: `done`
+- P4.1.6 SimulationContext-only: `done`
+- P4.1.6 reset-only: `timeout`
+- P4.1.6 one-step: `skipped`
+- P4.1.6 twenty-step: `skipped`
+- Empty scene gate: `blocked_at_reset`
+- P4.2 Go2 URDF normalization: `waiting_empty_scene_gate`
+- P4.3 Go2 URDF import/USD smoke: `waiting_empty_scene_gate`
+- P5: `waiting_go2_asset_gate`
+- P6: `skipped_this_round`
+- RL training: `blocked_until_user_explicit_approval_and_resource_review`
+
+Next step: focused reset debug.
+
+<!-- P4_1_6_PROGRESSIVE_EMPTY_SCENE_DEBUG:END -->

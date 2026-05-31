@@ -183,3 +183,13 @@ For the finite empty-scene gate, stop before Go2 normalization/import if `script
 Do not install dependencies, repair resolver conflicts, run training, run official task stacks, create USD assets, or touch real robot control in response to this failure unless the user explicitly authorizes a new focused gate.
 
 <!-- P4_1_5_FINITE_EMPTY_SCENE_GO2_GATE:END -->
+
+<!-- P4_1_6_PROGRESSIVE_EMPTY_SCENE_DEBUG:START -->
+
+## P4.1.6 Agent Boundary Update
+
+The progressive empty-scene gate is currently `blocked_at_reset`. Do not continue to one-step/twenty-step, Go2 normalization/import, P5/P6, training, or dependency repair unless the user authorizes a focused follow-up gate.
+
+Only terminate leftover processes whose full command line clearly contains `test_isaaclab_progressive_empty_scene_debug.py` and the current empty-scene debug output path.
+
+<!-- P4_1_6_PROGRESSIVE_EMPTY_SCENE_DEBUG:END -->

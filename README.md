@@ -100,3 +100,13 @@ Result: Isaac Lab import and Torch Blackwell smoke still pass in `allgaits-isaac
 This remains an Isaac Lab engineering port, not strict reproduction. No training, performance claim, convergence claim, paper reproduction claim, or real-robot safety claim is made.
 
 <!-- P4_1_5_FINITE_EMPTY_SCENE_GO2_GATE:END -->
+
+<!-- P4_1_6_PROGRESSIVE_EMPTY_SCENE_DEBUG:START -->
+
+## P4.1.6 Progressive Empty Scene Debug
+
+P4.1.6 isolated the empty-scene blocker to reset. AppLauncher-only and SimulationContext-only modes passed; reset-only timed out after `before_reset`.
+
+The Isaac Lab route remains an engineering port. Go2 import, P5/P6, training, performance claims, convergence claims, paper reproduction claims, and real robot use remain blocked.
+
+<!-- P4_1_6_PROGRESSIVE_EMPTY_SCENE_DEBUG:END -->

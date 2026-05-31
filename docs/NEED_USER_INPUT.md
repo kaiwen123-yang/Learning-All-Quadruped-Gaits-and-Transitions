@@ -89,3 +89,19 @@ The finite empty-scene shutdown script was created and the static test passed, b
 Recommended next decision: authorize a focused finite empty-scene runtime debug pass that instruments where `SimulationContext` or `reset` is hanging and verifies shutdown behavior before any Go2 asset import. Keep the current boundaries: no training, no dependency repair unless a new metadata-confirmed missing dependency appears, no shell profile edits, and no real robot control.
 
 <!-- P4_1_5_FINITE_EMPTY_SCENE_GO2_GATE:END -->
+
+<!-- P4_1_6_PROGRESSIVE_EMPTY_SCENE_DEBUG:START -->
+
+## P4.1.6 Next User Decision
+
+The progressive empty-scene debug gate narrowed the blocker to `sim.reset()`:
+
+- AppLauncher-only passed.
+- SimulationContext-only passed.
+- Reset-only timed out.
+
+Recommended next decision: authorize a focused reset debug gate for Isaac Lab/Isaac Sim headless reset behavior, including the PhysX GPU pipeline fallback warnings seen after `before_reset`.
+
+Do not authorize Go2 normalization/import, P5/P6, training, or dependency repair until the reset gate is understood or fixed.
+
+<!-- P4_1_6_PROGRESSIVE_EMPTY_SCENE_DEBUG:END -->

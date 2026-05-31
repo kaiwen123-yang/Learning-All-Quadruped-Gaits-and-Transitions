@@ -245,3 +245,16 @@ P4.1.3 note: `pip check` still reports the `packaging==26.2` conflict plus the e
 - Resolution: not resolved in this round. Go2 normalization/import and P5 skeleton were skipped.
 - Safety: no dependency repair, package install, training, viewer run, USD conversion, real robot control, or strict reproduction claim was made.
 - Obsidian note: `05_Issues/Issue_20260531_1235_finite_empty_scene_or_go2_timeout.md`
+
+## Issue_20260531_1324_progressive_empty_scene_reset_timeout
+
+- Status: open
+- Area: Isaac Lab engineering port empty-scene reset gate
+- Symptom: `app_launcher_only` and `sim_context_only` passed, but `reset_only` timed out after writing `before_reset`.
+- Trigger: `timeout 300s ./isaaclab.sh -p scripts/test_isaaclab_progressive_empty_scene_debug.py --headless --mode reset_only`.
+- Evidence: `$WORKSPACE_ROOT/reports/empty_scene_debug/reset_only_result.json` and `$WORKSPACE_ROOT/logs/empty_scene_debug/reset_only.log`.
+- Notable log evidence: PhysX GPU solver and GPU broadphase pipeline fallback warnings appeared immediately after `before_reset`.
+- Classification: `blocked_at_reset`.
+- Resolution: not resolved in this round. One-step, twenty-step, Go2 import, P5, P6, and training were skipped.
+- Safety: no dependency repair, package install, Go2 import, USD conversion, training, viewer run, real robot control, or strict reproduction claim was made.
+- Obsidian note: `05_Issues/Issue_20260531_1324_progressive_empty_scene_reset_timeout.md`

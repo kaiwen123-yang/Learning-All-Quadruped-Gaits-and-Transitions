@@ -63,3 +63,19 @@ Success requires `reset_success=true`, `step_count_completed=20`, `close_called=
 - No dependency repair is part of this interpretation unless a new runtime log gives metadata-confirmed missing dependency evidence.
 - No Go2 asset import is allowed before finite empty-scene shutdown passes.
 - No RL run, paper-scale claim, strict reproduction claim, performance claim, convergence claim, or real-robot claim is made.
+
+<!-- P4_1_6_PROGRESSIVE_EMPTY_SCENE_DEBUG:START -->
+
+## P4.1.6 Progressive Update
+
+The progressive empty-scene debug gate narrowed the blocker:
+
+- AppLauncher-only: `passed`
+- SimulationContext-only: `passed`
+- Reset-only: `timeout`
+- One-step: `skipped_after_reset_timeout`
+- Twenty-step: `skipped_after_reset_timeout`
+
+The official timeout is no longer merely an unknown startup timeout. It is currently classified as `blocked_at_reset` for the engineering-port empty-scene gate. It is not reclassified as `clean_start_timeout_not_failure` because reset did not complete and no finite step/close sequence passed.
+
+<!-- P4_1_6_PROGRESSIVE_EMPTY_SCENE_DEBUG:END -->

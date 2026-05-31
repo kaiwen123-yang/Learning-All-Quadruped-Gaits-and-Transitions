@@ -67,3 +67,17 @@ P4.1.5 official timeout reinterpretation:
 ## Safety Boundary
 
 No dependency repair, package install, shell profile edit, Go2 import, USD conversion, task registration, RL run, viewer run, real robot control, performance claim, convergence claim, paper reproduction claim, or strict reproduction claim was made in this gate.
+
+<!-- P4_1_6_PROGRESSIVE_EMPTY_SCENE_DEBUG:START -->
+
+## P4.1.6 Follow-Up
+
+The progressive debug script isolated the P4.1.5 failure further:
+
+- AppLauncher returned.
+- SimulationContext construction returned.
+- `sim.reset()` timed out after the `before_reset` marker.
+
+The finite empty-scene shutdown gate remains failed, now specifically `blocked_at_reset`.
+
+<!-- P4_1_6_PROGRESSIVE_EMPTY_SCENE_DEBUG:END -->

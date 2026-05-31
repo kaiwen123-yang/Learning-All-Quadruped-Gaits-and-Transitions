@@ -156,3 +156,19 @@ timeout 180s ./isaaclab.sh -p /home/kaiwen/code/Learning-All-Quadruped-Gaits-and
 Current result: `finite_empty_scene_timeout`. Stop here before Go2 normalization/import, P5 skeleton, or any P6 smoke.
 
 <!-- P4_1_5_FINITE_EMPTY_SCENE_GO2_GATE:END -->
+
+<!-- P4_1_6_PROGRESSIVE_EMPTY_SCENE_DEBUG:START -->
+
+## P4.1.6 Progressive Empty Scene Debug
+
+Run only inside `allgaits-isaaclab-py311` with temporary `OMNI_KIT_ACCEPT_EULA=YES`:
+
+```bash
+./isaaclab.sh -p /home/kaiwen/code/Learning-All-Quadruped-Gaits-and-Transitions/scripts/test_isaaclab_progressive_empty_scene_debug.py --headless --mode app_launcher_only --output-json "$WORKSPACE_ROOT/reports/empty_scene_debug/app_launcher_only_result.json"
+./isaaclab.sh -p /home/kaiwen/code/Learning-All-Quadruped-Gaits-and-Transitions/scripts/test_isaaclab_progressive_empty_scene_debug.py --headless --mode sim_context_only --output-json "$WORKSPACE_ROOT/reports/empty_scene_debug/sim_context_only_result.json"
+./isaaclab.sh -p /home/kaiwen/code/Learning-All-Quadruped-Gaits-and-Transitions/scripts/test_isaaclab_progressive_empty_scene_debug.py --headless --mode reset_only --output-json "$WORKSPACE_ROOT/reports/empty_scene_debug/reset_only_result.json"
+```
+
+Current result: `blocked_at_reset`. Stop before one-step, twenty-step, Go2 import, P5/P6, or training until reset is debugged.
+
+<!-- P4_1_6_PROGRESSIVE_EMPTY_SCENE_DEBUG:END -->

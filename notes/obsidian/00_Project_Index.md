@@ -91,6 +91,21 @@ status: active
 Related: [[IsaacLab_Engineering_Port_Route]] [[IsaacGym_Strict_Route_Final_Decision]] [[AllGaits_to_Go2_Mapping]] [[Go2_URDF_Asset_Audit]] [[Go2_URDF_Normalization]] [[Go2_URDF_Import_Smoke]] [[P5_AllGaits_CPG_to_IsaacLab_Task_Design]]
 
 <!-- P4_1_5_FINITE_EMPTY_SCENE_GO2_GATE:END -->
+
+<!-- P4_1_6_PROGRESSIVE_EMPTY_SCENE_DEBUG:START -->
+
+## P4.1.6 Progressive Empty Scene Debug
+
+- [[IsaacLab_Progressive_Empty_Scene_Debug]]: `blocked_at_reset`
+- [[AppLauncher_Only_Test]]: `passed`
+- [[SimulationContext_Construct_Test]]: `passed`
+- [[EmptyScene_Reset_Step_Close_Test]]: `reset_timeout`
+- [[P4_1_6_Progressive_Empty_Scene_Debug_Log]]
+- [[Issue_20260531_1324_progressive_empty_scene_reset_timeout]]
+
+Related: [[IsaacLab_Engineering_Port_Route]] [[IsaacGym_Strict_Route_Final_Decision]] [[IsaacLab_Empty_Scene_Headless_Test]] [[Go2_URDF_Normalization]] [[Go2_URDF_Import_Smoke]]
+
+<!-- P4_1_6_PROGRESSIVE_EMPTY_SCENE_DEBUG:END -->
 - [[P4_1_IsaacLab_Install_Headless_Go2_Gate_24G_Log]]
 - [[Go2_URDF_Asset_Audit]]
 - [[Go2_URDF_Normalization]]
