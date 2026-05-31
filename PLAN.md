@@ -1,5 +1,21 @@
 # PLAN
 
+## P4.3 Isaac-Based Go2 Import/USD Smoke CPU-Only Parent/Child Gate
+
+- P3 strict Isaac Gym: `blocked_on_torch_sm120`
+- P4 Isaac Lab engineering port: `in_progress`
+- P4.1.9 shutdown cleanup policy: `process_isolated_controlled_termination_required`
+- P4.2 pure Go2 URDF normalization: `done`
+- P4.3 Isaac-based Go2 import/USD smoke: `done`
+- P4.3 Go2 USD conversion: `done`
+- P4.3 Go2 asset spawn: `done`
+- P4.3 Go2 CPU one-step smoke: `done`
+- P5: `ready_for_pure_adapter_skeleton`
+- P6: `skipped_this_round`
+- RL training: `blocked_until_user_explicit_approval_and_resource_review`
+- GPU reset: `unresolved_blocked_at_reset_after_physx_gpu_pipeline_warnings`
+- Go2 asset gate: `passed_cpu_parent_child_one_step`
+
 ## P0 Repository Initialization And Environment Audit
 
 - Goal: establish dual-path layout, Git branch, environment audit, and safety rules.

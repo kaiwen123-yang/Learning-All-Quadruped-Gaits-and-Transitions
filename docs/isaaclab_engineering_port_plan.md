@@ -1,5 +1,19 @@
 # Isaac Lab Engineering Port Plan
 
+## P4.3 Go2 Asset Gate Update
+
+P4.3 completed the first Isaac-based Go2 import/USD smoke under the CPU-only parent/child shutdown policy:
+
+- Pure Go2 URDF normalization: `done`.
+- Official Isaac Lab URDF converter API: `found`.
+- Go2 USD conversion: `done`.
+- Go2 asset spawn: `done`.
+- Go2 CPU one-step smoke: `done`.
+- Shutdown policy: `process_isolated_controlled_termination_required`.
+- GPU reset path: `unresolved_blocked_at_reset_after_physx_gpu_pipeline_warnings`.
+
+This makes P5 pure adapter skeleton ready for explicit authorization. It still does not permit RL training, performance claims, convergence claims, strict reproduction claims, or real robot control.
+
 Generated: 2026-05-30
 
 ## Route Decision

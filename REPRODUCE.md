@@ -245,3 +245,24 @@ python scripts/run_isaaclab_cpu_step_parent.py \
 ```
 
 This runner starts a child process group, waits for step-success JSON, then terminates only the child process group if close hangs.
+
+## P4.3 Go2 Import/USD CPU-Only Parent/Child Smoke
+
+Use the Go2 parent runner only after pure normalization is present and the shutdown policy is accepted:
+
+```bash
+python scripts/run_go2_urdf_import_parent.py \
+  --isaaclab-root "$ISAACLAB_ROOT" \
+  --repo-root "$REPO_ROOT" \
+  --workspace-root "$CANONICAL_WORKSPACE_ROOT" \
+  --normalized-urdf "$NORMALIZED_GO2_URDF" \
+  --usd-dir "$CANONICAL_WORKSPACE_ROOT/external/assets/go2_urdf/usd" \
+  --results-dir "$CANONICAL_WORKSPACE_ROOT/results/go2_asset_smoke" \
+  --num-steps 1 \
+  --dt 0.01 \
+  --timeout-sec 600 \
+  --kill-grace-sec 30 \
+  --output-json "$CANONICAL_WORKSPACE_ROOT/reports/go2_import_debug/go2_urdf_import_parent_result.json"
+```
+
+Current result: USD conversion, asset spawn, CPU reset, and one CPU step passed. Clean close still does not return, so parent/child controlled termination remains required.

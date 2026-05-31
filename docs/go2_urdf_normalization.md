@@ -85,3 +85,13 @@ Known Go2 config issue remains:
 - `Fl_thigh_joint` should be `FL_thigh_joint`
 
 This is not an Isaac-based asset import and not a USD conversion. It only prepares a normalized URDF copy for a future CPU-only Isaac-based import gate under the documented shutdown cleanup policy.
+
+## P4.3 Use In Isaac-Based Import Smoke
+
+P4.3 reused the normalized URDF at:
+
+```text
+/home/kaiwen/allgaits_workspace/external/assets/go2_urdf/normalized/go2_description_normalized.urdf
+```
+
+The Isaac-based smoke confirmed `17` mesh references resolved, `12` movable joints were present, USD conversion succeeded, and the asset spawned under CPU-only parent/child isolation. The original URDF remained unmodified.

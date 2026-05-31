@@ -53,3 +53,13 @@ Before P5 task design, the port needs:
 - a single explicit joint-name list used for observations;
 - tests that assert the `HR/H... -> RR/RL` mapping;
 - a strategy for ignoring or correcting the Go2 YAML `Fl_thigh_joint` typo without mutating the original URDF archive.
+
+## P4.3 Asset Gate Confirmation
+
+The P4.3 CPU-only parent/child Go2 import smoke preserved this mapping:
+
+```text
+FR->FR, FL->FL, HR->RR, HL->RL
+```
+
+The normalized URDF retained 12 movable Go2 joints and the known config issue remains a recorded issue only: `Fl_thigh_joint -> FL_thigh_joint`.

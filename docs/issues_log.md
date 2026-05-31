@@ -1,5 +1,14 @@
 # Issues Log
 
+## P4.3 Go2 Import/USD Smoke
+
+- Status: no new blocker issue.
+- Area: Isaac Lab engineering port asset gate.
+- Result: normalized Go2 URDF converted to USD, spawned, reset, and completed one CPU step under parent/child isolation.
+- Remaining known issue: clean close still does not return; controlled parent termination remains required.
+- Remaining known issue: GPU/default reset path remains blocked after PhysX GPU pipeline warnings.
+- Obsidian note: `04_Reproduction_Log/P4_3_Go2_Import_USD_CPU_Isolated_Log.md`
+
 ## Issue_20260530_1520_wsl_parallel_timeout
 
 - Status: mitigated

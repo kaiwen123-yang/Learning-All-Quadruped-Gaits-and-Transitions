@@ -69,3 +69,7 @@ No third-party source, Go2 DAE mesh, Go2 ZIP, USD output, Isaac Lab external rep
 The finite empty-scene gate failed before Go2 normalization/import. The Go2 BSD package metadata and Isaac Lab external license notes remain unchanged.
 
 <!-- P4_1_5_FINITE_EMPTY_SCENE_GO2_GATE:END -->
+
+## P4.3 Asset Boundary Update
+
+P4.3 generated a Go2 USD conversion artifact under `WORKSPACE_ROOT/external/assets/go2_urdf/usd/`. This artifact, the original Go2 archive, DAE meshes, Isaac caches, and external IsaacLab checkout remain outside Git.

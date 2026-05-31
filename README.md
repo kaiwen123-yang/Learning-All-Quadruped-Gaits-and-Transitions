@@ -2,6 +2,10 @@
 
 This repository is the reproducibility workspace for "AllGaits: Learning All Quadruped Gaits and Transitions".
 
+## Current P4.3 Status
+
+The Isaac Lab engineering-port Go2 asset gate has passed under CPU-only parent/child isolation. The normalized Go2 URDF converted to USD with the official Isaac Lab converter, spawned at `/World/Go2`, reset on CPU, and completed one step. Clean close still hangs, so isolated child cleanup remains required. No training, P5/P6, performance, convergence, strict reproduction, or real robot claim is included.
+
 The current milestone is an educational minimal reproduction of:
 
 - gait contact timing and phase-bias matrices,

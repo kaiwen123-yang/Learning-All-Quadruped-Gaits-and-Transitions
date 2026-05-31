@@ -79,6 +79,10 @@ scripts/sync_workspace.sh
 
 Do not install dependencies without explicit user confirmation. First-stage work is read-only environment audit plus minimal math/code reproduction. Do not install Isaac Gym, Isaac Lab, system packages, or CUDA changes in P0/P2.
 
+## P4.3 Runtime Boundary
+
+Go2 Isaac-based import smoke must use CPU-only parent/child process isolation until clean close is fixed. Generated USD, DAE meshes, Go2 archives, Isaac caches, runs, videos, checkpoints, and external IsaacLab content must stay outside Git. P4.3 authorizes no training, no P5/P6 execution, no performance claim, and no real robot control.
+
 ## Multi-Agent Longtask Rule
 
 For long tasks with explicit subagents:

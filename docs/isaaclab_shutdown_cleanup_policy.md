@@ -33,8 +33,14 @@ Isaac-based Go2 import can be considered only under this parent/child isolation 
 - No dependency repair.
 - No package install.
 - No GPU reset variant.
-- No Isaac-based Go2 import in P4.1.9.
-- No USD conversion.
+- Isaac-based Go2 import is allowed only under parent/child isolation after P4.3.
+- USD conversion artifacts must stay outside Git.
 - No P5/P6.
 - No training.
 - No paper reproduction claim.
+
+## P4.3 Go2 Import Application
+
+P4.3 applied this policy to the Go2 URDF import/USD/spawn smoke. The child reached USD conversion, asset spawn, CPU reset, and one CPU step, then hung at close. The parent terminated only the child process group and found no leftover matching process.
+
+Current policy status: `process_isolated_controlled_termination_required`.

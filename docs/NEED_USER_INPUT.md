@@ -1,5 +1,16 @@
 # Need User Input
 
+## P4.3 Next Authorization
+
+P4.3 passed the Go2 asset gate under CPU-only parent/child isolation:
+
+- USD conversion: passed.
+- Asset spawn: passed.
+- CPU reset and one-step smoke: passed.
+- Cleanup: controlled parent termination, no leftover process.
+
+Next user decision: authorize P5 pure adapter skeleton. This is still no training and no performance/convergence/paper reproduction claim.
+
 ## Paper PDF Source
 
 User provided PDF:

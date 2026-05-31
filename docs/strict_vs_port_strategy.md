@@ -1,5 +1,9 @@
 # Strict Vs Port Strategy
 
+## P4.3 Route Status
+
+The strict Isaac Gym route remains `blocked_on_torch_sm120`. The Isaac Lab route remains an engineering port, not strict reproduction. P4.3 passed the Go2 asset gate only under CPU-only parent/child isolation: official URDF conversion, USD spawn, CPU reset, and one CPU step completed. GPU reset and clean close remain unresolved.
+
 ## A. Strict Isaac Gym Reproduction
 
 Strict reproduction aims to follow the paper stack:

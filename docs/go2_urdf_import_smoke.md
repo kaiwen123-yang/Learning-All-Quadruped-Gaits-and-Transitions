@@ -62,3 +62,44 @@ Reports:
 - `$WORKSPACE_ROOT/reports/go2_urdf_import_smoke_after_finite_empty_scene_result.json`
 
 <!-- P4_1_5_FINITE_EMPTY_SCENE_GO2_GATE:END -->
+
+<!-- P4_3_GO2_IMPORT_USD_CPU_ISOLATED:START -->
+
+## P4.3 Isaac-Based Go2 Import/USD CPU-Isolated Smoke
+
+Status: `passed_cpu_parent_child_one_step`
+
+P4.3 used the normalized Go2 URDF and the Isaac Lab CPU-only parent/child shutdown policy. This was an engineering-port asset smoke only, not strict reproduction and not locomotion validation.
+
+Result:
+
+- Normalized URDF: `/home/kaiwen/allgaits_workspace/external/assets/go2_urdf/normalized/go2_description_normalized.urdf`
+- Mesh check: `17` mesh references, `[]` missing meshes.
+- Movable joints: `12`.
+- Importer method: official Isaac Lab `UrdfConverter` / `UrdfConverterCfg`, backed by `isaacsim.asset.importer.urdf`.
+- Importer commands found locally: `URDFCreateImportConfig`, `URDFParseFile`, `URDFImportRobot`.
+- USD conversion: `passed`.
+- Asset spawn: `passed` at `/World/Go2`.
+- CPU reset: `passed`.
+- CPU step smoke: `1` step passed.
+- Shutdown: `close_called=true`, `close_returned=false`; parent terminated only the child process group.
+- Cleanup: `leftover_process_absent=true`.
+
+USD output was written outside Git at:
+
+```text
+/mnt/c/Users/ykw/Desktop/泛源定位与组合导航/Learning-All-Quadruped-Gaits-and-Transitions/external/assets/go2_urdf/usd/go2_description_normalized_imported.usd
+```
+
+Do not commit USD, DAE, Go2 archives, Isaac caches, runs, videos, checkpoints, or external IsaacLab content.
+
+Leg mapping remains `FR->FR`, `FL->FL`, `HR->RR`, `HL->RL`. Known Go2 config issue remains `Fl_thigh_joint -> FL_thigh_joint`.
+
+Reports:
+
+- `$WORKSPACE_ROOT/reports/go2_import_debug/urdf_importer_api_inspection.md`
+- `$WORKSPACE_ROOT/reports/go2_import_debug/go2_urdf_import_parent_result.json`
+- `$WORKSPACE_ROOT/reports/go2_import_debug/go2_urdf_import_child_result.json`
+- `$WORKSPACE_ROOT/reports/go2_import_debug/go2_import_usd_smoke_summary.md`
+
+<!-- P4_3_GO2_IMPORT_USD_CPU_ISOLATED:END -->
