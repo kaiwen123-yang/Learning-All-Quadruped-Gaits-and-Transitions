@@ -137,3 +137,9 @@ The FK/IK command path and Go2 neutral joint target smoke remain engineering-por
 work. They do not change the strict route status and must not be described as
 AllGaits paper reproduction, locomotion quality evidence, or real robot safety
 evidence.
+
+## 2026-05-31 P6.3 update
+
+P6.3 remains in the engineering-port route. The commanded reset/step smoke does
+not reproduce the Isaac Gym + Go1 + PPO paper route and does not produce a paper
+result.

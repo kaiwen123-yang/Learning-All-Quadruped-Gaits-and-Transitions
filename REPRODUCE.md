@@ -316,3 +316,24 @@ python scripts/run_go2_joint_target_smoke_parent.py \
 
 Do not run official training stack smoke, RL training, AllGaits-Go2
 micro-training, or real robot control as part of P6.2.
+
+## P6.3 commanded reset/step smoke
+
+First plan bounded targets:
+
+```bash
+python3 scripts/plan_allgaits_go2_commanded_targets.py \
+  --max-runtime-delta 0.03 \
+  --output-json "$CANONICAL_WORKSPACE_ROOT/reports/p6_3/commanded_target_plan.json"
+```
+
+Then run the parent script under the Isaac Lab conda environment with one of
+these modes:
+
+- `neutral_hold`
+- `tiny_perturbation`
+- `commanded_single_gait`
+- `commanded_all_gaits_snapshot`
+
+All P6.3 runtime commands must remain CPU-only, headless, parent/child isolated,
+timeout bounded, and must not train or control real robots.

@@ -90,3 +90,9 @@ training outputs.
 P6.2 adds project-local FK/IK/command-path code, tests, scripts, and docs. It
 does not vendor Go2 meshes, USD files, Isaac Lab source, trainer backends,
 checkpoints, videos, or run artifacts.
+
+## 2026-05-31 P6.3 note
+
+P6.3 adds only project-local planner/runtime-smoke scripts, tests, docs, and
+Obsidian notes. It does not vendor external Isaac Lab source, Go2 assets,
+USD/DAE files, checkpoints, videos, or trainer backend packages.

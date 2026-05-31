@@ -45,6 +45,12 @@ RR_hip_joint, RR_thigh_joint, RR_calf_joint,
 RL_hip_joint, RL_thigh_joint, RL_calf_joint
 ```
 
+## 2026-05-31 P6.3 update
+
+P6.3 runtime commands validated this mapping before applying joint-position
+targets. The required raw movable reorder remains
+`[3, 4, 5, 0, 1, 2, 9, 10, 11, 6, 7, 8]`.
+
 ## Acceptance Gate
 
 Before P5 task design, the port needs:

@@ -28,3 +28,9 @@ The Go2 joint target smoke reused this policy. The child completed spawn, reset,
 joint order validation, neutral position target application, and five CPU steps.
 It then hung at `simulation_app.close()`, so the parent terminated only the child
 process group. No leftover child process remained.
+
+## 2026-05-31 P6.3 update
+
+The P6.3 commanded reset/step smokes also require this policy. Passing smokes
+used controlled parent termination because `simulation_app.close()` still did
+not return.

@@ -33,3 +33,9 @@ Boundary:
   path and a neutral Isaac joint-position target smoke exist.
 - A commanded AllGaits reset/step gate is still separate P6.3 work.
 - Torque-level PD control is not validated as a locomotion controller.
+
+## P6.3 Follow-up
+
+P6.3 used this offline command path for bounded Isaac Lab joint-position target
+smokes. Runtime commands were blended to `max_delta <= 0.03 rad`; no torque-level
+PD controller was claimed.

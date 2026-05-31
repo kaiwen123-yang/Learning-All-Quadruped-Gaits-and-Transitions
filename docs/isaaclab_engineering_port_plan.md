@@ -226,3 +226,10 @@ termination because clean close still hangs.
 
 This still does not authorize training or paper-result claims. The next
 engineering gate is P6.3 commanded reset/step using the validated command path.
+
+## 2026-05-31 P6.3 update
+
+P6.3 passed a bounded AllGaits-Go2 commanded reset/step smoke sequence under the
+Isaac Lab engineering port: neutral hold, tiny perturbation, one `trot` command
+snapshot, and 9 one-step gait snapshots. This does not constitute training,
+locomotion evaluation, or strict reproduction.

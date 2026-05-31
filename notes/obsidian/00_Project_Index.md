@@ -90,6 +90,14 @@ status: active
 - [[IsaacLab_Joint_Target_API]]
 - [[Go2_Joint_Target_Smoke]]
 
+## P6.3 Commanded Reset Step Smoke
+
+- [[P6_3_AllGaits_Go2_Commanded_Reset_Step]]
+- [[Safe_Joint_Target_Command_Smoke]]
+- [[AllGaits_Command_Path_Runtime_Smoke]]
+- [[Joint_Reorder_Runtime_Validation]]
+- [[No_Performance_Claim_Boundary]]
+
 <!-- P4_1_5_FINITE_EMPTY_SCENE_GO2_GATE:START -->
 
 ## P4.1.5 Finite Empty Scene Go2 Gate

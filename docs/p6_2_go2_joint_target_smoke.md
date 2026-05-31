@@ -22,3 +22,10 @@ Classification:
 
 This is not a walking, training, convergence, performance, or real-robot safety
 result.
+
+## P6.3 Follow-up
+
+P6.3 extends the P6.2 neutral target smoke to staged commanded reset/step smokes:
+neutral hold, tiny perturbation, one `trot` command snapshot, and 9 one-step gait
+snapshots. Clean close remains unresolved; controlled parent termination is still
+required.

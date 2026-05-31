@@ -229,3 +229,12 @@ Normal pytest may cover the pure FK/IK/action-to-joint-target modules, but it
 must not start Isaac. The only approved P6.2 Isaac runtime was the bounded
 CPU-only parent/child neutral joint target smoke. Do not run training, official
 training stack smoke, micro-training, or real robot control from this branch.
+
+## 2026-05-31 P6.3 note
+
+P6.3 commanded Go2 smokes may use only Isaac Lab joint-position targets under
+CPU-only parent/child isolation. Runtime targets must be blended to
+`max_delta <= 0.03 rad`, validate joint order and limits, and write JSON before
+close. No torque control, training, official training stack smoke,
+micro-training, performance claim, convergence claim, paper reproduction claim,
+or real robot control is allowed.

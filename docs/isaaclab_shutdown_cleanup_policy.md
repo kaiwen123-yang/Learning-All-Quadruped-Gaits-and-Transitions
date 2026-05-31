@@ -61,3 +61,8 @@ controlled parent/child termination remains required.
 P6.2 confirmed the same shutdown behavior for a neutral Go2 joint position target
 smoke. Useful runtime evidence was written before close; `close_returned=false`;
 the parent terminated the child process group; cleanup passed.
+
+## 2026-05-31 P6.3 update
+
+The commanded reset/step smokes wrote result JSON before close and were
+classified as passed with controlled termination. Clean close remains unresolved.

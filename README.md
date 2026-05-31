@@ -177,3 +177,14 @@ termination.
 
 This is still not strict reproduction, not training, not locomotion evaluation,
 and not safe for real robot deployment.
+
+## 2026-05-31 P6.3 summary
+
+P6.3 runs bounded AllGaits-Go2 commanded reset/step smokes in Isaac Lab CPU
+simulation. The sequence passed neutral hold, tiny perturbation, one `trot`
+command snapshot, and 9 one-step gait snapshots with controlled parent/child
+termination. Runtime joint targets were blended to `max_delta <= 0.03 rad`.
+
+This remains an engineering-port smoke only: no training, no official training
+stack smoke, no micro-training, no torque-level PD validation, no performance or
+convergence claim, no paper reproduction claim, and no real robot control.

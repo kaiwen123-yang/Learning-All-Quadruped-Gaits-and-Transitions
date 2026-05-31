@@ -313,3 +313,9 @@ P4.1.3 note: `pip check` still reports the `packaging==26.2` conflict plus the e
 - No new IK/PD blocker remains for offline command-path dry-run.
 - Next gate should be P6.3 commanded reset/step, not training.
 - Final safety review command issue: one staged grep command was malformed at the shell boundary and invoked the `apt` CLI without sudo; it failed with permission/lock errors, installed nothing, and made no system changes. Mitigation: use base64-wrapped bash scripts for grep patterns containing shell metacharacters.
+
+## 2026-05-31 P6.3 issues
+
+- Clean Isaac close remains unresolved; commanded smokes passed with controlled parent/child termination.
+- P6.3 does not validate torque-level PD control, locomotion quality, training, or real robot safety.
+- Trainer backends remain out of scope and were not installed.

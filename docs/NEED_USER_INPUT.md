@@ -151,3 +151,10 @@ training ran.
 Recommended next user decision: authorize P6.3 AllGaits-Go2 commanded
 reset/step with the validated command path, still no RL training and still not a
 paper-scale result. Trainer backend repair remains a separate explicit gate.
+
+## 2026-05-31 P6.3 next input
+
+P6.3 commanded reset/step passed. The next user decision is whether to authorize
+P6.4 trainer backend gate and small controlled RL smoke planning. That would
+still require separate explicit approval and would still not be paper-scale
+training or a paper result.

@@ -15,3 +15,9 @@ Isaac joint target smoke applied only a neutral position target, not a gait
 trajectory.
 
 No real robot command is allowed by this safety gate.
+
+## P6.3 Runtime Delta Cap
+
+P6.3 adds a stricter runtime command cap: `max_runtime_joint_delta_rad=0.03`.
+If offline `q_des` exceeds this cap, runtime commands must use
+`q_cmd = q_neutral + alpha * (q_des - q_neutral)`.

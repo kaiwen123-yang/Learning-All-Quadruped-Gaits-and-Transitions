@@ -32,3 +32,9 @@ P6.2 partially resolves the gap with a pure offline command path:
 The Isaac runtime smoke applied only a neutral joint position target and stepped
 five times. This does not validate walking, policy control, torque-level PD
 control, training, or real robot safety.
+
+## 2026-05-31 P6.3 update
+
+P6.3 validated only joint-position target command snapshots in Isaac Lab CPU
+simulation. It still does not validate a torque-level PD controller or real
+robot deployment.

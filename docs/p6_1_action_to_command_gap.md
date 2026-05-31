@@ -25,3 +25,10 @@ blocked until this command path is designed and validated.
 `no_ik_pd_command_path` is now `partially_resolved`: the offline command path
 and neutral joint target smoke exist, but a commanded AllGaits reset/step gate
 and torque-level controller validation remain future work.
+
+## 2026-05-31 P6.3 update
+
+The action-to-command gap is now sufficient for bounded Isaac Lab joint-position
+target smokes: neutral hold, tiny perturbation, single `trot` command snapshot,
+and all-9-gait one-step snapshots passed. Torque-level PD control remains
+unvalidated.
