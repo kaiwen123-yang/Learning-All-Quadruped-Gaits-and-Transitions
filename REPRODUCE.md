@@ -131,3 +131,28 @@ Run id: `LONGRUN_P4_1_4_TO_P6_SAFE_AUTOPROGRESS_DEPENDENCY_HEADLESS_GO2_PORT_AND
 - No performance, convergence, paper reproduction, strict reproduction, or real robot safety claim is allowed.
 
 <!-- LONGRUN_P4_1_4_TO_P6_UPDATE:END -->
+
+<!-- P4_1_5_FINITE_EMPTY_SCENE_GO2_GATE:START -->
+
+## P4.1.5 Finite Empty Scene Shutdown Gate
+
+Static check:
+
+```bash
+python3 -m pytest tests/test_isaaclab_finite_shutdown_script_static.py
+```
+
+Runtime command:
+
+```bash
+cd /home/kaiwen/allgaits_workspace/external/IsaacLab
+timeout 180s ./isaaclab.sh -p /home/kaiwen/code/Learning-All-Quadruped-Gaits-and-Transitions/scripts/test_isaaclab_empty_scene_finite_shutdown.py \
+  --headless \
+  --num_steps 20 \
+  --dt 0.01 \
+  --output-json /mnt/c/Users/ykw/Desktop/泛源定位与组合导航/Learning-All-Quadruped-Gaits-and-Transitions/reports/isaaclab_finite_empty_scene_shutdown_result.json
+```
+
+Current result: `finite_empty_scene_timeout`. Stop here before Go2 normalization/import, P5 skeleton, or any P6 smoke.
+
+<!-- P4_1_5_FINITE_EMPTY_SCENE_GO2_GATE:END -->

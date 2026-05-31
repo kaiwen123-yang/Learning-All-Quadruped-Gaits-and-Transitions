@@ -38,3 +38,21 @@ Reports:
 - Skipped in this run because empty-scene headless did not pass. Previous Go2 audit remains 29 links, 28 joints, 12 revolute, 16 fixed.
 
 <!-- LONGRUN_P4_1_4_TO_P6_UPDATE:END -->
+
+<!-- P4_1_5_FINITE_EMPTY_SCENE_GO2_GATE:START -->
+
+## P4.1.5 Finite Empty Scene Gate Update
+
+Status:
+
+`skipped_finite_empty_scene_failed`
+
+Reason: the finite Isaac Lab empty-scene shutdown smoke failed with `finite_empty_scene_timeout`, so Go2 URDF normalization was not run.
+
+The original URDF archive, source URDF, DAE meshes, and normalized output directory were not modified in this gate. Mapping remains `FR->FR`, `FL->FL`, `HR->RR`, `HL->RL`; known config issue remains `Fl_thigh_joint -> FL_thigh_joint`.
+
+Report:
+
+- `$WORKSPACE_ROOT/reports/go2_urdf_normalization_after_finite_empty_scene_report.md`
+
+<!-- P4_1_5_FINITE_EMPTY_SCENE_GO2_GATE:END -->

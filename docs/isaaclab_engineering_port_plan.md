@@ -147,3 +147,15 @@ Run id: `LONGRUN_P4_1_4_TO_P6_SAFE_AUTOPROGRESS_DEPENDENCY_HEADLESS_GO2_PORT_AND
 - No performance, convergence, paper reproduction, strict reproduction, or real robot safety claim is allowed.
 
 <!-- LONGRUN_P4_1_4_TO_P6_UPDATE:END -->
+
+<!-- P4_1_5_FINITE_EMPTY_SCENE_GO2_GATE:START -->
+
+## P4.1.5 Finite Empty Scene Update
+
+The official `create_empty.py` timeout is now a `clean_start_timeout_candidate` because the official tutorial loops until the app is externally stopped. A finite shutdown script was added to test bounded reset/step/close behavior.
+
+Runtime result: `finite_empty_scene_timeout`. The finite command reached AppLauncher and SimulationContext-related output but did not reach the finite setup-complete marker or write JSON before timeout. Go2 normalization/import and P5 were skipped.
+
+No package repair, dependency resolver change, shell profile edit, training, USD conversion, viewer run, or real robot control was performed.
+
+<!-- P4_1_5_FINITE_EMPTY_SCENE_GO2_GATE:END -->

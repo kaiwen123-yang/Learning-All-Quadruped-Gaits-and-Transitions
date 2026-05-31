@@ -173,3 +173,13 @@ Run id: `LONGRUN_P4_1_4_TO_P6_SAFE_AUTOPROGRESS_DEPENDENCY_HEADLESS_GO2_PORT_AND
 - No performance, convergence, paper reproduction, strict reproduction, or real robot safety claim is allowed.
 
 <!-- LONGRUN_P4_1_4_TO_P6_UPDATE:END -->
+
+<!-- P4_1_5_FINITE_EMPTY_SCENE_GO2_GATE:START -->
+
+## P4.1.5 Agent Boundary Update
+
+For the finite empty-scene gate, stop before Go2 normalization/import if `scripts/test_isaaclab_empty_scene_finite_shutdown.py` fails. The current failure is `finite_empty_scene_timeout` after AppLauncher and SimulationContext-related output.
+
+Do not install dependencies, repair resolver conflicts, run training, run official task stacks, create USD assets, or touch real robot control in response to this failure unless the user explicitly authorizes a new focused gate.
+
+<!-- P4_1_5_FINITE_EMPTY_SCENE_GO2_GATE:END -->

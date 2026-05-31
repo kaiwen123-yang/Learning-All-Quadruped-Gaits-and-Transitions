@@ -254,3 +254,32 @@ PLAN statuses:
 - Real robot deployment: `forbidden_until_separate_safety_plan_and_user_approval`.
 
 <!-- LONGRUN_P4_1_4_TO_P6_UPDATE:END -->
+
+<!-- P4_1_5_FINITE_EMPTY_SCENE_GO2_GATE:START -->
+
+## P4.1.5 Isaac Lab Finite Empty Scene Shutdown And Go2 Gate
+
+- P3 strict Isaac Gym: `blocked_on_torch_sm120`
+- P3.2 strict Go1/legged_gym integration: `cancelled/no_go`
+- P4 Isaac Lab engineering port: `in_progress`
+- P4.1.4 dependency autogate: `done`
+- P4.1.4 official create_empty: `manual_review_clean_start_timeout_candidate`
+- P4.1.5 finite empty scene shutdown: `failed`
+- P4.1.5 official timeout reinterpretation: `still_unknown`
+- P4.2 Go2 URDF normalization: `skipped`
+- P4.3 Go2 URDF import/USD smoke: `skipped`
+- P5 AllGaits CPG-to-IsaacLab task design: `skipped`
+- P6 simulated micro-training smoke: `skipped_this_round`
+- RL training: `blocked_until_user_explicit_approval_and_resource_review`
+
+Evidence:
+
+- Isaac Lab import recheck: `passed`
+- Torch Blackwell smoke recheck: `passed`
+- Finite empty-scene shutdown: `finite_empty_scene_timeout`
+- Runtime reached AppLauncher and SimulationContext-related output but did not reach finite setup-complete or JSON output.
+- No Go2 normalization/import, P5 skeleton, P6 smoke, training, viewer run, or real robot control was started.
+
+Next step: debug the finite empty-scene shutdown/runtime gate before Go2 asset import.
+
+<!-- P4_1_5_FINITE_EMPTY_SCENE_GO2_GATE:END -->

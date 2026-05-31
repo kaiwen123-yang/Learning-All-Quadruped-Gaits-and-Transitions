@@ -86,3 +86,30 @@ Run id: `LONGRUN_P4_1_4_TO_P6_SAFE_AUTOPROGRESS_DEPENDENCY_HEADLESS_GO2_PORT_AND
 - No performance, convergence, paper reproduction, strict reproduction, or real robot safety claim is allowed.
 
 <!-- LONGRUN_P4_1_4_TO_P6_UPDATE:END -->
+
+<!-- P4_1_5_FINITE_EMPTY_SCENE_GO2_GATE:START -->
+
+## P4.1.5 Finite Shutdown Gate
+
+The official `create_empty.py` timeout is now interpreted as `clean_start_timeout_candidate` before finite confirmation because the official tutorial loops on `while simulation_app.is_running()` and is normally stopped externally.
+
+A finite local script was created:
+
+```bash
+scripts/test_isaaclab_empty_scene_finite_shutdown.py
+```
+
+The finite run reached AppLauncher and SimulationContext-related output but did not write JSON or reach the finite setup-complete marker before the bounded command window was exceeded.
+
+Result:
+
+- Finite shutdown status: `failed`
+- Failure type: `finite_empty_scene_timeout`
+- `reset_success=false`
+- `step_count_completed=0`
+- `close_called=false`
+- Official timeout reinterpretation: `still_unknown`
+
+Go2 normalization/import and P5 skeleton remain skipped. No dependency repair, training, viewer run, or real robot control was performed.
+
+<!-- P4_1_5_FINITE_EMPTY_SCENE_GO2_GATE:END -->

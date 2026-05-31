@@ -77,3 +77,15 @@ Recommended next decision: authorize a focused empty-scene shutdown/debug gate f
 Do not authorize Go2 import, P5 task registration, or P6 training until empty-scene headless is either cleanly passing or explicitly accepted by reviewer as a clean-start timeout.
 
 <!-- LONGRUN_P4_1_4_TO_P6_UPDATE:END -->
+
+<!-- P4_1_5_FINITE_EMPTY_SCENE_GO2_GATE:START -->
+
+## P4.1.5 Next User Decision
+
+No dependency approval is requested from this gate.
+
+The finite empty-scene shutdown script was created and the static test passed, but the runtime command timed out after reaching AppLauncher and SimulationContext-related output. Go2 URDF normalization/import and P5 skeleton were skipped.
+
+Recommended next decision: authorize a focused finite empty-scene runtime debug pass that instruments where `SimulationContext` or `reset` is hanging and verifies shutdown behavior before any Go2 asset import. Keep the current boundaries: no training, no dependency repair unless a new metadata-confirmed missing dependency appears, no shell profile edits, and no real robot control.
+
+<!-- P4_1_5_FINITE_EMPTY_SCENE_GO2_GATE:END -->

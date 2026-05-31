@@ -78,6 +78,19 @@ status: active
 - [[P3_1_Install_Import_Headless_Log]]
 - [[P3_1_1_Strict_Legacy_Closure_Log]]
 - [[P4_IsaacLab_Go2_Port_Log]]
+
+<!-- P4_1_5_FINITE_EMPTY_SCENE_GO2_GATE:START -->
+
+## P4.1.5 Finite Empty Scene Go2 Gate
+
+- [[IsaacLab_Finite_Empty_Scene_Shutdown_Test]]: `failed_finite_empty_scene_timeout`
+- [[IsaacLab_Empty_Scene_Headless_Test]]: official timeout remains `clean_start_timeout_candidate`, finite confirmation failed
+- [[P4_1_5_Finite_Empty_Scene_Go2_Gate_Log]]: Go2 normalization/import and P5 skipped
+- [[Issue_20260531_1235_finite_empty_scene_or_go2_timeout]]
+
+Related: [[IsaacLab_Engineering_Port_Route]] [[IsaacGym_Strict_Route_Final_Decision]] [[AllGaits_to_Go2_Mapping]] [[Go2_URDF_Asset_Audit]] [[Go2_URDF_Normalization]] [[Go2_URDF_Import_Smoke]] [[P5_AllGaits_CPG_to_IsaacLab_Task_Design]]
+
+<!-- P4_1_5_FINITE_EMPTY_SCENE_GO2_GATE:END -->
 - [[P4_1_IsaacLab_Install_Headless_Go2_Gate_24G_Log]]
 - [[Go2_URDF_Asset_Audit]]
 - [[Go2_URDF_Normalization]]

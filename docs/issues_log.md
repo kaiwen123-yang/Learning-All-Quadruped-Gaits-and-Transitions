@@ -233,3 +233,15 @@ P4.1.3 note: `pip check` still reports the `packaging==26.2` conflict plus the e
 - Next step: debug why official `create_empty.py --headless` does not exit cleanly after startup, without changing packaging/psutil unless runtime points there.
 
 <!-- LONGRUN_P4_1_4_TO_P6_UPDATE:END -->
+
+## Issue_20260531_1235_finite_empty_scene_timeout
+
+- Status: open
+- Area: Isaac Lab engineering port finite empty-scene shutdown gate
+- Symptom: the bounded finite empty-scene script reached AppLauncher and SimulationContext-related output but did not reach the finite setup-complete marker or write JSON before the command window was exceeded.
+- Trigger: `timeout 180s ./isaaclab.sh -p scripts/test_isaaclab_empty_scene_finite_shutdown.py --headless --num_steps 20 --dt 0.01`.
+- Evidence: `$WORKSPACE_ROOT/logs/isaaclab_finite_empty_scene_shutdown.log` and `$WORKSPACE_ROOT/reports/isaaclab_finite_empty_scene_shutdown_result.json`.
+- Initial judgement: official `create_empty.py` timeout remains `clean_start_timeout_candidate`, but finite confirmation failed, so official timeout reinterpretation remains `still_unknown`.
+- Resolution: not resolved in this round. Go2 normalization/import and P5 skeleton were skipped.
+- Safety: no dependency repair, package install, training, viewer run, USD conversion, real robot control, or strict reproduction claim was made.
+- Obsidian note: `05_Issues/Issue_20260531_1235_finite_empty_scene_or_go2_timeout.md`

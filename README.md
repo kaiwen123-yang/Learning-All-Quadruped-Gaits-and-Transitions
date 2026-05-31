@@ -88,3 +88,15 @@ Run id: `LONGRUN_P4_1_4_TO_P6_SAFE_AUTOPROGRESS_DEPENDENCY_HEADLESS_GO2_PORT_AND
 - No performance, convergence, paper reproduction, strict reproduction, or real robot safety claim is allowed.
 
 <!-- LONGRUN_P4_1_4_TO_P6_UPDATE:END -->
+
+<!-- P4_1_5_FINITE_EMPTY_SCENE_GO2_GATE:START -->
+
+## P4.1.5 Finite Empty Scene Gate
+
+The P4.1.5 branch added `scripts/test_isaaclab_empty_scene_finite_shutdown.py` and a static test for it. The script is intended to replace the official tutorial's unbounded `while simulation_app.is_running()` loop with a finite reset/step/close smoke.
+
+Result: Isaac Lab import and Torch Blackwell smoke still pass in `allgaits-isaaclab-py311`, but the finite empty-scene shutdown run timed out after reaching AppLauncher and SimulationContext-related output. It did not write runtime JSON or call close. Go2 URDF normalization/import, P5 skeleton, and P6 training smoke were skipped.
+
+This remains an Isaac Lab engineering port, not strict reproduction. No training, performance claim, convergence claim, paper reproduction claim, or real-robot safety claim is made.
+
+<!-- P4_1_5_FINITE_EMPTY_SCENE_GO2_GATE:END -->
