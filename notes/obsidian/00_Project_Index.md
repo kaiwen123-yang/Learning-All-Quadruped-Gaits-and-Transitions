@@ -175,3 +175,10 @@ Related: [[IsaacLab_Engineering_Port_Route]] [[IsaacGym_Strict_Route_Final_Decis
 - [[Go2_URDF_Import_Smoke]]: skipped
 - [[Issue_20260531_0042_isaaclab_prettytable_or_headless_hid]]: open
 - [[P4_1_3_PrettyTable_Repair_Headless_Go2_Log]]
+
+## P4.1.7 Reset Runtime Variant Debug
+
+- [[IsaacLab_Reset_Runtime_Variant_Debug]]: CPU reset reached fter_reset; one-step confirmation pending.
+- [[PhysX_GPU_Pipeline_Reset_Warnings]]: CUDA/default reset variants hang after GPU solver/broadphase fallback warnings.
+- [[Reset_CPU_vs_CUDA_Variant]]: CPU reset path differs from CUDA reset path.
+- [[P4_1_7_Reset_Runtime_Debug_Log]]: reproduction log and boundaries.

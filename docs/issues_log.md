@@ -258,3 +258,10 @@ P4.1.3 note: `pip check` still reports the `packaging==26.2` conflict plus the e
 - Resolution: not resolved in this round. One-step, twenty-step, Go2 import, P5, P6, and training were skipped.
 - Safety: no dependency repair, package install, Go2 import, USD conversion, training, viewer run, real robot control, or strict reproduction claim was made.
 - Obsidian note: `05_Issues/Issue_20260531_1324_progressive_empty_scene_reset_timeout.md`
+## P4.1.7 Reset Runtime Variant Blocker
+
+- Status: partial blocker.
+- Evidence: CUDA/default reset variants stop at `before_reset` with PhysX GPU solver and broadphase fallback warnings; no fatal error or missing dependency marker was found.
+- Mitigation tested: `SimulationCfg(device="cpu")` reaches `after_reset`.
+- Remaining blocker: one-step CPU confirmation was not run because WSL exec became unavailable after the CPU reset run, and visible WSL client processes belonged to another project and were not terminated.
+- Next action: rerun CPU one-step confirmation when WSL exec is available.

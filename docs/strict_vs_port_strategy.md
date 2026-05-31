@@ -103,3 +103,6 @@ Strict Isaac Gym remains `blocked_on_torch_sm120`. Isaac Lab remains an engineer
 The progressive empty-scene debug gate is `blocked_at_reset`: AppLauncher and SimulationContext construction pass, but reset-only times out. No Go2 import, P5/P6, training, paper reproduction, performance, convergence, or real-robot safety claim is allowed.
 
 <!-- P4_1_6_PROGRESSIVE_EMPTY_SCENE_DEBUG:END -->
+## P4.1.7 Route Boundary
+
+P4.1.7 is an Isaac Lab engineering-port runtime isolation gate. It is not strict reproduction. Strict Isaac Gym remains blocked on the local Torch/SM120 compatibility boundary. The CPU reset variant result is only an engineering-port diagnostic and does not imply training readiness, convergence, or paper reproduction.

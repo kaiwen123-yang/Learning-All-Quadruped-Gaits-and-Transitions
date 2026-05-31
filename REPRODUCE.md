@@ -172,3 +172,28 @@ Run only inside `allgaits-isaaclab-py311` with temporary `OMNI_KIT_ACCEPT_EULA=Y
 Current result: `blocked_at_reset`. Stop before one-step, twenty-step, Go2 import, P5/P6, or training until reset is debugged.
 
 <!-- P4_1_6_PROGRESSIVE_EMPTY_SCENE_DEBUG:END -->
+## P4.1.7 Reset Variant Debug Reproduction
+
+This gate uses the existing `allgaits-isaaclab-py311` environment and temporary `OMNI_KIT_ACCEPT_EULA=YES`. It does not install packages and does not run training.
+
+```bash
+export REPO_ROOT=/home/kaiwen/code/Learning-All-Quadruped-Gaits-and-Transitions
+export CANONICAL_WORKSPACE_ROOT=/mnt/c/Users/ykw/Desktop/泛源定位与组合导航/Learning-All-Quadruped-Gaits-and-Transitions
+export ASCII_WORKSPACE_ROOT=/home/kaiwen/allgaits_workspace
+export ISAACLAB_ROOT=$ASCII_WORKSPACE_ROOT/external/IsaacLab
+export OMNI_KIT_ACCEPT_EULA=YES
+export PYTHONUNBUFFERED=1
+
+cd "$ISAACLAB_ROOT"
+source "$HOME/miniconda3/etc/profile.d/conda.sh"
+conda activate allgaits-isaaclab-py311
+
+timeout -k 10s 300s ./isaaclab.sh -p "$REPO_ROOT/scripts/test_isaaclab_reset_variants.py" \
+  --headless \
+  --variant cpu_device_reset \
+  --num_steps 1 \
+  --dt 0.01 \
+  --output-json "$CANONICAL_WORKSPACE_ROOT/reports/reset_debug/first_successful_variant_one_step_result.json"
+```
+
+Run this only after WSL exec is available. It is the pending one-step confirmation for the CPU reset variant.

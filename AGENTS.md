@@ -193,3 +193,8 @@ The progressive empty-scene gate is currently `blocked_at_reset`. Do not continu
 Only terminate leftover processes whose full command line clearly contains `test_isaaclab_progressive_empty_scene_debug.py` and the current empty-scene debug output path.
 
 <!-- P4_1_6_PROGRESSIVE_EMPTY_SCENE_DEBUG:END -->
+## P4.1.7 Reset Runtime Boundary
+
+For the reset runtime gate, do not install packages, repair dependencies, import Go2, convert USD, create P5/P6 assets, run training, or kill unrelated WSL processes. The only accepted runtime evidence is a bounded Isaac Lab empty-scene variant command with stage markers, heartbeat, partial JSON, and explicit cleanup of exact matching debug-script processes.
+
+Current evidence: `SimulationCfg(device="cpu")` reaches `after_reset`; CUDA/default reset variants hang at `before_reset` with PhysX GPU pipeline fallback warnings. One-step CPU confirmation is pending.

@@ -62,3 +62,8 @@ Run a focused reset debug gate. Candidate topics:
 - memory/driver/headless interaction.
 
 Do not run Go2 normalization/import until the empty-scene gate passes.
+## P4.1.7 Follow-up
+
+P4.1.7 narrowed the P4.1.6 reset blocker. Default CUDA reset, no-camera reset, no-render reset, and warmup-then-reset all stopped at `before_reset` with PhysX GPU solver and broadphase fallback warnings. `SimulationCfg(device="cpu")` reached `after_reset`, then entered the already-known headless close path where `close_called=true` and `close_returned=false`.
+
+The empty-scene gate is not marked passed yet because the required CPU one-step confirmation was not run after WSL exec became unavailable. Current status: `reset_passed_step_unconfirmed_wsl_exec_unavailable`.

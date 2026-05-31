@@ -131,3 +131,8 @@ Results:
 The current empty-scene gate status is `blocked_at_reset`. Go2 normalization/import, P5, P6, and training remain skipped.
 
 <!-- P4_1_6_PROGRESSIVE_EMPTY_SCENE_DEBUG:END -->
+## P4.1.7 Reset Variant Debug
+
+The P4.1.7 reset isolation gate found that the reset hang is variant-sensitive. CUDA/default reset paths still hang at `before_reset`; camera removal, render suppression, and app warmup do not change that behavior. The CPU device variant reaches `after_reset`, but one-step confirmation is still pending because WSL exec became unavailable after the CPU reset run.
+
+Current empty-scene gate status: `reset_passed_step_unconfirmed_wsl_exec_unavailable`.

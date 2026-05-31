@@ -169,3 +169,8 @@ The progressive debug gate passed AppLauncher-only and SimulationContext-only mo
 Go2 URDF normalization/import, P5/P6, and training remain gated behind a passing empty-scene reset/step/close sequence.
 
 <!-- P4_1_6_PROGRESSIVE_EMPTY_SCENE_DEBUG:END -->
+## P4.1.7 Reset Runtime Variant Debug
+
+P4.1.7 remains within the Isaac Lab engineering port route. It does not change dependencies or run training. The current finding is that `SimulationCfg(device="cpu")` can complete `sim.reset()` in the empty scene, while CUDA/default reset variants hang at `before_reset` after PhysX GPU solver and broadphase fallback warnings.
+
+The Go2 asset gate remains waiting for the empty-scene gate. It can only continue after the first successful reset variant is confirmed with a finite one-step smoke.

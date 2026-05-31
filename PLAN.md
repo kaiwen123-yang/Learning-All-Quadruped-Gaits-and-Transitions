@@ -308,3 +308,35 @@ Next step: debug the finite empty-scene shutdown/runtime gate before Go2 asset i
 Next step: focused reset debug.
 
 <!-- P4_1_6_PROGRESSIVE_EMPTY_SCENE_DEBUG:END -->
+<!-- P4_1_7_RESET_RUNTIME_VARIANT_DEBUG:START -->
+
+## P4.1.7 Isaac Lab Reset Runtime Variant Debug
+
+- P3 strict Isaac Gym: `blocked_on_torch_sm120`
+- P4 Isaac Lab engineering port: `in_progress`
+- P4.1.6 progressive empty scene debug: `blocked_at_reset`
+- P4.1.7 reset runtime variant debug: `partial_blocked`
+- P4.1.7 default reset: `timeout`
+- P4.1.7 no-camera reset: `timeout`
+- P4.1.7 no-render reset: `timeout`
+- P4.1.7 warmup reset: `timeout`
+- P4.1.7 CPU reset: `done`
+- P4.1.7 CUDA reset: `skipped_wsl_exec_unavailable`
+- P4.1.7 CPU/non-GPU physics alias reset: `skipped_wsl_exec_unavailable`
+- P4.1.7 first successful reset variant: `cpu_device_reset`
+- P4.1.7 one-step confirmation: `skipped_wsl_exec_unavailable`
+- Empty scene gate: `reset_passed_step_unconfirmed_wsl_exec_unavailable`
+- P4.2 Go2 URDF normalization: `waiting_empty_scene_gate`
+- P4.3 Go2 URDF import/USD smoke: `waiting_empty_scene_gate`
+- P5: `waiting_go2_asset_gate`
+- P6: `skipped_this_round`
+- RL training: `blocked_until_user_explicit_approval_and_resource_review`
+
+Evidence:
+
+- Default CUDA reset, no-camera reset, no-render reset, and warmup-then-reset all reached `before_reset` and then timed out with PhysX GPU solver and broadphase fallback warnings.
+- `SimulationCfg(device="cpu")` reached `after_reset`; `close_called=true`, `close_returned=false`.
+- No fatal error, OOM, traceback, CUDA exception, or metadata-confirmed missing dependency was found.
+- Remaining runtime validation is CPU one-step confirmation after WSL exec becomes available.
+
+<!-- P4_1_7_RESET_RUNTIME_VARIANT_DEBUG:END -->

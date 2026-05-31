@@ -105,3 +105,8 @@ Recommended next decision: authorize a focused reset debug gate for Isaac Lab/Is
 Do not authorize Go2 normalization/import, P5/P6, training, or dependency repair until the reset gate is understood or fixed.
 
 <!-- P4_1_6_PROGRESSIVE_EMPTY_SCENE_DEBUG:END -->
+## P4.1.7 Reset Runtime Variant Debug
+
+No dependency repair or package installation is requested. The next user-level decision is only needed if WSL exec remains unavailable because visible WSL client processes belong to another project and should not be terminated by this task.
+
+When WSL exec is available, the next technical action is to run CPU one-step confirmation for `SimulationCfg(device="cpu")`.

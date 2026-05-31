@@ -110,3 +110,10 @@ P4.1.6 isolated the empty-scene blocker to reset. AppLauncher-only and Simulatio
 The Isaac Lab route remains an engineering port. Go2 import, P5/P6, training, performance claims, convergence claims, paper reproduction claims, and real robot use remain blocked.
 
 <!-- P4_1_6_PROGRESSIVE_EMPTY_SCENE_DEBUG:END -->
+## P4.1.7 Reset Runtime Variant Debug
+
+The Isaac Lab engineering-port empty-scene gate is currently narrowed to `sim.reset()`. CUDA/default reset variants hang at `before_reset` after PhysX GPU solver and broadphase fallback warnings. The CPU device variant, `SimulationCfg(device="cpu")`, reaches `after_reset`, but one-step confirmation is still pending because WSL exec became unavailable after that run and visible WSL client processes belonged to another project.
+
+Current empty-scene gate status: `reset_passed_step_unconfirmed_wsl_exec_unavailable`.
+
+No training, Go2 import, USD conversion, P5/P6 work, performance claim, convergence claim, paper reproduction claim, strict reproduction claim, or real robot control is included in P4.1.7.
