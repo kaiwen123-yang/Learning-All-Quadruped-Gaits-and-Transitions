@@ -1,19 +1,17 @@
 ﻿---
 title: IsaacLab Shutdown Close Hang
-status: open
-updated: 2026-05-31T16:26:51+08:00
+status: controlled_policy_available
+updated: 2026-05-31T16:49:54+08:00
 tags:
   - allgaits
   - isaaclab
-  - p4_1_8
+  - p4_1_9
 ---
 
 # IsaacLab Shutdown Close Hang
 
-Links: [[IsaacLab_Engineering_Port_Route]] [[IsaacGym_Strict_Route_Final_Decision]] [[IsaacLab_Reset_Runtime_Variant_Debug]] [[IsaacLab_CPU_Reset_Step_Confirmation]] [[IsaacLab_Shutdown_Close_Hang]] [[Go2_URDF_Normalization]] [[Go2_URDF_Import_Smoke]]
+Links: [[IsaacLab_Engineering_Port_Route]] [[IsaacGym_Strict_Route_Final_Decision]] [[IsaacLab_CPU_Reset_Step_Confirmation]] [[IsaacLab_Shutdown_Close_Hang]] [[IsaacLab_CPU_Shutdown_Cleanup_Policy]] [[Process_Isolated_CPU_Smoke_Runner]] [[Go2_URDF_Normalization]] [[Go2_URDF_Import_Smoke]]
 
-simulation_app.close() does not return in bounded time after successful CPU reset and step checks.
+simulation_app.close() still does not return in bounded time. P4.1.9 did not find a safe alternate close API by source inspection.
 
-The close hang is independent of CPU reset/step success. It is currently controlled by external 	imeout -k, with no exact leftover debug-script process after cleanup scans.
-
-Next action: run a focused shutdown/cleanup gate before Isaac-based Go2 import. Pure Go2 normalization may proceed separately as asset processing.
+The current mitigation is process isolation and controlled parent cleanup. This is acceptable only for bounded CPU-only smoke tests.

@@ -1,0 +1,40 @@
+# Isaac Lab CPU Shutdown Cleanup Policy
+
+Status: `process_isolated_controlled_termination_required`
+
+P4.1.9 establishes the current policy for CPU-only Isaac Lab empty-scene smoke tests. This is an engineering port runtime policy, not strict reproduction and not a training policy.
+
+## Evidence
+
+The process-isolated child completed CPU reset and 20 steps using `SimulationCfg(device="cpu")`, wrote JSON immediately after stepping, and then entered the known close hang. The parent process created a separate process group for the child, waited for the child JSON, allowed a close wait window, then terminated only the child process group.
+
+Result:
+
+- `child_json_written=true`
+- `reset_success=true`
+- `step_count_completed=20`
+- `close_returned=false`
+- `parent_terminated_child=true`
+- `leftover_process_absent=true`
+- `classification=process_isolated_cpu_smoke_passed_controlled_termination`
+
+## Policy
+
+CPU-only Isaac Lab smoke tests may be run only through parent/child process isolation with bounded timeout cleanup. A successful runtime smoke must record step success before close, then prove the parent cleanup left no exact child process behind.
+
+Clean close is still unresolved. This policy does not permit long-running simulation, training, paper-scale claims, or real robot control.
+
+## Go2 Implication
+
+Isaac-based Go2 import can be considered only under this parent/child isolation and timeout policy, or after a separate clean-close fix. Pure Go2 URDF normalization is allowed because it is file-level asset processing and does not start Isaac runtime.
+
+## Boundaries
+
+- No dependency repair.
+- No package install.
+- No GPU reset variant.
+- No Isaac-based Go2 import in P4.1.9.
+- No USD conversion.
+- No P5/P6.
+- No training.
+- No paper reproduction claim.

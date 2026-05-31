@@ -184,3 +184,11 @@ Planning implication:
 - Pure Go2 URDF normalization can be allowed next because it is asset processing.
 - Isaac-based Go2 import/USD smoke should wait for a shutdown/cleanup gate or an explicit CPU-only cleanup policy.
 - GPU reset remains unresolved after PhysX GPU pipeline warnings.
+
+## P4.1.9 Shutdown Policy And Pure Go2 Normalization
+
+P4.1.9 established `process_isolated_controlled_termination_required` for CPU-only Isaac Lab smoke tests. The child writes reset/step success before close, and the parent terminates the child process group if `simulation_app.close()` hangs.
+
+Pure Go2 URDF normalization passed and generated the normalized copy under the workspace external assets directory. Isaac-based Go2 import remains skipped until the next CPU-only import gate uses the parent/child isolation policy.
+
+Current next step: authorize Isaac-based Go2 import only under parent/child isolation and timeout policy, or run one more shutdown-specific debug if clean close is required first.

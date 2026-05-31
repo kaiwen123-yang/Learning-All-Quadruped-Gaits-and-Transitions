@@ -202,3 +202,7 @@ Current evidence: `SimulationCfg(device="cpu")` reaches `after_reset`; CUDA/defa
 ## P4.1.8 CPU Step Confirmation Boundary
 
 CPU one-step and twenty-step empty-scene checks passed under `SimulationCfg(device="cpu")`, but `simulation_app.close()` did not return. Treat CPU step success and shutdown success as separate gates. Do not proceed to Isaac-based Go2 import until a shutdown/cleanup policy is approved or validated. Pure Go2 normalization remains asset-only and must not be mixed with Isaac Sim import or training.
+
+## P4.1.9 Shutdown Policy Boundary
+
+CPU-only Isaac Lab smoke must use parent/child process isolation when clean close is not available. The child must write reset/step JSON before close; the parent may terminate only the child process group it created. Isaac-based Go2 import is allowed only under this policy or after a clean-close fix. Pure Go2 normalization is file-level asset processing and must remain separate from Isaac runtime import.

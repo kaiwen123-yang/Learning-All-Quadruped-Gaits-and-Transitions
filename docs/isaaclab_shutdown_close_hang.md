@@ -21,3 +21,11 @@ The close hang is independent of CPU reset/step success, but it blocks moving di
 ## Boundary
 
 This is an Isaac Lab engineering port runtime issue. It is not a training result, not a paper reproduction result, and not a real-robot-safe state.
+
+## P4.1.9 Policy Update
+
+P4.1.9 confirmed a controlled cleanup policy. The child process completes CPU reset and 20 steps, writes JSON before close, and then hangs in `simulation_app.close()`. The parent process terminates only the child process group and verifies no exact child process remains.
+
+Current shutdown policy: `process_isolated_controlled_termination_required`.
+
+Clean close remains unresolved.

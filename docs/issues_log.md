@@ -274,3 +274,11 @@ P4.1.3 note: `pip check` still reports the `packaging==26.2` conflict plus the e
 - Cleanup: external `timeout -k` ended the run; no exact leftover `test_isaaclab_reset_variants.py.*cpu_device_reset` process remained.
 - WSL health: `WSL_EXEC_OK` after CPU step tests; prior WSL exec outage did not recur.
 - Next action: run a focused shutdown/cleanup gate before Isaac-based Go2 import.
+
+## P4.1.9 Shutdown Policy
+
+- Status: controlled policy available, clean close unresolved.
+- Policy: `process_isolated_controlled_termination_required`.
+- Evidence: child wrote JSON after CPU reset and 20 steps; close did not return; parent terminated only the child process group; no exact leftover child process remained.
+- Go2 normalization: pure file-level normalization passed.
+- Next action: Isaac-based Go2 import can be attempted only under parent/child isolation and timeout policy, or after a clean-close fix.

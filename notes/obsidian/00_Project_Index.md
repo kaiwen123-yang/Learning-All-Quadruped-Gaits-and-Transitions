@@ -189,3 +189,11 @@ Related: [[IsaacLab_Engineering_Port_Route]] [[IsaacGym_Strict_Route_Final_Decis
 - [[IsaacLab_Shutdown_Close_Hang]]: close remains a controlled shutdown blocker.
 - [[Reset_CPU_vs_CUDA_Variant]]: CPU step path differs from unresolved CUDA reset path.
 - [[P4_1_8_CPU_Step_Confirmation_Log]]: gate log and safety boundaries.
+
+## P4.1.9 Shutdown Policy And Go2 Normalization
+
+- [[IsaacLab_CPU_Shutdown_Cleanup_Policy]]: parent/child cleanup policy for CPU-only Isaac smoke.
+- [[Process_Isolated_CPU_Smoke_Runner]]: child writes step JSON before close; parent controls cleanup.
+- [[IsaacLab_Shutdown_Close_Hang]]: clean close remains unresolved.
+- [[Go2_URDF_Normalization]]: pure file-level normalization passed.
+- [[P4_1_9_CPU_Shutdown_Go2_Normalization_Log]]: gate log and boundaries.

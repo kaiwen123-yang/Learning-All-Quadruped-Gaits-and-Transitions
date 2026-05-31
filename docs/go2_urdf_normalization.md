@@ -56,3 +56,32 @@ Report:
 - `$WORKSPACE_ROOT/reports/go2_urdf_normalization_after_finite_empty_scene_report.md`
 
 <!-- P4_1_5_FINITE_EMPTY_SCENE_GO2_GATE:END -->
+
+## P4.1.9 Pure File-Level Normalization
+
+Status: `done_pure_file_level`
+
+P4.1.9 ran pure file-level Go2 URDF normalization. Isaac runtime was not started. No USD conversion or Isaac-based Go2 import was attempted.
+
+Result:
+
+- Status: `passed`
+- Normalized URDF: `/home/kaiwen/allgaits_workspace/external/assets/go2_urdf/normalized/go2_description_normalized.urdf`
+- Original URDF modified: `false`
+- Movable joints: `12`
+- Missing expected movable joints: `[]`
+- Missing meshes: `[]`
+- Mesh references were rewritten from `package://go2_description/dae/...` to local `dae/...` paths in the normalized copy.
+
+Leg mapping:
+
+- `FR->FR`
+- `FL->FL`
+- `HR->RR`
+- `HL->RL`
+
+Known Go2 config issue remains:
+
+- `Fl_thigh_joint` should be `FL_thigh_joint`
+
+This is not an Isaac-based asset import and not a USD conversion. It only prepares a normalized URDF copy for a future CPU-only Isaac-based import gate under the documented shutdown cleanup policy.

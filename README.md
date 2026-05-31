@@ -131,3 +131,21 @@ The CPU-device Isaac Lab empty-scene path now completes finite stepping:
 Current empty-scene gate status: `cpu_steps_passed_shutdown_hang_controlled`.
 
 GPU reset remains unresolved after PhysX GPU solver/broadphase fallback warnings. Go2 import, USD conversion, P5/P6, and training remain skipped.
+
+## P4.1.9 Shutdown Policy And Pure Go2 Normalization
+
+The CPU-only Isaac Lab smoke path now has a controlled shutdown policy:
+
+- child process completes CPU reset and 20 steps;
+- child writes JSON before `simulation_app.close()`;
+- close still hangs;
+- parent terminates only the child process group;
+- no exact child process remains.
+
+Shutdown policy: `process_isolated_controlled_termination_required`.
+
+Pure Go2 URDF normalization passed without starting Isaac runtime or converting USD. The normalized copy is under:
+
+`/home/kaiwen/allgaits_workspace/external/assets/go2_urdf/normalized/go2_description_normalized.urdf`
+
+Isaac-based Go2 import remains skipped until a CPU-only import gate uses the parent/child isolation policy.

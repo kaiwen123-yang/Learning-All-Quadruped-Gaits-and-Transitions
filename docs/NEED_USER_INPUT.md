@@ -114,3 +114,7 @@ When WSL exec is available, the next technical action is to run CPU one-step con
 ## P4.1.8 CPU Step Confirmation
 
 No dependency repair or package installation is requested. CPU one-step and twenty-step passed, but `simulation_app.close()` did not return. The next decision is whether to run a dedicated Isaac Lab shutdown/cleanup gate before any Isaac-based Go2 import. Pure Go2 URDF normalization can proceed separately as asset processing.
+
+## P4.1.9 Shutdown Policy
+
+No dependency repair or package installation is requested. A controlled parent/child cleanup policy is now available, but clean close remains unresolved. The next decision is whether to authorize Isaac-based Go2 import under parent/child isolation and timeout policy, or run one more shutdown-specific debug first.

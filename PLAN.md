@@ -369,3 +369,32 @@ Evidence:
 Next step: run a shutdown/cleanup gate before Isaac-based Go2 import. Pure Go2 URDF normalization can be allowed as asset processing under CPU-only route constraints.
 
 <!-- P4_1_8_CPU_STEP_CONFIRMATION_GATE:END -->
+
+<!-- P4_1_9_CPU_SHUTDOWN_POLICY_GO2_NORMALIZATION:START -->
+
+## P4.1.9 CPU Shutdown Policy And Pure Go2 Normalization
+
+- P3 strict Isaac Gym: `blocked_on_torch_sm120`
+- P4 Isaac Lab engineering port: `in_progress`
+- P4.1.8 CPU one-step confirmation: `done`
+- P4.1.8 CPU twenty-step confirmation: `done`
+- P4.1.8 shutdown close status: `close_hang_controlled_by_timeout`
+- P4.1.9 shutdown cleanup policy: `done`
+- P4.1.9 process-isolated CPU smoke: `controlled_termination_required`
+- P4.2 pure Go2 URDF normalization: `done`
+- P4.3 Isaac-based Go2 import/USD smoke: `waiting_shutdown_policy_and_cpu_constraints`
+- P5: `waiting_go2_asset_gate`
+- P6: `skipped_this_round`
+- RL training: `blocked_until_user_explicit_approval_and_resource_review`
+
+Evidence:
+
+- Child wrote CPU reset/20-step success JSON before close.
+- `simulation_app.close()` did not return.
+- Parent terminated only the child process group and verified no exact leftover child process remained.
+- WSL exec remained healthy after the gate.
+- Pure Go2 URDF normalization passed and generated the normalized copy under workspace external assets.
+
+Next step: authorize Isaac-based Go2 import only under parent/child isolation and timeout policy, or run one more shutdown-specific debug if desired.
+
+<!-- P4_1_9_CPU_SHUTDOWN_POLICY_GO2_NORMALIZATION:END -->

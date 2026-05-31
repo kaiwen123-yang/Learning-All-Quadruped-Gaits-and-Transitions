@@ -110,3 +110,9 @@ P4.1.7 is an Isaac Lab engineering-port runtime isolation gate. It is not strict
 ## P4.1.8 Boundary
 
 P4.1.8 confirms CPU-device reset and finite empty-scene stepping only. It does not validate the GPU reset path, Isaac-based Go2 import, training, policy performance, convergence, or paper-scale behavior. The current status remains engineering-port diagnostics only.
+
+## P4.1.9 Boundary
+
+P4.1.9 adds a CPU-only shutdown cleanup policy and pure file-level Go2 normalization. It still does not validate Isaac-based Go2 import, USD conversion, GPU reset, training, convergence, performance, paper reproduction, or real robot safety.
+
+The CPU-only path is diagnostic for the engineering port. Strict Isaac Gym remains blocked on `torch_sm120`.

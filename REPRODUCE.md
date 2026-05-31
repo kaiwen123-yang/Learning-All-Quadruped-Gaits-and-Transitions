@@ -227,3 +227,21 @@ timeout -k 30s 420s ./isaaclab.sh -p "$REPO_ROOT/scripts/test_isaaclab_reset_var
 ```
 
 Both commands currently complete stepping and then hang in `simulation_app.close()`. External timeout cleanup is required.
+
+## P4.1.9 Process-Isolated CPU Smoke
+
+Use the parent runner for CPU-only Isaac Lab smoke tests that may hang in close:
+
+```bash
+python scripts/run_isaaclab_cpu_step_parent.py \
+  --isaaclab-root "$ISAACLAB_ROOT" \
+  --repo-root "$REPO_ROOT" \
+  --workspace-root "$ASCII_WORKSPACE_ROOT" \
+  --num-steps 20 \
+  --dt 0.01 \
+  --timeout-sec 420 \
+  --kill-grace-sec 30 \
+  --output-json "$CANONICAL_WORKSPACE_ROOT/reports/shutdown_debug/process_isolated_cpu_smoke_result.json"
+```
+
+This runner starts a child process group, waits for step-success JSON, then terminates only the child process group if close hangs.

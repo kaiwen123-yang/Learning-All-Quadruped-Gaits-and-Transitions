@@ -33,6 +33,10 @@ GPU reset remains unresolved and blocked at reset after PhysX GPU solver and bro
 
 Run a shutdown/cleanup gate before Isaac-based Go2 import. Pure Go2 URDF normalization can be allowed next because it is asset processing and does not require Isaac Sim shutdown. Any Isaac-based import or spawn smoke must use CPU-only constraints and wait for a cleanup policy.
 
+## P4.1.9 Follow-up
+
+The cleanup policy is now documented as `process_isolated_controlled_termination_required`. Future CPU-only Isaac smoke must run through a parent/child runner that writes step-success JSON before close and lets the parent terminate the child process group if close hangs.
+
 ## Boundaries
 
 - No dependency repair.
