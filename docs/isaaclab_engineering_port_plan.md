@@ -233,3 +233,13 @@ P6.3 passed a bounded AllGaits-Go2 commanded reset/step smoke sequence under the
 Isaac Lab engineering port: neutral hold, tiny perturbation, one `trot` command
 snapshot, and 9 one-step gait snapshots. This does not constitute training,
 locomotion evaluation, or strict reproduction.
+## P6.4 Follow-On
+
+P6.4 advances the Isaac Lab engineering port through trainer backend and runtime smoke gates:
+
+- `rsl_rl` backend installed via the narrow local metadata gate.
+- Official Cartpole RSL-RL stack smoke passed with CPU, one environment, and one iteration.
+- AllGaits-Go2 RL static/runtime skeleton passed reset/step smoke.
+- AllGaits-Go2 micro-training skipped because trainer-compatible task registration is not implemented.
+
+The route remains an engineering port, not strict reproduction.

@@ -1,5 +1,25 @@
 # Issues Log
 
+## Issue_20260601_1020_p6_4_micro_training_skipped_static_task
+
+- Status: open
+- Area: P6.4 AllGaits-Go2 micro-training gate
+- Symptom: all prerequisite smokes except trainer-compatible task registration passed, but micro-training was skipped.
+- Trigger: `AllGaits-Go2-RL-Smoke-v0` is a static/runtime skeleton, not an Isaac Lab `DirectRLEnv` registration usable by the official RSL-RL trainer.
+- Initial judgement: do not fake trainer integration to run PPO.
+- Resolution: record `skipped_task_registration_unclear`; next work should implement or explicitly reject a real trainer-compatible environment adapter.
+- Verification: static smoke and reset/step smoke passed; no micro-training command was run.
+
+## Issue_20260601_1010_p6_4_isaac_telemetry_residual
+
+- Status: mitigated
+- Area: Isaac Lab runtime cleanup
+- Symptom: `omni.telemetry.transmitter` remained alive after official training stack smoke and RL env reset/step smoke.
+- Trigger: Isaac Sim helper process outlived the bounded smoke command.
+- Initial judgement: not a trainer or simulation process, but should not remain after the gate.
+- Resolution: targeted cleanup of the exact telemetry PID after each run; no unrelated process was killed.
+- Verification: post-cleanup process scans showed no Isaac/training child process remaining.
+
 ## P4.3 Go2 Import/USD Smoke
 
 - Status: no new blocker issue.

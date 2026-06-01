@@ -18,10 +18,12 @@ def test_runtime_policy_encodes_current_gate():
 
 
 def test_runtime_policy_limits_fail_closed():
-    validate_micro_training_limits(num_envs=4, max_iterations=2, timeout_sec=1800)
+    validate_micro_training_limits(num_envs=1, max_iterations=1, timeout_sec=1800)
     require_cpu_parent_child_policy(cpu_only=True, parent_child=True, timeout_sec=600)
     with pytest.raises(ValueError):
-        validate_micro_training_limits(num_envs=5, max_iterations=2, timeout_sec=1800)
+        validate_micro_training_limits(num_envs=2, max_iterations=1, timeout_sec=1800)
+    with pytest.raises(ValueError):
+        validate_micro_training_limits(num_envs=1, max_iterations=2, timeout_sec=1800)
     with pytest.raises(ValueError):
         require_cpu_parent_child_policy(cpu_only=False, parent_child=True, timeout_sec=600)
 

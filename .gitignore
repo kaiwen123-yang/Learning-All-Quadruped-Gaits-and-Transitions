@@ -34,6 +34,13 @@ reports/
 issues/
 tmp/
 wandb/
+omni_logs/
+kit/
+isaacsim/
+isaac-sim/
+ov/
+.nvidia-omniverse/
+.nv/
 *.log
 *.out
 *.err

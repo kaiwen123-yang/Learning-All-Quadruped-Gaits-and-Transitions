@@ -2,6 +2,19 @@
 
 This repository is the reproducibility workspace for "AllGaits: Learning All Quadruped Gaits and Transitions".
 
+## Current P6.4 Status
+
+P6.4 completed the trainer backend and small controlled RL smoke gates for the Isaac Lab + Go2 engineering port.
+
+- Branch: `repro/p6-4-trainer-backend-small-rl-smoke-safe`.
+- Trainer backend: `rsl_rl` available via `rsl-rl-lib==3.1.2`; `rl_games` and `skrl` intentionally remain missing.
+- Official Isaac Lab smoke: passed on `Isaac-Cartpole-Direct-v0`, CPU, headless, `num_envs=1`, `max_iterations=1`.
+- AllGaits-Go2 RL task skeleton: added as `AllGaits-Go2-RL-Smoke-v0`.
+- AllGaits-Go2 RL reset/step smoke: passed controlled termination, 20 steps, finite observation and reward.
+- AllGaits-Go2 micro-training: skipped because the task is not yet a trainer-compatible Isaac Lab `DirectRLEnv` registration.
+
+This remains an engineering port only. There is no performance claim, convergence claim, gait learning claim, COT claim, paper reproduction claim, strict reproduction claim, real robot safety claim, or real robot control.
+
 ## Current P4.3 Status
 
 The Isaac Lab engineering-port Go2 asset gate has passed under CPU-only parent/child isolation. The normalized Go2 URDF converted to USD with the official Isaac Lab converter, spawned at `/World/Go2`, reset on CPU, and completed one step. Clean close still hangs, so isolated child cleanup remains required. No training, P5/P6, performance, convergence, strict reproduction, or real robot claim is included.

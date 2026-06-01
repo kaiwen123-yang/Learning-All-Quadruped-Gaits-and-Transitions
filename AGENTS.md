@@ -83,6 +83,14 @@ Do not install dependencies without explicit user confirmation. First-stage work
 
 Go2 Isaac-based import smoke must use CPU-only parent/child process isolation until clean close is fixed. Generated USD, DAE meshes, Go2 archives, Isaac caches, runs, videos, checkpoints, and external IsaacLab content must stay outside Git. P4.3 authorizes no training, no P5/P6 execution, no performance claim, and no real robot control.
 
+## P6.4 Runtime Boundary
+
+P6.4 authorizes only trainer/backend and tiny smoke gates. Official Isaac Lab smoke must stay CPU-only, headless, `num_envs=1`, `max_iterations=1`, no video, no online logging, and no paper claim.
+
+AllGaits-Go2 RL runtime smoke must use parent/child isolation, `SimulationCfg(device="cpu")`, timeout, bounded action `a=[mu, omega] in R^8`, and a maximum joint delta of `0.03 rad`. Micro-training remains skipped unless a future task is trainer-compatible; do not fake a `DirectRLEnv` registration.
+
+No real robot control, GPU reset path, long simulation, performance claim, convergence claim, gait learning claim, COT claim, or paper reproduction claim is allowed.
+
 ## Multi-Agent Longtask Rule
 
 For long tasks with explicit subagents:

@@ -96,3 +96,13 @@ FL_hip_joint, FL_thigh_joint, FL_calf_joint,
 RR_hip_joint, RR_thigh_joint, RR_calf_joint,
 RL_hip_joint, RL_thigh_joint, RL_calf_joint
 ```
+## P6.4 Follow-On
+
+P6.4 keeps the same leg and joint mapping:
+
+- AllGaits `FR -> Go2 FR`
+- AllGaits `FL -> Go2 FL`
+- AllGaits `HR -> Go2 RR`
+- AllGaits `HL -> Go2 RL`
+
+The required raw movable joint reorder remains `[3, 4, 5, 0, 1, 2, 9, 10, 11, 6, 7, 8]`.

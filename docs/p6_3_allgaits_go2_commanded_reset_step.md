@@ -12,3 +12,8 @@ Stages:
 - `commanded_all_gaits_snapshot`: passed controlled termination, 9/9 gait snapshots, one step per gait, max delta `0.02997 rad`.
 
 This is a commanded reset/step smoke only. It is not training, not a gait cycle, not a performance result, not strict reproduction, and not real-robot safety evidence.
+## P6.4 Follow-On
+
+P6.4 reuses the P6.3 bounded command path for the RL smoke skeleton. The selected single gait remains `trot`, the fixed action remains `[1.2, 1.2, 1.2, 1.2, 2.0, 2.0, 2.0, 2.0]`, and the runtime joint delta cap remains `0.03 rad`.
+
+P6.4 adds finite observation/reward/termination checks around the same parent/child CPU reset/step policy. This does not convert P6.3 into training and does not add any locomotion, convergence, COT, or paper-result claim.

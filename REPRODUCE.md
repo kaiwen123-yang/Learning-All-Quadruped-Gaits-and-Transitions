@@ -1,5 +1,60 @@
 # Reproduce
 
+## P6.4 Trainer Backend And RL Smoke
+
+Use the ASCII workspace path for Isaac Lab commands:
+
+```bash
+export REPO_ROOT=/home/kaiwen/code/Learning-All-Quadruped-Gaits-and-Transitions
+export WORKSPACE_ROOT=/home/kaiwen/allgaits_workspace
+export ISAACLAB_ROOT=$WORKSPACE_ROOT/external/IsaacLab
+source "$HOME/miniconda3/etc/profile.d/conda.sh"
+conda activate allgaits-isaaclab-py311
+export OMNI_KIT_ACCEPT_EULA=YES
+export ALLGAITS_WORKSPACE_ROOT=$WORKSPACE_ROOT
+```
+
+Static checks:
+
+```bash
+cd "$REPO_ROOT"
+python3 -m pytest
+python3 scripts/test_allgaits_go2_rl_task_static_smoke.py
+```
+
+Official training stack smoke, not AllGaits:
+
+```bash
+cd "$ISAACLAB_ROOT"
+./isaaclab.sh -p scripts/reinforcement_learning/rsl_rl/train.py \
+  --task Isaac-Cartpole-Direct-v0 \
+  --headless \
+  --device cpu \
+  --num_envs 1 \
+  --max_iterations 1 \
+  --logger tensorboard
+```
+
+AllGaits-Go2 RL env reset/step smoke, not training:
+
+```bash
+cd "$REPO_ROOT"
+python scripts/run_allgaits_go2_rl_env_smoke_parent.py \
+  --isaaclab-root "$ISAACLAB_ROOT" \
+  --repo-root "$REPO_ROOT" \
+  --workspace-root "$WORKSPACE_ROOT" \
+  --usd-path "$WORKSPACE_ROOT/external/assets/go2_urdf/usd/go2_description_normalized_imported.usd" \
+  --prim-path "/World/Go2" \
+  --gait trot \
+  --num-steps 20 \
+  --dt 0.01 \
+  --timeout-sec 900 \
+  --kill-grace-sec 30 \
+  --output-json "$WORKSPACE_ROOT/reports/p6_4/allgaits_go2_rl_env_smoke_result.json"
+```
+
+Do not run AllGaits-Go2 micro-training from this state. `AllGaits-Go2-RL-Smoke-v0` is not yet a trainer-compatible Isaac Lab `DirectRLEnv` registration.
+
 ## Stage 0: Audit Only
 
 ```bash

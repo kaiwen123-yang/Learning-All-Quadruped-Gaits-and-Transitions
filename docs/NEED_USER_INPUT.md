@@ -1,5 +1,18 @@
 # Need User Input
 
+## P6.4 Next User Decision
+
+P6.4 completed the trainer backend gate, official RSL-RL Cartpole smoke, AllGaits-Go2 RL task skeleton, static smoke, and RL reset/step smoke. AllGaits-Go2 micro-training was skipped because the task is not yet a trainer-compatible Isaac Lab `DirectRLEnv` registration.
+
+No immediate dependency approval is requested. `packaging`, `psutil`, broader Isaac Lab missing dependencies, `rl_games`, and `skrl` remain unrepaired.
+
+Next approval options:
+
+1. Authorize a P6.5 trainer-compatible AllGaits-Go2 environment integration gate, still limited to CPU-only parent/child smoke and not paper-scale training.
+2. Keep P6.5 blocked and refine the observation/reward/runtime skeleton in pure Python only.
+
+Do not authorize paper-scale training, performance claims, COT claims, or real robot deployment from P6.4 results.
+
 ## P4.3 Next Authorization
 
 P4.3 passed the Go2 asset gate under CPU-only parent/child isolation:

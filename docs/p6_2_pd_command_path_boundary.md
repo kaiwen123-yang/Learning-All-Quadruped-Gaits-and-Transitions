@@ -14,3 +14,6 @@ normal tests.
 The Isaac smoke uses a neutral joint position target through Isaac Lab
 `Articulation.set_joint_position_target`. That verifies a safe runtime target
 path can step, not that the paper torque controller is reproduced.
+## P6.4 Follow-On
+
+P6.4 keeps the PD boundary unchanged. The RL smoke computes bounded desired joint positions and sends Isaac Lab joint position targets. It does not implement or validate paper-level PD torques, torque tracking, locomotion quality, energy, or COT.

@@ -39,3 +39,10 @@ Boundary:
 P6.3 used this offline command path for bounded Isaac Lab joint-position target
 smokes. Runtime commands were blended to `max_delta <= 0.03 rad`; no torque-level
 PD controller was claimed.
+## P6.4 Follow-On
+
+P6.4 uses the P6.2/P6.3 command path as the action adapter for `AllGaits-Go2-RL-Smoke-v0`:
+
+`a=[mu, omega] -> CPG -> pattern formation -> IK -> q_des -> bounded q_cmd`.
+
+The P6.4 RL smoke still does not reproduce torque-level PD control. It applies bounded joint position targets through Isaac Lab only for reset/step sanity.

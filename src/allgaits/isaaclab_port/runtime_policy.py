@@ -17,8 +17,8 @@ class RuntimePolicy:
     max_open_loop_smoke_timeout_sec: int = 600
     max_official_training_timeout_sec: int = 1200
     max_micro_training_timeout_sec: int = 1800
-    max_micro_training_num_envs: int = 4
-    max_micro_training_iterations: int = 2
+    max_micro_training_num_envs: int = 1
+    max_micro_training_iterations: int = 1
 
     def to_dict(self) -> dict[str, object]:
         return asdict(self)

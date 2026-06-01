@@ -1,5 +1,34 @@
 # PLAN
 
+## P6.4 Trainer Backend And Small RL Smoke
+
+- P3 strict Isaac Gym: `blocked_on_torch_sm120`.
+- P3.2 strict Go1/legged_gym integration: `cancelled/no_go`.
+- P4 Isaac Lab engineering port: `in_progress`.
+- P4.3 Isaac-based Go2 import/USD smoke: `passed_cpu_parent_child_one_step`.
+- P5 AllGaits CPG-to-IsaacLab task design: `done`.
+- P5 adapter skeleton: `done`.
+- P5 CPG adapter dry-run: `done`.
+- P5.1 Go2 asset reset/step smoke: `done`.
+- P6.1 task registration gate: `done_static_metadata_only`.
+- P6.1 trainer backend gate: `updated_by_p6_4_rsl_rl_installed`.
+- P6.2 IK/PD command path design: `done`.
+- P6.2 Go2 joint target smoke: `done`.
+- P6.3 AllGaits-Go2 commanded reset/step: `passed_all_9_gait_snapshots`.
+- P6.4 trainer backend gate: `done`.
+- P6.4 official training stack smoke: `done`.
+- P6.4 AllGaits-Go2 RL task skeleton: `done`.
+- P6.4 AllGaits-Go2 RL env reset/step smoke: `done`.
+- P6.4 AllGaits-Go2 micro-training smoke: `skipped_task_registration_unclear`.
+- P6.5 small controlled training: `not_started`, requires separate explicit approval.
+- P6.paper-scale training: `forbidden_current_hardware_policy`.
+- Performance claims: `forbidden_until_real_training_and_evaluation`.
+- Real robot deployment: `forbidden_until_separate_safety_plan_and_user_approval`.
+
+P6.4 official training stack smoke only proves the RSL-RL Isaac Lab training stack can start on `Isaac-Cartpole-Direct-v0` with CPU, one environment, and one iteration. It does not prove AllGaits, Go2, or paper results.
+
+P6.4 AllGaits-Go2 reset/step smoke only proves the static/runtime skeleton can spawn, reset, apply a bounded trot joint-position target, step 20 times, and compute finite observation/reward/termination fields. It does not prove locomotion, gait learning, COT, convergence, or paper reproduction.
+
 ## P4.3 Isaac-Based Go2 Import/USD Smoke CPU-Only Parent/Child Gate
 
 - P3 strict Isaac Gym: `blocked_on_torch_sm120`

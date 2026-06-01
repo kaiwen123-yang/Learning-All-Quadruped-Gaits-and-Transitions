@@ -96,3 +96,9 @@ checkpoints, videos, or run artifacts.
 P6.3 adds only project-local planner/runtime-smoke scripts, tests, docs, and
 Obsidian notes. It does not vendor external Isaac Lab source, Go2 assets,
 USD/DAE files, checkpoints, videos, or trainer backend packages.
+
+## 2026-06-01 P6.4 note
+
+P6.4 installed `rsl-rl-lib==3.1.2` and `onnxscript>=0.5` only inside the existing `allgaits-isaaclab-py311` conda environment, based on local Isaac Lab metadata. No third-party source code, Go2 assets, USD/DAE files, Isaac Lab external repository content, checkpoints, videos, run artifacts, or trainer outputs are intended to be committed.
+
+Official Cartpole smoke outputs remain under ignored Isaac Lab/workspace paths. AllGaits-Go2 micro-training was skipped, so no AllGaits checkpoint was produced.

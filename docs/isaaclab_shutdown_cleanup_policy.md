@@ -66,3 +66,8 @@ the parent terminated the child process group; cleanup passed.
 
 The commanded reset/step smokes wrote result JSON before close and were
 classified as passed with controlled termination. Clean close remains unresolved.
+## P6.4 Follow-On
+
+The P6.4 official Cartpole smoke and AllGaits-Go2 RL env smoke both completed their bounded work, but Isaac telemetry helper processes could remain after the runtime command. P6.4 cleaned only the exact telemetry PIDs produced by the smoke runs and did not kill unrelated processes.
+
+The AllGaits-Go2 RL env child still did not return from `simulation_app.close()`. The parent process group termination policy remains required.

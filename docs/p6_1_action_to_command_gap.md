@@ -32,3 +32,6 @@ The action-to-command gap is now sufficient for bounded Isaac Lab joint-position
 target smokes: neutral hold, tiny perturbation, single `trot` command snapshot,
 and all-9-gait one-step snapshots passed. Torque-level PD control remains
 unvalidated.
+## P6.4 Follow-On
+
+P6.4 closes the reset/step smoke gap for a bounded engineering-port skeleton by adding `AllGaits-Go2-RL-Smoke-v0`, static observation/reward/termination specs, and a CPU parent/child reset-step smoke. It does not close the trainer-compatible Isaac Lab environment gap; micro-training remains skipped until a real trainer-compatible task exists.

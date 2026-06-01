@@ -34,3 +34,6 @@ process group. No leftover child process remained.
 The P6.3 commanded reset/step smokes also require this policy. Passing smokes
 used controlled parent termination because `simulation_app.close()` still did
 not return.
+## P6.4 Follow-On
+
+P6.4 continues to require CPU-only parent/child isolation. The RL env smoke child writes JSON before `simulation_app.close()`, and the parent terminates the child process group when close does not return. This remains the approved cleanup path until Isaac Lab shutdown returns cleanly.
