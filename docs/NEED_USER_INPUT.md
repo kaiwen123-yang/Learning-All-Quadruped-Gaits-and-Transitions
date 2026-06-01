@@ -177,3 +177,10 @@ training or a paper result.
 - context: P6.4.1 DirectRLEnv source/static integration is in place, but WSL command execution timed out even for `/bin/echo`.
 - boundary: I did not run Isaac runtime, RSL-RL discovery in conda, trainer-compatible reset/step, training, PPO, or checkpoint creation.
 - next input needed: when WSL is responsive again, authorize retrying only the skipped P6.4.1 RSL-RL discovery and trainer-compatible reset/step smokes under the existing CPU-only parent/child policy.
+
+Continuation check on 2026-06-01:
+
+- `wsl --exec /bin/echo WSL_OK` still timed out.
+- I terminated only the two stale `wsl.exe --exec /bin/echo WSL_OK` probe clients.
+- I did not use `wsl --shutdown` because unrelated `LegSA-GINS` WSL jobs were still alive.
+- P6.4.1 runtime gates remain unrun; no runtime success is claimed.

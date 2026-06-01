@@ -14,3 +14,5 @@ The P6.4.1 source tree now includes an RSL-RL runner config skeleton:
 The discovery script `scripts/test_rsl_rl_config_discovery_smoke.py` is intentionally no-training. It checks registry/config importability and hard limits, but it does not call `train.py`, instantiate `OnPolicyRunner`, call `runner.learn`, create checkpoints, or run PPO.
 
 Result this run: skipped due to WSL command execution unavailable. Windows Python is not the authoritative `allgaits-isaaclab-py311` environment, so the result was not faked from Windows-side imports.
+
+Continuation check on 2026-06-01: WSL execution still timed out even for `/bin/echo`, so config discovery remains skipped.

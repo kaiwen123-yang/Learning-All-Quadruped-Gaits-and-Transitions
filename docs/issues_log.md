@@ -346,3 +346,4 @@ P4.1.3 note: `pip check` still reports the `packaging==26.2` conflict plus the e
 - impact: RSL-RL config discovery and trainer-compatible reset/step smoke were skipped.
 - evidence: `wsl --exec /bin/echo WSL_OK` timed out; `wsl --shutdown` was not used because unrelated WSL `LegSA-GINS` jobs were alive.
 - mitigation: implemented and statically validated source skeleton only; no runtime success was claimed.
+- continuation evidence: a follow-up `wsl --exec /bin/echo WSL_OK` probe also timed out. Only stale echo probe clients were terminated; unrelated WSL jobs were not touched.
