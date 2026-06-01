@@ -16,3 +16,5 @@ The discovery script `scripts/test_rsl_rl_config_discovery_smoke.py` is intentio
 Result this run: skipped due to WSL command execution unavailable. Windows Python is not the authoritative `allgaits-isaaclab-py311` environment, so the result was not faked from Windows-side imports.
 
 Continuation check on 2026-06-01: WSL execution still timed out even for `/bin/echo`, so config discovery remains skipped.
+
+Third blocked audit check on 2026-06-01: WSL execution still timed out. RSL-RL config discovery remains blocked because it must run in the WSL conda environment.

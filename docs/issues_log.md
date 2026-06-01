@@ -347,3 +347,4 @@ P4.1.3 note: `pip check` still reports the `packaging==26.2` conflict plus the e
 - evidence: `wsl --exec /bin/echo WSL_OK` timed out; `wsl --shutdown` was not used because unrelated WSL `LegSA-GINS` jobs were alive.
 - mitigation: implemented and statically validated source skeleton only; no runtime success was claimed.
 - continuation evidence: a follow-up `wsl --exec /bin/echo WSL_OK` probe also timed out. Only stale echo probe clients were terminated; unrelated WSL jobs were not touched.
+- blocked audit threshold: a third `wsl --exec /bin/echo WSL_OK` probe timed out on 2026-06-01. The same blocker has now repeated across three consecutive goal turns, so the active goal is blocked until WSL execution recovers or the user approves a separate WSL interruption/recovery action.

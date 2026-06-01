@@ -184,3 +184,10 @@ Continuation check on 2026-06-01:
 - I terminated only the two stale `wsl.exe --exec /bin/echo WSL_OK` probe clients.
 - I did not use `wsl --shutdown` because unrelated `LegSA-GINS` WSL jobs were still alive.
 - P6.4.1 runtime gates remain unrun; no runtime success is claimed.
+
+Third blocked audit check on 2026-06-01:
+
+- `wsl --exec /bin/echo WSL_OK` timed out again.
+- This is the same WSL execution blocker across the original P6.4.1 run and two continuations.
+- The remaining objective requires WSL execution for `allgaits-isaaclab-py311`, RSL-RL config discovery, and the Isaac Lab parent/child reset-step smoke.
+- No meaningful runtime progress can be made without WSL command execution recovering or permission to interrupt unrelated WSL jobs.

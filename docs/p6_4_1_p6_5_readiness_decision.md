@@ -12,3 +12,5 @@ Reasons:
 P6.5 small controlled training still requires separate explicit approval and a clean P6.4.1 runtime gate. This run did not train, did not run PPO, did not create checkpoints, and did not perform micro-training.
 
 Continuation check on 2026-06-01 confirmed WSL command execution was still unavailable. P6.5 remains `not_ready`.
+
+Third blocked audit check on 2026-06-01 confirmed WSL command execution was still unavailable. P6.5 remains `not_ready`; runtime gates are blocked, not failed.
