@@ -339,3 +339,10 @@ P4.1.3 note: `pip check` still reports the `packaging==26.2` conflict plus the e
 - Clean Isaac close remains unresolved; commanded smokes passed with controlled parent/child termination.
 - P6.3 does not validate torque-level PD control, locomotion quality, training, or real robot safety.
 - Trainer backends remain out of scope and were not installed.
+# P6.4.1 WSL execution unavailable
+
+- date: 2026-06-01
+- status: open
+- impact: RSL-RL config discovery and trainer-compatible reset/step smoke were skipped.
+- evidence: `wsl --exec /bin/echo WSL_OK` timed out; `wsl --shutdown` was not used because unrelated WSL `LegSA-GINS` jobs were alive.
+- mitigation: implemented and statically validated source skeleton only; no runtime success was claimed.

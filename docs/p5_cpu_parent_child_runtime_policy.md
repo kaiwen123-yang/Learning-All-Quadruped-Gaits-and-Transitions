@@ -37,3 +37,6 @@ not return.
 ## P6.4 Follow-On
 
 P6.4 continues to require CPU-only parent/child isolation. The RL env smoke child writes JSON before `simulation_app.close()`, and the parent terminates the child process group when close does not return. This remains the approved cleanup path until Isaac Lab shutdown returns cleanly.
+# P6.4.1 Follow-On
+
+Trainer-compatible reset/step smoke remains under the same CPU-only parent/child timeout policy. In this run it was skipped because WSL command execution was unavailable; no runtime bypass was used.

@@ -40,7 +40,7 @@ Every encountered error must get an issue note in `05_Issues/` and an entry in `
 
 ## Git Rules
 
-Work on `repro/bootstrap`, not directly on `main`. Commit types:
+Work on the active reproduction branch, never directly on `main`. For P6.4.1 the branch is `repro/p6-4-1-trainer-compatible-env-integration-safe`. Commit types:
 
 - `docs:` documentation, notes, plans
 - `chore:` engineering structure and path configuration
@@ -78,6 +78,10 @@ scripts/sync_workspace.sh
 ## Dependency Rule
 
 Do not install dependencies without explicit user confirmation. First-stage work is read-only environment audit plus minimal math/code reproduction. Do not install Isaac Gym, Isaac Lab, system packages, or CUDA changes in P0/P2.
+
+## P6.4.1 Runtime Rule
+
+P6.4.1 trainer-compatible env work may add static source scaffolding and no-training smoke scripts. Runtime execution must stay CPU-only, parent/child isolated, one env, at most 20 steps, with no optimizer, no PPO update, no checkpoint, no video, and no real robot control. If WSL execution is unavailable, record the blocker and do not claim runtime success.
 
 ## P4.3 Runtime Boundary
 

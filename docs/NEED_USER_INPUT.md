@@ -171,3 +171,9 @@ P6.3 commanded reset/step passed. The next user decision is whether to authorize
 P6.4 trainer backend gate and small controlled RL smoke planning. That would
 still require separate explicit approval and would still not be paper-scale
 training or a paper result.
+# P6.4.1 WSL Execution Blocker
+
+- status: `needs_runtime_retry_after_wsl_exec_recovers`
+- context: P6.4.1 DirectRLEnv source/static integration is in place, but WSL command execution timed out even for `/bin/echo`.
+- boundary: I did not run Isaac runtime, RSL-RL discovery in conda, trainer-compatible reset/step, training, PPO, or checkpoint creation.
+- next input needed: when WSL is responsive again, authorize retrying only the skipped P6.4.1 RSL-RL discovery and trainer-compatible reset/step smokes under the existing CPU-only parent/child policy.

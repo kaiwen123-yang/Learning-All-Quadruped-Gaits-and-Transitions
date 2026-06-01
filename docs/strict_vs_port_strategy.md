@@ -148,3 +148,6 @@ result.
 P6.4 reinforces the route split. The official paper route remains Isaac Gym + PhysX + Unitree Go1 + PPO with paper-scale 4096-environment training. P6.4 is Isaac Lab + Go2 engineering-port smoke scaffolding only.
 
 Do not describe P6.4 official Cartpole smoke, AllGaits-Go2 reset/step smoke, or any future 1-env/1-iteration gate as strict reproduction or paper evidence.
+# P6.4.1 Follow-On
+
+The P6.4.1 DirectRLEnv scaffold strengthens the Isaac Lab engineering-port route only. It does not revive the strict Isaac Gym route and does not reproduce the paper experiments.

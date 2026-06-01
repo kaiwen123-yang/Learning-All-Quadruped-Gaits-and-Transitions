@@ -79,6 +79,10 @@ No new third-party source, external asset, USD, DAE mesh, checkpoint, video, or
 training artifact is intended to be committed by the P5/P6 adapter skeleton.
 Generated reports remain under the workspace output tree.
 
+## P6.4.1 Trainer-Compatible Env Boundary
+
+P6.4.1 added only project-owned source scaffolding, tests, scripts, and docs for a trainer-compatible DirectRLEnv smoke gate. It did not vendor Isaac Lab, Go2 assets, USD/DAE meshes, checkpoints, videos, runs, external archives, or third-party source into Git. No dependency install was performed in this round.
+
 ## 2026-05-31 P6.1 note
 
 P6.1 adds only project-local Python metadata/tests/docs. It does not vendor

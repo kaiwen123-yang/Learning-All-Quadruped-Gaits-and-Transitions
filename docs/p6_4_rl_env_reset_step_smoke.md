@@ -26,3 +26,6 @@ Observed checks:
 The Isaac telemetry helper remained after the runtime smoke and was cleaned by targeted PID termination. No training or simulation process remained alive afterward.
 
 This was not training. It used no optimizer, no policy network, no PPO loop, and no performance metric.
+# P6.4.1 Addendum
+
+P6.4.1 adds separate trainer-compatible reset/step smoke wrappers. They were not run in this round because WSL command execution was unavailable. The P6.4 runtime result remains the last completed AllGaits-Go2 reset/step smoke.

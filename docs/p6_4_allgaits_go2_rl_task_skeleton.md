@@ -45,3 +45,6 @@ Runtime cap:
 - Required raw movable joint reorder: `[3, 4, 5, 0, 1, 2, 9, 10, 11, 6, 7, 8]`.
 
 Static smoke result: `passed`.
+# P6.4.1 Addendum
+
+`AllGaits-Go2-RL-Smoke-v0` now has a trainer-compatible source skeleton under `src/allgaits/isaaclab_port/trainer_env/`. The P6.4 static/runtime skeleton remains Isaac-free for normal imports. The trainer env runtime modules import Isaac only when loaded by the Isaac Lab runtime path.

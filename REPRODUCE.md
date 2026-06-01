@@ -1,5 +1,48 @@
 # Reproduce
 
+## P6.4.1 Trainer-Compatible Env Integration
+
+Use only after WSL command execution is healthy:
+
+```bash
+export REPO_ROOT=/home/kaiwen/code/Learning-All-Quadruped-Gaits-and-Transitions
+export WORKSPACE_ROOT=/home/kaiwen/allgaits_workspace
+export ISAACLAB_ROOT=$WORKSPACE_ROOT/external/IsaacLab
+source "$HOME/miniconda3/etc/profile.d/conda.sh"
+conda activate allgaits-isaaclab-py311
+export OMNI_KIT_ACCEPT_EULA=YES
+export ALLGAITS_WORKSPACE_ROOT=$WORKSPACE_ROOT
+```
+
+Static/API checks, no Isaac runtime:
+
+```bash
+cd "$REPO_ROOT"
+python3 scripts/inspect_isaaclab_env_task_api.py
+python3 scripts/test_allgaits_go2_trainer_env_static_smoke.py
+python3 scripts/test_rsl_rl_config_discovery_smoke.py
+```
+
+Trainer-compatible reset/step smoke, not training:
+
+```bash
+python scripts/run_trainer_compatible_env_smoke_parent.py \
+  --isaaclab-root "$ISAACLAB_ROOT" \
+  --repo-root "$REPO_ROOT" \
+  --workspace-root "$WORKSPACE_ROOT" \
+  --usd-path "$WORKSPACE_ROOT/external/assets/go2_urdf/usd/go2_description_normalized_imported.usd" \
+  --prim-path "/World/Go2" \
+  --task "AllGaits-Go2-RL-Smoke-v0" \
+  --gait trot \
+  --num-steps 20 \
+  --dt 0.01 \
+  --timeout-sec 1200 \
+  --kill-grace-sec 30 \
+  --output-json "$WORKSPACE_ROOT/reports/p6_4_1/trainer_compatible_env_smoke_result.json"
+```
+
+Do not run P6.5, micro-training, `runner.learn`, PPO update, or checkpoint creation from this gate.
+
 ## P6.4 Trainer Backend And RL Smoke
 
 Use the ASCII workspace path for Isaac Lab commands:

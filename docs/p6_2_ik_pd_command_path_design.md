@@ -46,3 +46,6 @@ P6.4 uses the P6.2/P6.3 command path as the action adapter for `AllGaits-Go2-RL-
 `a=[mu, omega] -> CPG -> pattern formation -> IK -> q_des -> bounded q_cmd`.
 
 The P6.4 RL smoke still does not reproduce torque-level PD control. It applies bounded joint position targets through Isaac Lab only for reset/step sanity.
+# P6.4.1 Follow-On
+
+The trainer-compatible source skeleton calls the existing P6.2/P6.3 CPG-to-IK command path and applies joint-position targets. This is not a torque-level PD reproduction claim.

@@ -16,3 +16,6 @@ Any official training smoke or AllGaits-Go2 reset/step smoke only proves that a 
 - deployment readiness
 
 P6.4 is engineering-port scaffolding only.
+# P6.4.1 Addendum
+
+P6.4.1 adds trainer-compatible DirectRLEnv source scaffolding and static checks only. Because WSL command execution was unavailable, trainer-compatible runtime reset/step was skipped. This creates no performance, convergence, gait learning, COT, locomotion quality, paper result, strict reproduction, or real robot safety claim.

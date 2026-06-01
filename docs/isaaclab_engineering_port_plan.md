@@ -243,3 +243,6 @@ P6.4 advances the Isaac Lab engineering port through trainer backend and runtime
 - AllGaits-Go2 micro-training skipped because trainer-compatible task registration is not implemented.
 
 The route remains an engineering port, not strict reproduction.
+# P6.4.1 Follow-On
+
+P6.4.1 adds a DirectRLEnv-compatible source skeleton for `AllGaits-Go2-RL-Smoke-v0`. The runtime smoke and RSL-RL config discovery remain blocked until WSL command execution is available. This remains an engineering port, not a strict reproduction.

@@ -71,3 +71,6 @@ classified as passed with controlled termination. Clean close remains unresolved
 The P6.4 official Cartpole smoke and AllGaits-Go2 RL env smoke both completed their bounded work, but Isaac telemetry helper processes could remain after the runtime command. P6.4 cleaned only the exact telemetry PIDs produced by the smoke runs and did not kill unrelated processes.
 
 The AllGaits-Go2 RL env child still did not return from `simulation_app.close()`. The parent process group termination policy remains required.
+# P6.4.1 Follow-On
+
+P6.4.1 keeps parent/child isolation for DirectRLEnv reset/step. Because WSL command execution was unavailable, no new Isaac child was launched and no close-hang behavior was exercised in this run.

@@ -2,6 +2,21 @@
 
 This repository is the reproducibility workspace for "AllGaits: Learning All Quadruped Gaits and Transitions".
 
+## Current P6.4.1 Status
+
+P6.4.1 added the first trainer-compatible AllGaits-Go2 env integration scaffold for `AllGaits-Go2-RL-Smoke-v0`.
+
+- Branch: `repro/p6-4-1-trainer-compatible-env-integration-safe`.
+- Env type: Isaac Lab `DirectRLEnv` source skeleton.
+- Registration: Gymnasium string entry points for env cfg and RSL-RL cfg.
+- Action: unchanged `a=[mu, omega] in R^8`.
+- Static trainer env smoke: passed.
+- RSL-RL config discovery: skipped because WSL command execution was unavailable.
+- Trainer-compatible reset/step smoke: skipped because WSL command execution was unavailable.
+- P6.5 small controlled training: not started and still requires separate explicit approval.
+
+No training, PPO update, micro-training, checkpoint, video, performance claim, convergence claim, gait learning claim, COT claim, paper reproduction claim, strict reproduction claim, real robot safety claim, or real robot control is included.
+
 ## Current P6.4 Status
 
 P6.4 completed the trainer backend and small controlled RL smoke gates for the Isaac Lab + Go2 engineering port.

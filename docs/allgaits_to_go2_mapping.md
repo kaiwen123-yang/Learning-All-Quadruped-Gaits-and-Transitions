@@ -106,3 +106,6 @@ P6.4 keeps the same leg and joint mapping:
 - AllGaits `HL -> Go2 RL`
 
 The required raw movable joint reorder remains `[3, 4, 5, 0, 1, 2, 9, 10, 11, 6, 7, 8]`.
+# P6.4.1 Follow-On
+
+The trainer-compatible source skeleton preserves the established mapping: `FR->FR`, `FL->FL`, `HR->RR`, `HL->RL`, with required raw movable joint reorder `[3, 4, 5, 0, 1, 2, 9, 10, 11, 6, 7, 8]`.

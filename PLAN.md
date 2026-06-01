@@ -2,6 +2,13 @@
 
 ## P6.4 Trainer Backend And Small RL Smoke
 
+- P6.4.1 trainer-compatible env integration: `partial_done_static_validated_runtime_blocked_wsl_exec_unavailable`.
+- P6.4.1 DirectRLEnv compatibility: `done_api_clear_direct_rl_env`.
+- P6.4.1 RSL-RL config discovery: `skipped_wsl_execution_unavailable`.
+- P6.4.1 trainer-compatible env reset/step: `skipped_wsl_execution_unavailable`.
+- P6.5 small controlled training: `not_started`, requires separate explicit approval.
+- P6.4.1 note: this only adds trainer-compatible reset/step integration scaffolding and static checks. It does not prove training, locomotion, gait learning, COT, or paper results.
+
 - P3 strict Isaac Gym: `blocked_on_torch_sm120`.
 - P3.2 strict Go1/legged_gym integration: `cancelled/no_go`.
 - P4 Isaac Lab engineering port: `in_progress`.
