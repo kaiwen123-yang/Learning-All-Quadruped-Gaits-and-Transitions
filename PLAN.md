@@ -2,43 +2,21 @@
 
 ## P6.4 Trainer Backend And Small RL Smoke
 
-- P6.4.1 trainer-compatible env integration: `partial_static_passed_runtime_config_discovery_failed`.
-- P6.4.1 DirectRLEnv compatibility: `done_api_clear_direct_rl_env`.
-- P6.4.1 RSL-RL config discovery: `failed_missing_warp_entry_point_import`.
+- P6.4 trainer backend gate: `done_rsl_rl_available`.
+- P6.4 official training stack smoke: `passed_cartpole_direct_cpu_1env_1iter`.
+- P6.4 AllGaits-Go2 RL env reset/step smoke: `done`.
+- P6.4 AllGaits-Go2 micro-training smoke: `skipped_task_registration_unclear`.
+- P6.4.1 trainer-compatible env integration: `partial_runtime_blocked_after_warp_fix_missing_pxr`.
+- P6.4.1 RSL-RL config discovery: `failed_after_warp_fix_missing_pxr`.
 - P6.4.1 trainer-compatible env reset/step: `skipped_rsl_rl_config_discovery_failed`.
+- P6.4.2 warp import / RSL-RL config compatibility: `partial_warp_fixed_next_blocker_missing_pxr`.
 - P6.5 readiness: `not_ready`.
 - P6.5 small controlled training: `not_started`, requires separate explicit approval.
 - P6.paper-scale training: `forbidden_current_hardware_policy`.
 - Performance claims: `forbidden_until_real_training_and_evaluation`.
 - Real robot deployment: `forbidden_until_separate_safety_plan_and_user_approval`.
-- P6.4.1 note: this only proves static trainer-compatible integration and exposes a runtime config discovery blocker. It does not prove training. It does not prove locomotion. It does not prove gait learning. It does not reproduce paper results. P6.5 still requires separate approval.
 
-- P3 strict Isaac Gym: `blocked_on_torch_sm120`.
-- P3.2 strict Go1/legged_gym integration: `cancelled/no_go`.
-- P4 Isaac Lab engineering port: `in_progress`.
-- P4.3 Isaac-based Go2 import/USD smoke: `passed_cpu_parent_child_one_step`.
-- P5 AllGaits CPG-to-IsaacLab task design: `done`.
-- P5 adapter skeleton: `done`.
-- P5 CPG adapter dry-run: `done`.
-- P5.1 Go2 asset reset/step smoke: `done`.
-- P6.1 task registration gate: `done_static_metadata_only`.
-- P6.1 trainer backend gate: `updated_by_p6_4_rsl_rl_installed`.
-- P6.2 IK/PD command path design: `done`.
-- P6.2 Go2 joint target smoke: `done`.
-- P6.3 AllGaits-Go2 commanded reset/step: `passed_all_9_gait_snapshots`.
-- P6.4 trainer backend gate: `done`.
-- P6.4 official training stack smoke: `done`.
-- P6.4 AllGaits-Go2 RL task skeleton: `done`.
-- P6.4 AllGaits-Go2 RL env reset/step smoke: `done`.
-- P6.4 AllGaits-Go2 micro-training smoke: `skipped_task_registration_unclear`.
-- P6.5 small controlled training: `not_started`, requires separate explicit approval.
-- P6.paper-scale training: `forbidden_current_hardware_policy`.
-- Performance claims: `forbidden_until_real_training_and_evaluation`.
-- Real robot deployment: `forbidden_until_separate_safety_plan_and_user_approval`.
-
-P6.4 official training stack smoke only proves the RSL-RL Isaac Lab training stack can start on `Isaac-Cartpole-Direct-v0` with CPU, one environment, and one iteration. It does not prove AllGaits, Go2, or paper results.
-
-P6.4 AllGaits-Go2 reset/step smoke only proves the static/runtime skeleton can spawn, reset, apply a bounded trot joint-position target, step 20 times, and compute finite observation/reward/termination fields. It does not prove locomotion, gait learning, COT, convergence, or paper reproduction.
+P6.4.2 only proves that the previous `warp` import blocker was metadata-confirmed and repaired inside the conda env. It does not prove trainer-compatible config discovery, because discovery now fails on missing `pxr`. It does not prove training. It does not prove locomotion. It does not prove gait learning. It does not reproduce paper results. P6.5 still requires separate approval.
 
 ## P4.3 Isaac-Based Go2 Import/USD Smoke CPU-Only Parent/Child Gate
 

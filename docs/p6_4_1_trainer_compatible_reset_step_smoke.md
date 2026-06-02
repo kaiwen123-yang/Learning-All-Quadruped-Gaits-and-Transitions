@@ -1,11 +1,6 @@
 # P6.4.1 Trainer Compatible Reset Step Smoke
 
-Status on 2026-06-02: `skipped_rsl_rl_config_discovery_failed`.
-
-Scripts added earlier:
-
-- `scripts/run_trainer_compatible_env_smoke_child.py`
-- `scripts/run_trainer_compatible_env_smoke_parent.py`
+Status after P6.4.2 on 2026-06-02: `skipped_rsl_rl_config_discovery_failed_missing_pxr`.
 
 The intended runtime smoke:
 
@@ -20,11 +15,11 @@ The intended runtime smoke:
 - writes JSON before close
 - uses parent/child timeout cleanup
 
-Runtime resume result:
+P6.4.2 result:
 
 - Attempted: `false`.
-- Reason: RSL-RL config discovery failed first.
-- Blocking failure: env cfg and agent cfg entry point imports raised `ModuleNotFoundError: No module named 'warp'`.
+- Reason: RSL-RL config discovery failed after the warp fix.
+- Blocking failure: env cfg and agent cfg entry point imports now raise `ModuleNotFoundError: No module named 'pxr'`.
 - Child process started: `false`.
 - Step count completed: `0`.
 - Observation finite: not evaluated.
@@ -37,6 +32,7 @@ No training, optimizer, PPO update, checkpoint, video, or real robot control was
 Workspace evidence:
 
 - `reports/p6_4_1/trainer_compatible_env_smoke_result.json`
-- `logs/p6_4_1_resume/rsl_rl_config_discovery_smoke_resume.log`
+- `logs/p6_4_2/rsl_rl_config_discovery_after_warp_fix.log`
+- `reports/p6_4_2/rsl_rl_config_discovery_after_warp_fix_traceback.md`
 
-Next gate: do not run this reset/step smoke again until RSL-RL config discovery is fixed or a later report explicitly justifies why reset/step no longer depends on that discovery gate.
+Next gate: do not run this reset/step smoke again until RSL-RL config discovery passes.

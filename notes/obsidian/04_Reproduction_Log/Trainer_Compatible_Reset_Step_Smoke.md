@@ -5,18 +5,17 @@ updated: 2026-06-02
 tags:
   - allgaits
   - p6_4_1
+  - p6_4_2
   - isaaclab
   - go2
   - smoke
-source: P6_4_1_RUNTIME_RESUME_AFTER_WSL_RECOVERY
+source: LONGRUN_P6_4_2_WARP_IMPORT_AND_RSL_RL_CONFIG_COMPATIBILITY_SAFE
 status: skipped
 ---
 
 # Trainer Compatible Reset Step Smoke
 
-The intended smoke would instantiate `AllGaits-Go2-RL-Smoke-v0`, reset the env, apply the bounded trot action, and step at most 20 times under CPU-only parent/child isolation.
-
-It was not run on 2026-06-02 because [[RSL_RL_Config_Discovery_Smoke]] failed first on `ModuleNotFoundError: No module named 'warp'`.
+This smoke was skipped in P6.4.2 because [[RSL_RL_Config_Discovery_Smoke]] failed after the Warp fix on `ModuleNotFoundError: No module named 'pxr'`.
 
 Recorded result:
 - attempted: `false`
@@ -27,4 +26,4 @@ Recorded result:
 - no training update: `true`
 - checkpoint created: `false`
 
-This smoke remains pending behind the RSL-RL config compatibility blocker. It is not training, not locomotion evidence, and not real robot safety evidence.
+It remains pending behind the config discovery blocker. This is not training, not locomotion evidence, and not real robot safety evidence.

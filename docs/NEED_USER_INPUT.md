@@ -1,5 +1,15 @@
 # Need User Input
 
+## P6.4.2 Next Input
+
+No P6.5 approval is requested from this partial gate.
+
+P6.4.2 fixed the metadata-confirmed missing `warp` dependency by installing `warp-lang==1.14.0` inside `allgaits-isaaclab-py311` only. `import warp` now passes. RSL-RL config discovery still fails because env cfg and agent cfg entry point imports now raise `ModuleNotFoundError: No module named 'pxr'`.
+
+Next technical decision: authorize a separate RSL-RL entry point compatibility / `pxr` dependency metadata investigation gate. Do not install `pxr` providers or repair broader Isaac Lab dependencies without a new local metadata-confirmed decision report.
+
+Do not authorize P6.5, micro-training, PPO update, checkpoint creation, performance claims, COT claims, paper reproduction claims, or real robot deployment from this result.
+
 ## P6.4.1 Runtime Resume Next Input
 
 No P6.5 approval is requested from this failed runtime resume gate.

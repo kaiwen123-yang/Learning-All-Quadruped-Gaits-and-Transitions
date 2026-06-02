@@ -2,6 +2,20 @@
 
 This repository is the reproducibility workspace for "AllGaits: Learning All Quadruped Gaits and Transitions".
 
+## Current P6.4.2 Status
+
+P6.4.2 fixed the previous P6.4.1 missing `warp` import blocker for RSL-RL config discovery, but did not complete the runtime gates.
+
+- Branch: `repro/p6-4-2-warp-import-rsl-rl-config-safe`.
+- Fix path: metadata-confirmed `warp-lang` dependency install inside `allgaits-isaaclab-py311` only.
+- Installed package: `warp-lang==1.14.0`.
+- `import warp`: passed.
+- RSL-RL config discovery after warp fix: failed on `ModuleNotFoundError: No module named 'pxr'`.
+- Trainer-compatible reset/step smoke: skipped because config discovery failed.
+- P6.5 readiness: `not_ready`.
+
+No training, PPO update, micro-training, checkpoint, video, performance claim, convergence claim, gait learning claim, COT claim, paper reproduction claim, strict reproduction claim, real robot safety claim, or real robot control is included.
+
 ## Current P6.4.1 Status
 
 P6.4.1 added the first trainer-compatible AllGaits-Go2 env integration scaffold for `AllGaits-Go2-RL-Smoke-v0`.

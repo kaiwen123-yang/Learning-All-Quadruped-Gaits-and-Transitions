@@ -140,6 +140,17 @@ Related: [[IsaacLab_Engineering_Port_Route]] [[IsaacGym_Strict_Route_Final_Decis
 - [[No_Training_Boundary]]: active.
 - [[Issue_20260602_1208_p6_4_1_runtime_resume_rsl_rl_warp_missing]]: open.
 
+
+
+## P6.4.2 Warp Import / RSL-RL Config Compatibility
+
+- [[P6_4_2_Warp_Import_RSL_RL_Config_Gate]]: partial, `warp` fixed, config discovery blocked on missing `pxr`.
+- [[Warp_Dependency_Metadata_Audit]]: `warp-lang` confirmed and installed in conda env only.
+- [[RSL_RL_Config_Discovery_Smoke]]: failed after warp fix on missing `pxr`.
+- [[Trainer_Compatible_Reset_Step_Smoke]]: skipped because discovery failed.
+- [[P6_5_Readiness_Decision]]: not ready.
+- [[Issue_20260602_1246_p6_4_2_rsl_rl_config_discovery_missing_pxr]]: open.
+
 ## Issue 绱㈠紩
 
 - [[Issue_20260530_1520_wsl_parallel_timeout]]

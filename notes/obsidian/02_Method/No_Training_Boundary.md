@@ -35,3 +35,7 @@ Forbidden in this boundary:
 P6.5 remains a separate approval gate. Passing a reset/step smoke would only prove trainer-compatible reset/step integration; it would not prove training, locomotion, gait learning, COT, or paper results.
 
 Related: [[No_Performance_Claim_Boundary]], [[PPO_Training_Setup]], [[Sim_to_Real_Boundary]], [[P6_4_1_Trainer_Compatible_Env_Integration]].
+
+## P6.4.2 Warp Import
+
+P6.4.2 is covered by this no-training boundary. The only dependency repair allowed was metadata-confirmed `warp-lang` inside the conda env. P6.5 remains separate and unauthorized.

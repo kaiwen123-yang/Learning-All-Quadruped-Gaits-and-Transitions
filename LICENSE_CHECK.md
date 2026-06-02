@@ -106,3 +106,7 @@ USD/DAE files, checkpoints, videos, or trainer backend packages.
 P6.4 installed `rsl-rl-lib==3.1.2` and `onnxscript>=0.5` only inside the existing `allgaits-isaaclab-py311` conda environment, based on local Isaac Lab metadata. No third-party source code, Go2 assets, USD/DAE files, Isaac Lab external repository content, checkpoints, videos, run artifacts, or trainer outputs are intended to be committed.
 
 Official Cartpole smoke outputs remain under ignored Isaac Lab/workspace paths. AllGaits-Go2 micro-training was skipped, so no AllGaits checkpoint was produced.
+
+## P6.4.2 Warp Dependency Note
+
+P6.4.2 installed `warp-lang==1.14.0` inside the local `allgaits-isaaclab-py311` conda environment after local Isaac Lab metadata confirmed `warp-lang` as a required dependency. No vendored wheel, package cache, or external dependency artifact is committed to this repository. Review the package license from the installed environment or upstream package metadata before any redistribution decision.

@@ -1,5 +1,18 @@
 # Reproduce
 
+## P6.4.2 Warp Import RSL-RL Config Compatibility
+
+This gate is not training. It only audits and repairs the metadata-confirmed `warp` import blocker, then reruns RSL-RL config discovery.
+
+Current result:
+
+- `warp-lang==1.14.0` installed inside `allgaits-isaaclab-py311` only after `reports/p6_4_2/warp_dependency_install_decision.md`.
+- `import warp`: passed.
+- `python3 scripts/test_rsl_rl_config_discovery_smoke.py`: failed after the warp fix on `ModuleNotFoundError: No module named 'pxr'`.
+- `scripts/run_trainer_compatible_env_smoke_parent.py`: not run because config discovery failed.
+
+Do not run P6.5, micro-training, `runner.learn`, PPO update, or checkpoint creation from this gate.
+
 ## P6.4.1 Trainer-Compatible Env Integration
 
 Use only after WSL command execution is healthy. The 2026-06-02 runtime resume confirmed WSL execution is healthy, but RSL-RL config discovery currently fails on `ModuleNotFoundError: No module named 'warp'`:

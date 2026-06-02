@@ -232,3 +232,10 @@ This log is appended by `scripts/sync_workspace.sh`.
 - Synced top-level docs to `/home/kaiwen/allgaits_workspace/repo_mirror`.
 - Synced repository Obsidian seed notes to `/mnt/c/Users/ykw/Desktop/泛源定位与组合导航/Learning-All-Quadruped-Gaits-and-Transitions/notes/obsidian`.
 - Log: `/home/kaiwen/allgaits_workspace/logs/sync_workspace.log`.
+
+## 2026-06-02T12:50:27+08:00
+
+- Synced `docs/` to `/home/kaiwen/allgaits_workspace/docs_mirror`.
+- Synced top-level docs to `/home/kaiwen/allgaits_workspace/repo_mirror`.
+- Synced repository Obsidian seed notes to `/mnt/c/Users/ykw/Desktop/泛源定位与组合导航/Learning-All-Quadruped-Gaits-and-Transitions/notes/obsidian`.
+- Log: `/home/kaiwen/allgaits_workspace/logs/sync_workspace.log`.

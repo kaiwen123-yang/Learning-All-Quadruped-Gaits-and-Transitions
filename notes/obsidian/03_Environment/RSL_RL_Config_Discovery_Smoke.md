@@ -5,26 +5,26 @@ updated: 2026-06-02
 tags:
   - allgaits
   - p6_4_1
+  - p6_4_2
   - rsl_rl
   - isaaclab
   - blocker
-source: P6_4_1_RUNTIME_RESUME_AFTER_WSL_RECOVERY
-status: failed
+source: LONGRUN_P6_4_2_WARP_IMPORT_AND_RSL_RL_CONFIG_COMPATIBILITY_SAFE
+status: failed_after_warp_fix
 ---
 
 # RSL-RL Config Discovery Smoke
 
-The runtime resume gate ran `scripts/test_rsl_rl_config_discovery_smoke.py` in `allgaits-isaaclab-py311`.
+P6.4.2 fixed the previous missing `warp` blocker from this smoke by installing `warp-lang==1.14.0` after local metadata confirmation. `import warp` now passes.
 
-Results:
-- WSL command execution: restored.
-- Isaac Lab import: passed.
-- Torch smoke: passed with Torch `2.7.0+cu128`, CUDA `12.8`, capability `[12, 0]`.
-- `rsl_rl`: importable through `rsl-rl-lib==3.1.2`.
-- Gymnasium spec for `AllGaits-Go2-RL-Smoke-v0`: available.
-- Env cfg import: failed, `ModuleNotFoundError: No module named 'warp'`.
-- Agent cfg import: failed, `ModuleNotFoundError: No module named 'warp'`.
+After the fix, the smoke still failed:
+- env cfg import: `ModuleNotFoundError: No module named 'pxr'`
+- agent cfg import: `ModuleNotFoundError: No module named 'pxr'`
+- training loop: not run
+- optimizer: not run
+- PPO update: not run
+- checkpoint: not created
 
-The smoke did not call `train.py`, instantiate `OnPolicyRunner`, run PPO, create a checkpoint, or train. The next gate is a config compatibility fix for the missing `warp` import path, not [[PPO_Training_Setup]].
+The next gate is a separate RSL-RL entry point compatibility / `pxr` dependency metadata investigation. Do not install a `pxr` provider without a new decision report.
 
-Related: [[P6_4_1_Trainer_Compatible_Env_Integration]], [[Trainer_Compatible_Reset_Step_Smoke]], [[No_Training_Boundary]], [[IsaacLab_Resolver_Conflicts]].
+Related: [[Warp_Dependency_Metadata_Audit]], [[Trainer_Compatible_Reset_Step_Smoke]], [[No_Training_Boundary]].

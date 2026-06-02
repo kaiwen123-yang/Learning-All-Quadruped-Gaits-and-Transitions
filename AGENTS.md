@@ -79,6 +79,10 @@ scripts/sync_workspace.sh
 
 Do not install dependencies without explicit user confirmation. First-stage work is read-only environment audit plus minimal math/code reproduction. Do not install Isaac Gym, Isaac Lab, system packages, or CUDA changes in P0/P2.
 
+## P6.4.2 Runtime Rule
+
+P6.4.2 may install only a local-metadata-confirmed Warp dependency inside `allgaits-isaaclab-py311`, after a decision report. The approved repair was `python -m pip install "warp-lang"`, with no `-U`, no `packaging` repair, no `psutil` repair, and no broad dependency repair. If RSL-RL config discovery fails after the Warp fix, do not run trainer-compatible reset/step. P6.5 remains unauthorized.
+
 ## P6.4.1 Runtime Rule
 
 P6.4.1 trainer-compatible env work may add static source scaffolding and no-training smoke scripts. Runtime execution must stay CPU-only, parent/child isolated, one env, at most 20 steps, with no optimizer, no PPO update, no checkpoint, no video, and no real robot control. If WSL execution is unavailable, record the blocker and do not claim runtime success. If RSL-RL config discovery fails, do not run the trainer-compatible reset/step smoke unless a later report explicitly justifies independence from that discovery gate.

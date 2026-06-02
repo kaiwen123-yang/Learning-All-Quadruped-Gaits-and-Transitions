@@ -1,5 +1,18 @@
 # Issues Log
 
+## Issue_20260602_1246_p6_4_2_rsl_rl_config_discovery_missing_pxr
+
+- Status: open
+- Area: P6.4.2 RSL-RL config discovery after warp fix
+- Symptom: `warp-lang==1.14.0` was installed after local metadata confirmation and `import warp` passed, but RSL-RL config discovery still failed when importing env cfg and agent cfg entry points.
+- Error text: `ModuleNotFoundError: No module named 'pxr'`
+- Trigger: `python3 scripts/test_rsl_rl_config_discovery_smoke.py` in `allgaits-isaaclab-py311` after the warp fix.
+- Evidence: `reports/p6_4_2/rsl_rl_config_discovery_after_warp_fix_traceback.md` and `logs/p6_4_2/rsl_rl_config_discovery_after_warp_fix.log`.
+- Initial judgement: P6.4.2 fixed the metadata-confirmed `warp` blocker but exposed a new entry point import blocker. This is not a training failure.
+- Resolution: not resolved in this round. No non-warp dependency install, broad repair, `packaging` repair, `psutil` repair, PPO update, micro-training, checkpoint, or real robot control was performed.
+- Next action: separate RSL-RL entry point compatibility / `pxr` dependency metadata investigation gate.
+- Obsidian note: `05_Issues/Issue_20260602_1246_p6_4_2_rsl_rl_config_discovery_missing_pxr.md`
+
 ## Issue_20260602_1208_p6_4_1_runtime_resume_rsl_rl_warp_missing
 
 - Status: open

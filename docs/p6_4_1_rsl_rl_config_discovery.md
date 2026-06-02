@@ -1,6 +1,6 @@
 # P6.4.1 RSL-RL Config Discovery
 
-Status on 2026-06-02: `failed_config_entry_point_import_missing_warp`.
+Status after P6.4.2 on 2026-06-02: `failed_after_warp_fix_missing_pxr`.
 
 The P6.4.1 source tree includes an RSL-RL runner config skeleton:
 
@@ -13,30 +13,35 @@ The P6.4.1 source tree includes an RSL-RL runner config skeleton:
 - `obs_groups = {"policy": ["policy"], "critic": ["policy"]}`
 - `resume = False`
 
-Runtime resume results:
+P6.4.2 fixed the previous missing `warp` blocker:
 
-- WSL command execution: restored.
+- `warp` missing reproduced: yes.
+- Local metadata provider: `warp-lang`.
+- Installed `warp-lang==1.14.0` in `allgaits-isaaclab-py311` only.
+- `import warp`: passed after install.
+
+RSL-RL config discovery after the warp fix:
+
 - `rsl_rl`: importable.
 - `rsl-rl-lib`: `3.1.2`.
 - `isaaclab_rl`: importable.
 - Isaac Lab RSL-RL `train.py`: present.
 - Gymnasium registration for `AllGaits-Go2-RL-Smoke-v0`: available.
-- Env cfg entry point: registered but not importable.
-- Agent cfg entry point: registered but not importable.
+- Env cfg entry point: failed on `ModuleNotFoundError: No module named 'pxr'`.
+- Agent cfg entry point: failed on `ModuleNotFoundError: No module named 'pxr'`.
+- Training loop run: `false`.
+- Optimizer run: `false`.
+- PPO update run: `false`.
+- Checkpoint created: `false`.
 
-Failure details:
-
-- `env_cfg_import_failed:ModuleNotFoundError:No module named 'warp'`
-- `agent_cfg_import_failed:ModuleNotFoundError:No module named 'warp'`
-
-Because entry point imports failed, the smoke could not validate `num_envs <= 1`, `max_iterations <= 1`, `device=cpu`, or observation groups from instantiated cfg objects. The metadata fallback still records the intended no-training hard limits, but this does not satisfy the runtime discovery gate.
-
-The discovery script `scripts/test_rsl_rl_config_discovery_smoke.py` is intentionally no-training. It did not call `train.py`, instantiate `OnPolicyRunner`, call `runner.learn`, create checkpoints, run PPO, or train.
+Because entry point imports still fail, the smoke cannot validate instantiated `num_envs`, `device`, `max_iterations`, or obs groups from live cfg objects. The metadata fallback remains no-training evidence only; it does not satisfy the runtime discovery gate.
 
 Workspace evidence:
 
 - `reports/p6_4_1/rsl_rl_config_discovery_smoke.json`
 - `reports/p6_4_1/rsl_rl_config_discovery_smoke.md`
-- `logs/p6_4_1_resume/rsl_rl_config_discovery_smoke_resume.log`
+- `reports/p6_4_2/rsl_rl_config_discovery_after_warp_fix.md`
+- `reports/p6_4_2/rsl_rl_config_discovery_after_warp_fix_traceback.md`
+- `logs/p6_4_2/rsl_rl_config_discovery_after_warp_fix.log`
 
-Next gate: fix RSL-RL config compatibility for the missing `warp` import path. Do not repair packages or install `warp-lang` without separate explicit approval.
+Next gate: investigate RSL-RL entry point compatibility and the missing `pxr` dependency path. Do not install or repair `pxr` providers without a separate metadata-confirmed decision gate.
