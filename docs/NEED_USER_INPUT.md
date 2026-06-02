@@ -1,5 +1,15 @@
 # Need User Input
 
+## P6.4.1 Runtime Resume Next Input
+
+No P6.5 approval is requested from this failed runtime resume gate.
+
+WSL command execution is restored, and the static/core validation plus Isaac Lab import/Torch smoke passed. `rsl_rl` is available through `rsl-rl-lib==3.1.2`. However, RSL-RL config discovery failed because the registered env cfg and agent cfg entry point imports raised `ModuleNotFoundError: No module named 'warp'`.
+
+Next technical decision: authorize a focused RSL-RL config compatibility fix for the missing `warp` import path. If that fix requires dependency repair or installing `warp-lang`, it must be a separate explicit approval because this run forbids package installation and repair.
+
+Do not authorize P6.5, micro-training, PPO update, checkpoint creation, performance claims, COT claims, paper reproduction claims, or real robot deployment from this result.
+
 ## P6.4 Next User Decision
 
 P6.4 completed the trainer backend gate, official RSL-RL Cartpole smoke, AllGaits-Go2 RL task skeleton, static smoke, and RL reset/step smoke. AllGaits-Go2 micro-training was skipped because the task is not yet a trainer-compatible Isaac Lab `DirectRLEnv` registration.

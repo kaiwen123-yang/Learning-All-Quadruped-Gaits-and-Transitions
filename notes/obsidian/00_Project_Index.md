@@ -1,4 +1,4 @@
-﻿---
+---
 title: AllGaits Project Index
 created: 2026-05-30T15:35:00+08:00
 updated: 2026-05-31T00:45:00+08:00
@@ -129,6 +129,16 @@ Related: [[IsaacLab_Engineering_Port_Route]] [[IsaacGym_Strict_Route_Final_Decis
 - [[Go2_URDF_Asset_Audit]]
 - [[Go2_URDF_Normalization]]
 - [[Go2_URDF_Import_Smoke]]
+
+
+
+## P6.4.1 Runtime Resume
+
+- [[P6_4_1_Trainer_Compatible_Env_Integration]]: partial, static passed, runtime config discovery failed.
+- [[RSL_RL_Config_Discovery_Smoke]]: failed on missing `warp` during env cfg and agent cfg entry point imports.
+- [[Trainer_Compatible_Reset_Step_Smoke]]: skipped because config discovery failed first.
+- [[No_Training_Boundary]]: active.
+- [[Issue_20260602_1208_p6_4_1_runtime_resume_rsl_rl_warp_missing]]: open.
 
 ## Issue 绱㈠紩
 

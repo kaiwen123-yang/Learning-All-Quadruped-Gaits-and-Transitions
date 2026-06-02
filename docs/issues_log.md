@@ -1,5 +1,18 @@
 # Issues Log
 
+## Issue_20260602_1208_p6_4_1_runtime_resume_rsl_rl_warp_missing
+
+- Status: open
+- Area: P6.4.1 RSL-RL config discovery / trainer-compatible env runtime gate
+- Symptom: WSL command execution recovered, Isaac Lab import passed, Torch smoke passed, and `rsl_rl` imported, but RSL-RL config discovery failed when importing the registered env cfg and agent cfg entry points.
+- Error text: `ModuleNotFoundError: No module named 'warp'`
+- Trigger: `python3 scripts/test_rsl_rl_config_discovery_smoke.py` in `allgaits-isaaclab-py311`.
+- Evidence: `reports/p6_4_1/rsl_rl_config_discovery_smoke.json` and `logs/p6_4_1_resume/rsl_rl_config_discovery_smoke_resume.log`.
+- Initial judgement: this is a config compatibility/runtime dependency blocker, not a training failure. The trainer-compatible reset/step smoke was skipped because discovery failed first.
+- Resolution: not resolved in this round. No package install, package repair, `warp-lang` install, `packaging` repair, `psutil` repair, PPO update, micro-training, checkpoint, or real robot control was performed.
+- Next action: RSL-RL config compatibility fix for the missing `warp` import path, under a separate approved gate if package repair is required.
+- Obsidian note: `05_Issues/Issue_20260602_1208_p6_4_1_runtime_resume_rsl_rl_warp_missing.md`
+
 ## Issue_20260601_1020_p6_4_micro_training_skipped_static_task
 
 - Status: open

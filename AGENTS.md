@@ -40,7 +40,7 @@ Every encountered error must get an issue note in `05_Issues/` and an entry in `
 
 ## Git Rules
 
-Work on the active reproduction branch, never directly on `main`. For P6.4.1 the branch is `repro/p6-4-1-trainer-compatible-env-integration-safe`. Commit types:
+Work on the active reproduction branch, never directly on `main`. For the P6.4.1 runtime resume the branch is `repro/p6-4-1-runtime-resume-after-wsl-recovery`. Commit types:
 
 - `docs:` documentation, notes, plans
 - `chore:` engineering structure and path configuration
@@ -81,7 +81,7 @@ Do not install dependencies without explicit user confirmation. First-stage work
 
 ## P6.4.1 Runtime Rule
 
-P6.4.1 trainer-compatible env work may add static source scaffolding and no-training smoke scripts. Runtime execution must stay CPU-only, parent/child isolated, one env, at most 20 steps, with no optimizer, no PPO update, no checkpoint, no video, and no real robot control. If WSL execution is unavailable, record the blocker and do not claim runtime success.
+P6.4.1 trainer-compatible env work may add static source scaffolding and no-training smoke scripts. Runtime execution must stay CPU-only, parent/child isolated, one env, at most 20 steps, with no optimizer, no PPO update, no checkpoint, no video, and no real robot control. If WSL execution is unavailable, record the blocker and do not claim runtime success. If RSL-RL config discovery fails, do not run the trainer-compatible reset/step smoke unless a later report explicitly justifies independence from that discovery gate.
 
 ## P4.3 Runtime Boundary
 

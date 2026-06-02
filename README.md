@@ -6,13 +6,16 @@ This repository is the reproducibility workspace for "AllGaits: Learning All Qua
 
 P6.4.1 added the first trainer-compatible AllGaits-Go2 env integration scaffold for `AllGaits-Go2-RL-Smoke-v0`.
 
-- Branch: `repro/p6-4-1-trainer-compatible-env-integration-safe`.
+- Branch: `repro/p6-4-1-runtime-resume-after-wsl-recovery`.
 - Env type: Isaac Lab `DirectRLEnv` source skeleton.
 - Registration: Gymnasium string entry points for env cfg and RSL-RL cfg.
 - Action: unchanged `a=[mu, omega] in R^8`.
 - Static trainer env smoke: passed.
-- RSL-RL config discovery: skipped because WSL command execution was unavailable.
-- Trainer-compatible reset/step smoke: skipped because WSL command execution was unavailable.
+- WSL command execution: restored for this resume gate.
+- Isaac Lab import and Torch smoke: passed in `allgaits-isaaclab-py311`.
+- RSL-RL config discovery: attempted and failed because env cfg and agent cfg entry point imports raised `ModuleNotFoundError: No module named 'warp'`.
+- Trainer-compatible reset/step smoke: skipped because RSL-RL config discovery failed first.
+- P6.5 readiness: `not_ready`.
 - P6.5 small controlled training: not started and still requires separate explicit approval.
 
 No training, PPO update, micro-training, checkpoint, video, performance claim, convergence claim, gait learning claim, COT claim, paper reproduction claim, strict reproduction claim, real robot safety claim, or real robot control is included.

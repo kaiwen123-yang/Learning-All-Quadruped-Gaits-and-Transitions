@@ -2,12 +2,16 @@
 
 ## P6.4 Trainer Backend And Small RL Smoke
 
-- P6.4.1 trainer-compatible env integration: `partial_done_static_validated_runtime_blocked_wsl_exec_unavailable`.
+- P6.4.1 trainer-compatible env integration: `partial_static_passed_runtime_config_discovery_failed`.
 - P6.4.1 DirectRLEnv compatibility: `done_api_clear_direct_rl_env`.
-- P6.4.1 RSL-RL config discovery: `skipped_wsl_execution_unavailable`.
-- P6.4.1 trainer-compatible env reset/step: `skipped_wsl_execution_unavailable`.
+- P6.4.1 RSL-RL config discovery: `failed_missing_warp_entry_point_import`.
+- P6.4.1 trainer-compatible env reset/step: `skipped_rsl_rl_config_discovery_failed`.
+- P6.5 readiness: `not_ready`.
 - P6.5 small controlled training: `not_started`, requires separate explicit approval.
-- P6.4.1 note: this only adds trainer-compatible reset/step integration scaffolding and static checks. It does not prove training, locomotion, gait learning, COT, or paper results.
+- P6.paper-scale training: `forbidden_current_hardware_policy`.
+- Performance claims: `forbidden_until_real_training_and_evaluation`.
+- Real robot deployment: `forbidden_until_separate_safety_plan_and_user_approval`.
+- P6.4.1 note: this only proves static trainer-compatible integration and exposes a runtime config discovery blocker. It does not prove training. It does not prove locomotion. It does not prove gait learning. It does not reproduce paper results. P6.5 still requires separate approval.
 
 - P3 strict Isaac Gym: `blocked_on_torch_sm120`.
 - P3.2 strict Go1/legged_gym integration: `cancelled/no_go`.

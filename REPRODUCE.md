@@ -2,7 +2,7 @@
 
 ## P6.4.1 Trainer-Compatible Env Integration
 
-Use only after WSL command execution is healthy:
+Use only after WSL command execution is healthy. The 2026-06-02 runtime resume confirmed WSL execution is healthy, but RSL-RL config discovery currently fails on `ModuleNotFoundError: No module named 'warp'`:
 
 ```bash
 export REPO_ROOT=/home/kaiwen/code/Learning-All-Quadruped-Gaits-and-Transitions
@@ -42,6 +42,13 @@ python scripts/run_trainer_compatible_env_smoke_parent.py \
 ```
 
 Do not run P6.5, micro-training, `runner.learn`, PPO update, or checkpoint creation from this gate.
+
+
+Current P6.4.1 resume status:
+
+- `python3 scripts/test_rsl_rl_config_discovery_smoke.py`: failed on missing `warp` during env cfg and agent cfg entry point imports.
+- `scripts/run_trainer_compatible_env_smoke_parent.py`: not run because config discovery failed first.
+- Next gate: RSL-RL config compatibility fix, not training.
 
 ## P6.4 Trainer Backend And RL Smoke
 
