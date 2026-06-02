@@ -1,6 +1,6 @@
 # P6.4.1 RSL-RL Config Discovery
 
-Status after P6.4.2 on 2026-06-02: `failed_after_warp_fix_missing_pxr`.
+Status after P6.4.3 on 2026-06-02: `failed_missing_pxr_provider_not_metadata_confirmed`.
 
 The P6.4.1 source tree includes an RSL-RL runner config skeleton:
 
@@ -34,6 +34,16 @@ RSL-RL config discovery after the warp fix:
 - PPO update run: `false`.
 - Checkpoint created: `false`.
 
+P6.4.3 pxr audit:
+
+- system Python `pxr.Usd` / `pxr.UsdGeom`: failed.
+- direct conda Python `pxr.Usd` / `pxr.UsdGeom`: failed.
+- `isaaclab.sh -p` import-only `pxr.Usd` / `pxr.UsdGeom`: failed.
+- Local metadata-confirmed pxr provider/package/constraint: none.
+- Safe install allowed: `false`.
+- Fix path used: `blocked`.
+- After-fix discovery rerun: skipped because no safe fix path existed.
+
 Because entry point imports still fail, the smoke cannot validate instantiated `num_envs`, `device`, `max_iterations`, or obs groups from live cfg objects. The metadata fallback remains no-training evidence only; it does not satisfy the runtime discovery gate.
 
 Workspace evidence:
@@ -44,4 +54,4 @@ Workspace evidence:
 - `reports/p6_4_2/rsl_rl_config_discovery_after_warp_fix_traceback.md`
 - `logs/p6_4_2/rsl_rl_config_discovery_after_warp_fix.log`
 
-Next gate: investigate RSL-RL entry point compatibility and the missing `pxr` dependency path. Do not install or repair `pxr` providers without a separate metadata-confirmed decision gate.
+Next gate: investigate local Isaac Sim pxr provider or AppLauncher bootstrap path. Do not install or repair `pxr` providers without a separate metadata-confirmed decision gate.

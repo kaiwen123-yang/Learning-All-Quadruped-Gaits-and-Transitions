@@ -39,3 +39,7 @@ Related: [[No_Performance_Claim_Boundary]], [[PPO_Training_Setup]], [[Sim_to_Rea
 ## P6.4.2 Warp Import
 
 P6.4.2 is covered by this no-training boundary. The only dependency repair allowed was metadata-confirmed `warp-lang` inside the conda env. P6.5 remains separate and unauthorized.
+
+## P6.4.3 PXR Import
+
+P6.4.3 is covered by this no-training boundary. It reproduced and audited the missing `pxr` blocker only. No pxr/USD package install, training, PPO update, micro-training, checkpoint, video, performance claim, convergence claim, gait learning claim, COT claim, paper reproduction claim, strict reproduction claim, real robot safety claim, or real robot control occurred. P6.5 remains separate and unauthorized.

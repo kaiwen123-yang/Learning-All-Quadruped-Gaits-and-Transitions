@@ -69,6 +69,17 @@ status: active
 - [[IsaacLab_Torch_Blackwell_Test]]
 - [[WSL_Memory_Recheck_24G]]
 
+## P6.4.3 PXR Import / RSL-RL Entrypoint Compatibility
+
+- [[P6_4_3_PXR_Import_RSL_RL_Entrypoint_Gate]]
+- [[PXR_Dependency_Metadata_Audit]]
+- [[IsaacLab_Wrapper_Python_Path]]
+- [[RSL_RL_Config_Discovery_Smoke]]
+- [[Trainer_Compatible_Reset_Step_Smoke]]
+- [[P6_5_Readiness_Decision]]
+- [[No_Training_Boundary]]
+- [[Issue_20260602_1330_p6_4_3_pxr_provider_not_confirmed]]
+
 ## 澶嶇幇鏃ュ織绱㈠紩
 
 - [[Source_Code_Survey]]

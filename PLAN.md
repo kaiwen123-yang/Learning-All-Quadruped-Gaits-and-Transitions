@@ -6,17 +6,19 @@
 - P6.4 official training stack smoke: `passed_cartpole_direct_cpu_1env_1iter`.
 - P6.4 AllGaits-Go2 RL env reset/step smoke: `done`.
 - P6.4 AllGaits-Go2 micro-training smoke: `skipped_task_registration_unclear`.
-- P6.4.1 trainer-compatible env integration: `partial_runtime_blocked_after_warp_fix_missing_pxr`.
-- P6.4.1 RSL-RL config discovery: `failed_after_warp_fix_missing_pxr`.
+- P6.4.1 trainer-compatible env integration: `partial_runtime_blocked_by_entrypoint_import`.
+- P6.4.1 RSL-RL config discovery: `failed_missing_pxr`.
 - P6.4.1 trainer-compatible env reset/step: `skipped_rsl_rl_config_discovery_failed`.
 - P6.4.2 warp import / RSL-RL config compatibility: `partial_warp_fixed_next_blocker_missing_pxr`.
+- P6.4.3 pxr import / RSL-RL entrypoint compatibility: `blocked_provider_not_metadata_confirmed`.
+- P6.4.3 pxr fix path: `blocked`.
 - P6.5 readiness: `not_ready`.
 - P6.5 small controlled training: `not_started`, requires separate explicit approval.
 - P6.paper-scale training: `forbidden_current_hardware_policy`.
 - Performance claims: `forbidden_until_real_training_and_evaluation`.
 - Real robot deployment: `forbidden_until_separate_safety_plan_and_user_approval`.
 
-P6.4.2 only proves that the previous `warp` import blocker was metadata-confirmed and repaired inside the conda env. It does not prove trainer-compatible config discovery, because discovery now fails on missing `pxr`. It does not prove training. It does not prove locomotion. It does not prove gait learning. It does not reproduce paper results. P6.5 still requires separate approval.
+P6.4.3 reproduced the missing `pxr` blocker under system Python, direct conda Python, and `isaaclab.sh -p`. Local metadata did not confirm a safe standalone `pxr`, `usd-core`, `openusd`, or `usd-python` provider, and lazy-importing the real cfg entry points would fake trainer compatibility. This does not prove training. This does not prove locomotion. This does not prove gait learning. This does not reproduce paper results. P6.5 still requires separate approval.
 
 ## P4.3 Isaac-Based Go2 Import/USD Smoke CPU-Only Parent/Child Gate
 

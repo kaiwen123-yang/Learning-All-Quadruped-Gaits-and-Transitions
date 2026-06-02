@@ -79,6 +79,10 @@ No new third-party source, external asset, USD, DAE mesh, checkpoint, video, or
 training artifact is intended to be committed by the P5/P6 adapter skeleton.
 Generated reports remain under the workspace output tree.
 
+## P6.4.3 PXR Metadata Boundary
+
+P6.4.3 did not install `pxr`, `usd-core`, `openusd`, `usd-python`, or any other guessed USD provider. Local Isaac Lab/Isaac Sim metadata did not confirm a standalone pxr package/constraint. No third-party source, external asset, USD/DAE mesh, Isaac Sim cache, checkpoint, video, run artifact, token, or key is intended to be committed by this gate.
+
 ## P6.4.1 Trainer-Compatible Env Boundary
 
 P6.4.1 added only project-owned source scaffolding, tests, scripts, and docs for a trainer-compatible DirectRLEnv smoke gate. It did not vendor Isaac Lab, Go2 assets, USD/DAE meshes, checkpoints, videos, runs, external archives, or third-party source into Git. No dependency install was performed in this round.

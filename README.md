@@ -2,6 +2,20 @@
 
 This repository is the reproducibility workspace for "AllGaits: Learning All Quadruped Gaits and Transitions".
 
+## Current P6.4.3 Status
+
+P6.4.3 investigated the P6.4.2 `ModuleNotFoundError: No module named 'pxr'` blocker for RSL-RL config discovery.
+
+- Branch: `repro/p6-4-3-pxr-import-rsl-rl-entrypoint-safe`.
+- `pxr` import audit: system Python, direct conda Python, and `isaaclab.sh -p` all failed to import `pxr.Usd` / `pxr.UsdGeom`.
+- Metadata audit: no local metadata-confirmed standalone provider/package/constraint for `pxr`, `usd-core`, `openusd`, or `usd-python`.
+- Fix path: `blocked`; no pxr-related package was installed.
+- RSL-RL config discovery: still failed on missing `pxr`.
+- Trainer-compatible reset/step smoke: skipped because config discovery failed.
+- P6.5 readiness: `not_ready`.
+
+No training, PPO update, micro-training, checkpoint, video, performance claim, convergence claim, gait learning claim, COT claim, paper reproduction claim, strict reproduction claim, real robot safety claim, or real robot control is included.
+
 ## Current P6.4.2 Status
 
 P6.4.2 fixed the previous P6.4.1 missing `warp` import blocker for RSL-RL config discovery, but did not complete the runtime gates.

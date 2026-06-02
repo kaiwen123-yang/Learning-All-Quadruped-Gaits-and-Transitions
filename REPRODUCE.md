@@ -1,5 +1,18 @@
 # Reproduce
 
+## P6.4.3 PXR Import RSL-RL Entrypoint Compatibility
+
+This gate is not training. It only audits the `pxr` import path and RSL-RL config entry point compatibility after the P6.4.2 `warp` fix.
+
+Current result:
+
+- `python3 scripts/audit_pxr_import_entrypoints.py`: system Python, direct conda Python, and `isaaclab.sh -p` all failed to import `pxr.Usd` / `pxr.UsdGeom`.
+- `python scripts/audit_pxr_import_and_dependency.py`: no local metadata-confirmed standalone provider for `pxr`, `usd-core`, `openusd`, or `usd-python`.
+- `python3 scripts/test_rsl_rl_config_discovery_smoke.py`: failed on `ModuleNotFoundError: No module named 'pxr'`.
+- `scripts/run_trainer_compatible_env_smoke_parent.py`: not run because config discovery failed.
+
+Do not install guessed pxr/USD packages. Do not run P6.5, micro-training, `runner.learn`, PPO update, or checkpoint creation from this gate.
+
 ## P6.4.2 Warp Import RSL-RL Config Compatibility
 
 This gate is not training. It only audits and repairs the metadata-confirmed `warp` import blocker, then reruns RSL-RL config discovery.

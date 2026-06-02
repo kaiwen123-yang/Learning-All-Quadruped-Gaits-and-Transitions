@@ -1,5 +1,18 @@
 # Issues Log
 
+## Issue_20260602_1330_p6_4_3_pxr_provider_not_confirmed
+
+- Status: open
+- Area: P6.4.3 RSL-RL config discovery / pxr import path
+- Symptom: RSL-RL config discovery still fails when importing the registered env cfg and agent cfg entry points.
+- Error text: `ModuleNotFoundError: No module named 'pxr'`
+- Trigger: `python3 scripts/test_rsl_rl_config_discovery_smoke.py` in `allgaits-isaaclab-py311` after the P6.4.2 `warp-lang` fix.
+- Evidence: `reports/p6_4_3/pxr_import_entrypoints.md`, `reports/p6_4_3/pxr_import_dependency_audit.md`, and `logs/p6_4_3/rsl_rl_config_discovery_before_pxr_fix.log`.
+- Initial judgement: system Python, direct conda Python, and `isaaclab.sh -p` all lack direct `pxr.Usd` / `pxr.UsdGeom` visibility. Local metadata does not confirm a safe standalone `pxr`, `usd-core`, `openusd`, or `usd-python` install. Lazy-importing the real cfg entry points would fake trainer compatibility.
+- Resolution: not resolved in this round. No pxr/USD package install, broad repair, `packaging` repair, `psutil` repair, PPO update, micro-training, checkpoint, or real robot control was performed.
+- Next action: local Isaac Sim pxr provider or AppLauncher bootstrap path investigation under a separate gate.
+- Obsidian note: `05_Issues/Issue_20260602_1330_p6_4_3_pxr_provider_not_confirmed.md`
+
 ## Issue_20260602_1246_p6_4_2_rsl_rl_config_discovery_missing_pxr
 
 - Status: open

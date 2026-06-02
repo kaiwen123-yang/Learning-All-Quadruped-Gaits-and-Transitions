@@ -1,5 +1,15 @@
 # Need User Input
 
+## P6.4.3 Next Input
+
+No P6.5 approval is requested from this blocked gate.
+
+P6.4.3 reproduced `ModuleNotFoundError: No module named 'pxr'` under system Python, direct `allgaits-isaaclab-py311` Python, and `isaaclab.sh -p`. Local metadata did not confirm a safe standalone `pxr`, `usd-core`, `openusd`, or `usd-python` provider/constraint, so no pxr-related package was installed. RSL-RL config discovery remains blocked and trainer-compatible reset/step smoke was skipped.
+
+Next technical decision: authorize a separate local Isaac Sim pxr provider or AppLauncher bootstrap path investigation. Do not authorize guessed pxr/USD package installs or broad Isaac Lab dependency repair without a new metadata-confirmed decision report.
+
+Do not authorize P6.5, micro-training, PPO update, checkpoint creation, performance claims, COT claims, paper reproduction claims, or real robot deployment from this result.
+
 ## P6.4.2 Next Input
 
 No P6.5 approval is requested from this partial gate.

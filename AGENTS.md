@@ -79,6 +79,10 @@ scripts/sync_workspace.sh
 
 Do not install dependencies without explicit user confirmation. First-stage work is read-only environment audit plus minimal math/code reproduction. Do not install Isaac Gym, Isaac Lab, system packages, or CUDA changes in P0/P2.
 
+## P6.4.3 Runtime Rule
+
+P6.4.3 is a `pxr` import-path and RSL-RL config-entrypoint compatibility gate only. Do not install guessed `pxr`, `usd-core`, `openusd`, or `usd-python` packages. Do not hide real `pxr` runtime failures with broad try/except fallbacks or local stubs. Do not run training, PPO update, micro-training, checkpoint creation, videos, GPU reset, or real robot control. P6.5 remains unauthorized until a separate explicit user approval after all prerequisite gates pass.
+
 ## P6.4.2 Runtime Rule
 
 P6.4.2 may install only a local-metadata-confirmed Warp dependency inside `allgaits-isaaclab-py311`, after a decision report. The approved repair was `python -m pip install "warp-lang"`, with no `-U`, no `packaging` repair, no `psutil` repair, and no broad dependency repair. If RSL-RL config discovery fails after the Warp fix, do not run trainer-compatible reset/step. P6.5 remains unauthorized.
