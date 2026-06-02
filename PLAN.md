@@ -568,3 +568,20 @@ safety.
 P6.5 only proves a 1-env/1-iteration training loop can start and exit. It does
 not prove locomotion, gait learning, COT, AllGaits paper experiments, or real
 robot safety.
+
+## 2026-06-02 P6.6/P7/P8 Megarun Status Update
+
+- P6.5 small controlled training smoke: done.
+- P6.6 closure/evidence package: partial_blocked_by_wsl_exec_unavailable.
+- P7 evaluation/logging harness: skipped_wsl_exec_unavailable.
+- P8 small controlled training smoke: skipped_readiness_false.
+- P8-A 1-env/3-iteration smoke: skipped_not_run.
+- P8-B/P8-C optional expansion: skipped_P8_A_not_run.
+- P9 paper-scale training: not_started, separate high-risk authorization required.
+- Real robot deployment: forbidden_until_separate_safety_plan.
+
+This round did not run Isaac, P7 rollout, P8 training, package installation, or
+dependency repair. The only hard blocker was WSL command execution timing out.
+The project status remains: engineering-port minimum training-loop smoke
+completed previously; P6.6/P7/P8 extension partially completed as blocker
+documentation only.

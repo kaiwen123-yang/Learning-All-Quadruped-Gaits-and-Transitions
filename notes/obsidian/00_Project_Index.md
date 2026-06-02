@@ -248,3 +248,13 @@ Related: [[IsaacLab_Engineering_Port_Route]] [[IsaacGym_Strict_Route_Final_Decis
 - [[IsaacLab_Shutdown_Close_Hang]]: clean close remains unresolved.
 - [[Go2_URDF_Normalization]]: pure file-level normalization passed.
 - [[P4_1_9_CPU_Shutdown_Go2_Normalization_Log]]: gate log and boundaries.
+
+## P6.6/P7/P8 Closure Attempt
+
+- [[Megarun_P6_6_P7_P8]]: blocked by WSL exec unavailability.
+- [[P6_6_Closure_Evidence_Package]]: partial blocker documentation.
+- [[P7_Evaluation_Logging_Harness]]: planned but not run.
+- [[P8_Small_Controlled_Training_Smoke]]: skipped; readiness false.
+- [[Claim_Boundary_Matrix]]: current allowed/forbidden claim matrix.
+- [[Environment_Known_Issues]]: WSL, pip check, packaging/psutil, GPU reset notes.
+- [[Issue_20260602_1643_megarun_p6_6_p7_p8_wsl_exec_unavailable]]: open issue.

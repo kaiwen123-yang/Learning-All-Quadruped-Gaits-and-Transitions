@@ -2,6 +2,28 @@
 
 This repository is the reproducibility workspace for "AllGaits: Learning All Quadruped Gaits and Transitions".
 
+## Current P6.6/P7/P8 Status
+
+P6.6/P7/P8 was started from the P6.5 branch but stopped before runtime because
+WSL command execution was unavailable. PowerShell was live, but `wsl echo
+WSL_EXEC_OK` timed out. No Isaac runtime, P7 rollout, P8 training, package
+install, dependency repair, checkpoint creation, video, real robot control, or
+GPU reset path was run in this round.
+
+Carried status from P6.5:
+
+- P6.5 1-env/1-iteration AllGaits-Go2 training-loop smoke passed.
+- The result is a training-loop smoke only.
+- It does not prove locomotion, gait learning, convergence, performance, COT,
+  strict reproduction, paper reproduction, or real robot safety.
+
+P6.6/P7/P8 current result:
+
+- P6.6 closure/evidence package: partial, blocker documentation only.
+- P7 evaluation/logging harness: skipped.
+- P8 small controlled training smoke: skipped.
+- Strict paper reproduction: not complete.
+
 ## Current P6.4.3 Status
 
 P6.4.3 investigated the P6.4.2 `ModuleNotFoundError: No module named 'pxr'` blocker for RSL-RL config discovery.

@@ -408,3 +408,14 @@ P4.1.3 note: `pip check` still reports the `packaging==26.2` conflict plus the e
 - mitigation: implemented and statically validated source skeleton only; no runtime success was claimed.
 - continuation evidence: a follow-up `wsl --exec /bin/echo WSL_OK` probe also timed out. Only stale echo probe clients were terminated; unrelated WSL jobs were not touched.
 - blocked audit threshold: a third `wsl --exec /bin/echo WSL_OK` probe timed out on 2026-06-01. The same blocker has now repeated across three consecutive goal turns, so the active goal is blocked until WSL execution recovers or the user approves a separate WSL interruption/recovery action.
+
+## Issue_20260602_1643_megarun_p6_6_p7_p8_wsl_exec_unavailable
+
+- Status: open
+- Area: P6.6/P7/P8 closure/evaluation/small training megarun
+- Symptom: WSL command execution timed out before the runtime phase.
+- Evidence: read-only `wsl bash -lc ...` probes timed out; `wsl echo WSL_EXEC_OK` timed out; PowerShell remained live; `wsl --status` returned status text; `\\wsl.localhost` remained readable.
+- Impact: P6.6 evidence package was limited to blocker documentation; P7 checkpoint load/rollout and P8-A/P8-B/P8-C training smokes were skipped.
+- Resolution: not resolved in this round.
+- Safety: no package install, dependency repair, Isaac runtime, optimizer update, checkpoint creation, video, GPU reset, real robot control, performance claim, convergence claim, gait learning claim, COT claim, paper reproduction claim, or strict reproduction claim occurred.
+- Next action: recover WSL execution or approve a separate WSL interruption/recovery action, then rerun the P6.6/P7/P8 gate sequence.

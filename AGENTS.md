@@ -271,3 +271,16 @@ write ignored run artifacts and forced checkpoints under `runs/training_smoke/`
 and `checkpoints/training_smoke/`, but these must not be committed. Do not claim
 performance, convergence, gait learning, COT, strict reproduction, paper figure
 reproduction, or real robot safety.
+
+## 2026-06-02 P6.6/P7/P8 Agent Boundary
+
+The P6.6/P7/P8 megarun stopped before runtime because WSL command execution was
+unavailable. Future agents must not infer that P7 rollout or P8 training ran in
+this round.
+
+Before retrying P7/P8, confirm WSL liveness, config discovery, trainer-compatible
+reset/step, CPU-only policy, parent/child cleanup, and artifact ignore status.
+Keep P8 within `num_envs<=2` and `max_iterations<=10`; do not run paper-scale
+training, install packages, repair dependencies, trigger GPU reset, create
+committed checkpoints/videos/runs, claim performance/convergence/gait learning/
+COT, or touch real robot control.

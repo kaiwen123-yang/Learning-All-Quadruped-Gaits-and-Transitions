@@ -126,3 +126,13 @@ workspace training-smoke directories. These artifacts are not intended to be
 committed or redistributed. No external Isaac Lab source, Go2 USD/DAE assets,
 Isaac Sim cache, video, token, key, or PDF is intended to be committed by this
 gate.
+
+## P6.6/P7/P8 Storage And Dependency Note
+
+The P6.6/P7/P8 megarun was blocked before runtime by WSL command execution
+unavailability. No package install, dependency repair, third-party source,
+external asset, USD/DAE file, Isaac Sim cache, checkpoint, video, run artifact,
+token, key, or PDF was added for this round.
+
+The only P6.5 checkpoint remains in ignored workspace storage and must not be
+committed or redistributed.

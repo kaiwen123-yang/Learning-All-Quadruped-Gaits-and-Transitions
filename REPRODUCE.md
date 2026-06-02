@@ -1,5 +1,33 @@
 # Reproduce
 
+## P6.6/P7/P8 Blocked Runtime Extension
+
+This gate is currently blocked by WSL command execution unavailability. Do not
+run P7/P8 until a basic WSL liveness probe succeeds:
+
+```bash
+wsl echo WSL_EXEC_OK
+```
+
+Current status:
+
+- P6.6 closure/evidence package: partial, documentation-only blocker package.
+- P7 checkpoint load/rollout smoke: skipped.
+- P8-A 1-env/3-iteration smoke: skipped.
+- P8-B/P8-C optional smoke: skipped.
+
+When WSL is healthy, rerun the safe gate sequence before any P8 command:
+
+```bash
+cd "$REPO_ROOT"
+python3 -m pytest
+python3 scripts/test_rsl_rl_config_discovery_smoke.py
+```
+
+Then use the existing CPU-only parent/child runtime wrappers. Keep P8 within
+`num_envs<=2` and `max_iterations<=10`. Do not run paper-scale training, do not
+claim performance/convergence/gait learning/COT, and do not control a real robot.
+
 ## P6.4.3 PXR Import RSL-RL Entrypoint Compatibility
 
 This gate is not training. It only audits the `pxr` import path and RSL-RL config entry point compatibility after the P6.4.2 `warp` fix.
