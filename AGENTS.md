@@ -258,3 +258,16 @@ CPU-only parent/child isolation. Runtime targets must be blended to
 close. No torque control, training, official training stack smoke,
 micro-training, performance claim, convergence claim, paper reproduction claim,
 or real robot control is allowed.
+
+## 2026-06-02 P6.4.4/P6.5 Agent Boundary
+
+For RSL-RL config discovery, use AppLauncher bootstrap before importing real
+Isaac Lab cfg entry points. Do not replace real cfg entry points with static
+metadata to fake trainer compatibility.
+
+P6.5 small controlled training smoke is limited to `num_envs=1`,
+`max_iterations=1`, CPU-only, headless, parent/child isolated execution. It may
+write ignored run artifacts and forced checkpoints under `runs/training_smoke/`
+and `checkpoints/training_smoke/`, but these must not be committed. Do not claim
+performance, convergence, gait learning, COT, strict reproduction, paper figure
+reproduction, or real robot safety.

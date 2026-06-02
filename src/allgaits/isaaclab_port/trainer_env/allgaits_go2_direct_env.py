@@ -12,7 +12,7 @@ from isaaclab.assets import Articulation
 from isaaclab.envs import DirectRLEnv
 from isaaclab.sim.spawners.from_files import GroundPlaneCfg, spawn_ground_plane
 
-from allgaits.isaaclab_port.action_interface import nominal_action
+from allgaits.isaaclab_port.action_interface import clip_action_to_spec, nominal_action
 from allgaits.isaaclab_port.joint_order import GO2_CONTROL_JOINT_ORDER
 from allgaits.isaaclab_port.kinematics import load_go2_kinematic_model
 from allgaits.isaaclab_port.rl_action_adapter import action_to_safe_joint_command
@@ -73,7 +73,8 @@ class AllGaitsGo2DirectEnv(DirectRLEnv):
     def _pre_physics_step(self, actions: torch.Tensor) -> None:
         if actions.shape != (self.num_envs, 8):
             raise ValueError("AllGaits-Go2 action must have shape (num_envs, 8)")
-        action_np = actions.detach().cpu().numpy()[0].astype(float)
+        raw_action_np = actions.detach().cpu().numpy()[0].astype(float)
+        action_np = clip_action_to_spec(raw_action_np)
         self._last_action_np = action_np
         command = action_to_safe_joint_command(
             self.cfg.default_gait,
@@ -91,6 +92,7 @@ class AllGaitsGo2DirectEnv(DirectRLEnv):
         )
         self.extras["allgaits_command"] = {
             "command_path_success": bool(command.command_path_success),
+            "action_clipped_to_spec": bool(np.any(raw_action_np != action_np)),
             "runtime_max_delta_rad": float(command.runtime_max_delta_rad),
             "blend_alpha": float(command.blend_alpha),
             "gait": self.cfg.default_gait,

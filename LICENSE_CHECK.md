@@ -114,3 +114,15 @@ Official Cartpole smoke outputs remain under ignored Isaac Lab/workspace paths. 
 ## P6.4.2 Warp Dependency Note
 
 P6.4.2 installed `warp-lang==1.14.0` inside the local `allgaits-isaaclab-py311` conda environment after local Isaac Lab metadata confirmed `warp-lang` as a required dependency. No vendored wheel, package cache, or external dependency artifact is committed to this repository. Review the package license from the installed environment or upstream package metadata before any redistribution decision.
+
+## P6.4.4/P6.5 Storage And Dependency Note
+
+P6.4.4 did not install `pxr`, `usd-core`, `openusd`, `usd-python`, or any other
+guessed USD provider. It used the already installed Isaac Sim extension-cache
+provider under `isaacsim/extscache`.
+
+P6.5 produced ignored run output and a forced `model_0.pt` checkpoint under
+workspace training-smoke directories. These artifacts are not intended to be
+committed or redistributed. No external Isaac Lab source, Go2 USD/DAE assets,
+Isaac Sim cache, video, token, key, or PDF is intended to be committed by this
+gate.

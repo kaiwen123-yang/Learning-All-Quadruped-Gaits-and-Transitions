@@ -1,5 +1,26 @@
 # Issues Log
 
+## Issue_20260602_1451_p6_5_raw_policy_action_out_of_range
+
+- Status: fixed_in_megarun.
+- Area: P6.5 small controlled RSL-RL smoke / action bounds.
+- Symptom: P6.5 reached env creation, runner creation, and `runner.learn()`, but
+  failed before optimizer/PPO update because the initial RSL-RL policy emitted
+  `mu` outside `[1.0, 2.0]`.
+- Error text: `ValueError: mu values must be in [1.0, 2.0]`.
+- Resolution: kept `validate_action()` strict, added `clip_action_to_spec()`,
+  and used it only in the trainer DirectRLEnv before converting incoming
+  trainer actions to safe joint commands.
+- Verification: focused unit/static tests passed, trainer-compatible reset/step
+  rerun passed, and P6.5 1-env / 1-iteration smoke then passed.
+
+## Issue_20260602_1330_p6_4_3_pxr_provider_not_confirmed Megarun Closure
+
+- Status: resolved_by_applauncher_bootstrap.
+- Resolution: P6.4.4 confirmed local Isaac Sim extension-cache provider paths
+  and verified `pxr` visibility after AppLauncher. No standalone pxr/USD package
+  was installed.
+
 ## Issue_20260602_1330_p6_4_3_pxr_provider_not_confirmed
 
 - Status: open

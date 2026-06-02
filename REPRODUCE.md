@@ -468,3 +468,21 @@ these modes:
 
 All P6.3 runtime commands must remain CPU-only, headless, parent/child isolated,
 timeout bounded, and must not train or control real robots.
+
+## P6.4.4 / P6.5 runtime commands
+
+RSL-RL config discovery must use the AppLauncher bootstrap wrapper:
+
+```bash
+python scripts/run_rsl_rl_config_discovery_bootstrap_parent.py \
+  --isaaclab-root "$ISAACLAB_ROOT" \
+  --repo-root "$REPO_ROOT" \
+  --workspace-root "$CANONICAL_WORKSPACE_ROOT" \
+  --timeout-sec 600 \
+  --kill-grace-sec 30 \
+  --output-json "$CANONICAL_WORKSPACE_ROOT/reports/megarun_p6_4_4_to_p6_5/rsl_rl_config_discovery_bootstrap_result.json"
+```
+
+P6.5 uses the dedicated small controlled training parent wrapper with
+`num_envs=1`, `max_iterations=1`, CPU-only, headless mode, and ignored output
+directories. Do not use it for paper-scale training or performance claims.

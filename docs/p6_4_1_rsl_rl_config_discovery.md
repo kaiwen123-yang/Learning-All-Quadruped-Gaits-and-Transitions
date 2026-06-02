@@ -55,3 +55,19 @@ Workspace evidence:
 - `logs/p6_4_2/rsl_rl_config_discovery_after_warp_fix.log`
 
 Next gate: investigate local Isaac Sim pxr provider or AppLauncher bootstrap path. Do not install or repair `pxr` providers without a separate metadata-confirmed decision gate.
+
+## P6.4.4 Megarun Update
+
+Status after P6.4.4: `passed_applauncher_bootstrap`.
+
+The local Isaac Sim extension cache was confirmed as the `pxr` provider, and
+AppLauncher bootstrap made `pxr`, `Usd`, `UsdGeom`, `UsdPhysics`, and
+`PhysxSchema` importable. No `pxr`, `usd-core`, or `openusd` package was
+installed.
+
+The bootstrap discovery wrapper loaded the real env cfg and agent cfg entry
+points after AppLauncher and validated `num_envs=1`, `device=cpu`,
+`max_iterations=1`, and valid RSL-RL observation groups.
+
+No `gym.make`, runner creation, optimizer, PPO update, training loop, checkpoint,
+or video occurred during config discovery.

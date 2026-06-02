@@ -247,3 +247,16 @@ termination. Runtime joint targets were blended to `max_delta <= 0.03 rad`.
 This remains an engineering-port smoke only: no training, no official training
 stack smoke, no micro-training, no torque-level PD validation, no performance or
 convergence claim, no paper reproduction claim, and no real robot control.
+
+## 2026-06-02 P6.4.4/P6.5 Runtime Smoke
+
+P6.4.4 confirmed the local Isaac Sim extension-cache `pxr` provider and showed
+that AppLauncher bootstrap makes the real Isaac Lab cfg entry points importable.
+RSL-RL config discovery and trainer-compatible AllGaits-Go2 reset/step passed.
+
+P6.5 then ran a CPU-only, headless, parent/child isolated RSL-RL smoke with
+`num_envs=1` and `max_iterations=1`. The loop started and exited. This is
+training loop smoke only, no learning/performance claim.
+
+This project remains an Isaac Lab + Go2 engineering port, not strict AllGaits
+paper reproduction and not safe for real robot deployment.

@@ -26,3 +26,16 @@
 `warp-lang==1.14.0` was installed in `allgaits-isaaclab-py311` during P6.4.2 after a metadata-confirmed decision report, and `import warp` now passes. P6.4.3 reproduced missing `pxr` under system Python, direct conda Python, and `isaaclab.sh -p`; local metadata did not confirm a safe standalone pxr/USD provider, so no pxr package was installed. RSL-RL config discovery still fails because env cfg and agent cfg entry point imports raise `ModuleNotFoundError: No module named 'pxr'`.
 
 P6.5 is not authorized in this run. This run did not train, did not run PPO, did not run micro-training, and did not create a checkpoint.
+
+## P6.4.4 Megarun Update
+
+Status after P6.4.4: `ready_and_used_by_megarun`.
+
+The P6.5 readiness decision became ready because the official training stack
+smoke was already passed, `rsl_rl` and `warp` were available, `pxr` was available
+after AppLauncher bootstrap, RSL-RL config discovery passed, trainer-compatible
+env reset/step passed, CPU-only and parent/child policies were satisfied, and no
+optimizer/PPO update or checkpoint occurred before P6.5.
+
+The prompt explicitly authorized automatic P6.5 execution if readiness passed,
+so the megarun executed the 1-env / 1-iteration P6.5 smoke.

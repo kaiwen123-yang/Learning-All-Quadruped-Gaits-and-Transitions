@@ -1,5 +1,18 @@
 # Need User Input
 
+## P6.4.4 / P6.5 Megarun Result
+
+No immediate dependency approval is requested.
+
+P6.4.4 resolved the `pxr` blocker through AppLauncher bootstrap and local Isaac
+Sim extension-cache evidence, not by installing guessed USD packages. P6.5 then
+ran the authorized 1-env / 1-iteration controlled RSL-RL smoke and passed.
+
+Recommended next decision: plan P6.6 evaluation/logging/refinement only. Keep
+paper-scale training, performance claims, COT claims, strict reproduction, and
+real robot deployment forbidden until a separate plan and explicit approval
+exist.
+
 ## P6.4.3 Next Input
 
 No P6.5 approval is requested from this blocked gate.

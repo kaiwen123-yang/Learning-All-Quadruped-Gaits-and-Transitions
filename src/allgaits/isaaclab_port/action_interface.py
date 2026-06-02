@@ -51,6 +51,20 @@ def validate_action(action: Sequence[float] | np.ndarray, spec: ActionSpec = DEF
     return arr.copy()
 
 
+def clip_action_to_spec(action: Sequence[float] | np.ndarray, spec: ActionSpec = DEFAULT_ACTION_SPEC) -> np.ndarray:
+    """Return a finite action clipped to the paper action bounds."""
+
+    arr = _as_action_array(action, spec)
+    clipped = arr.copy()
+    clipped[spec.mu_slice] = np.clip(clipped[spec.mu_slice], spec.mu_min, spec.mu_max)
+    clipped[spec.omega_slice] = np.clip(
+        clipped[spec.omega_slice],
+        spec.omega_hz_min,
+        spec.omega_hz_max,
+    )
+    return clipped
+
+
 def split_action(
     action: Sequence[float] | np.ndarray,
     spec: ActionSpec = DEFAULT_ACTION_SPEC,

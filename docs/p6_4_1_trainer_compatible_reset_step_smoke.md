@@ -51,3 +51,16 @@ Workspace evidence:
 - `reports/p6_4_3/pxr_import_dependency_audit.md`
 
 Next gate: do not run this reset/step smoke again until RSL-RL config discovery passes.
+
+## P6.4.4 Megarun Update
+
+Status after P6.4.4: `passed`.
+
+After AppLauncher-bootstrap config discovery passed, the trainer-compatible env
+reset/step smoke ran under CPU-only parent/child isolation. It completed 20
+steps with finite observation and reward, checked termination, applied the
+bounded command path, and left no child process behind.
+
+No optimizer, PPO update, checkpoint, video, performance claim, convergence
+claim, gait learning claim, COT claim, paper reproduction claim, or real robot
+control occurred in this reset/step gate.

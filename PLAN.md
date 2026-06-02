@@ -544,3 +544,27 @@ P6.3 only proves bounded joint-position command snapshots can be applied and
 stepped in CPU-only Isaac Lab under parent/child cleanup. It does not prove
 locomotion, training readiness, convergence, COT, paper figures, or real robot
 safety.
+
+## 2026-06-02 P6.4.4 To P6.5 Megarun Status Update
+
+- P6.4 trainer backend gate: done_rsl_rl_available.
+- P6.4 official training stack smoke: passed_cartpole_direct_cpu_1env_1iter.
+- P6.4 AllGaits-Go2 RL env reset/step smoke: done.
+- P6.4 AllGaits-Go2 micro-training smoke: skipped_task_registration_unclear.
+- P6.4.1 trainer-compatible env integration: done_after_megarun.
+- P6.4.2 warp import / RSL-RL config compatibility: partial_warp_fixed_blocked_by_pxr_import.
+- P6.4.3 pxr import / RSL-RL entrypoint compatibility: resolved_after_megarun_applauncher_bootstrap.
+- P6.4.4 local Isaac Sim pxr provider / AppLauncher bootstrap: done.
+- P6.4.4 pxr visibility: after_applauncher_only.
+- P6.4.4 fix path: applauncher_bootstrap_wrapper.
+- P6.4.1 RSL-RL config discovery: done_after_megarun.
+- P6.4.1 trainer-compatible env reset/step: done_after_megarun.
+- P6.5 readiness: ready_and_used_by_megarun.
+- P6.5 small controlled training smoke: done.
+- P6.paper-scale training: forbidden_current_hardware_policy.
+- Performance claims: forbidden_until_real_training_and_evaluation.
+- Real robot deployment: forbidden_until_separate_safety_plan_and_user_approval.
+
+P6.5 only proves a 1-env/1-iteration training loop can start and exit. It does
+not prove locomotion, gait learning, COT, AllGaits paper experiments, or real
+robot safety.
